@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Perang Islam</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+.sf{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:0;}50%{opacity:var(--o,.5);}}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+#home{background:linear-gradient(180deg,#020818,#060D24,#0A1A3A);align-items:center;padding:20px 16px 50px;}
+.hmoon{font-size:54px;animation:fl 4s ease-in-out infinite;display:block;margin-bottom:4px;}
+.htitle{font-family:'Baloo 2',cursive;font-size:clamp(22px,5.5vw,40px);color:#FFD700;text-align:center;text-shadow:3px 3px 0 rgba(0,0,0,0.4);margin-bottom:3px;}
+.hsub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.hdesc{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;line-height:1.8;font-weight:600;max-width:360px;margin-bottom:18px;}
+.era-label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);width:100%;max-width:480px;margin-bottom:8px;padding-left:4px;}
+.grid{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;margin-bottom:4px;}
+.bcard{border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.4);transition:transform .2s;border:1px solid rgba(255,255,255,0.08);}
+.bcard:active{transform:scale(0.97);}
+.cscene{height:100px;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative;overflow:hidden;}
+.cinfo{padding:12px 16px 14px;}
+.cnabi{font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;margin-bottom:2px;}
+.cdesc{font-size:12px;font-weight:600;opacity:0.7;line-height:1.5;}
+.cbadge{display:inline-block;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px;margin-top:6px;}
+.clabel{display:inline-block;font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;}
+.fl{position:absolute;animation:fl var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+
+/* CARD THEMES */
+.c0 .cscene{background:linear-gradient(135deg,#001520,#002A3D,#004060);}
+.c0 .cinfo{background:linear-gradient(180deg,#001018,#00080F);}
+.c0 .cnabi{color:#38BDF8;}.c0 .cbadge{background:rgba(56,189,248,0.15);color:#38BDF8;border:1px solid rgba(56,189,248,0.3);}
+
+.c1 .cscene{background:linear-gradient(135deg,#1A0500,#3A0E00,#6A1A00);}
+.c1 .cinfo{background:linear-gradient(180deg,#180400,#0C0200);}
+.c1 .cnabi{color:#FCA5A5;}.c1 .cbadge{background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);}
+
+.c2 .cscene{background:linear-gradient(135deg,#0A1A00,#1A3500,#2A5500);}
+.c2 .cinfo{background:linear-gradient(180deg,#0A1200,#050800);}
+.c2 .cnabi{color:#86EFAC;}.c2 .cbadge{background:rgba(134,239,172,0.15);color:#86EFAC;border:1px solid rgba(134,239,172,0.3);}
+
+.c3 .cscene{background:linear-gradient(135deg,#1A1000,#3A2500,#6A4000);}
+.c3 .cinfo{background:linear-gradient(180deg,#1A1000,#0D0800);}
+.c3 .cnabi{color:#FDE68A;}.c3 .cbadge{background:rgba(253,230,138,0.15);color:#FDE68A;border:1px solid rgba(253,230,138,0.3);}
+
+.c4 .cscene{background:linear-gradient(135deg,#1A0A1A,#350A35,#500A50);}
+.c4 .cinfo{background:linear-gradient(180deg,#180818,#0C040C);}
+.c4 .cnabi{color:#E879F9;}.c4 .cbadge{background:rgba(232,121,249,0.15);color:#E879F9;border:1px solid rgba(232,121,249,0.3);}
+
+.c5 .cscene{background:linear-gradient(135deg,#001A0A,#003518,#006030);}
+.c5 .cinfo{background:linear-gradient(180deg,#001508,#000A04);}
+.c5 .cnabi{color:#4ADE80;}.c5 .cbadge{background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.3);}
+
+.c6 .cscene{background:linear-gradient(135deg,#1A0A00,#3A1800,#6A2A00);}
+.c6 .cinfo{background:linear-gradient(180deg,#180800,#0C0400);}
+.c6 .cnabi{color:#FBBF24;}.c6 .cbadge{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3);}
+
+.c7 .cscene{background:linear-gradient(135deg,#0A0A20,#1A1A40,#2A2A60);}
+.c7 .cinfo{background:linear-gradient(180deg,#0A0A20,#050510);}
+.c7 .cnabi{color:#A5B4FC;}.c7 .cbadge{background:rgba(165,180,252,0.15);color:#A5B4FC;border:1px solid rgba(165,180,252,0.3);}
+
+.c8 .cscene{background:linear-gradient(135deg,#200500,#500A00,#8B1200);}
+.c8 .cinfo{background:linear-gradient(180deg,#1A0400,#0C0200);}
+.c8 .cnabi{color:#FB923C;}.c8 .cbadge{background:rgba(251,146,60,0.15);color:#FB923C;border:1px solid rgba(251,146,60,0.3);}
+
+.c9 .cscene{background:linear-gradient(135deg,#001A10,#003525,#006040);}
+.c9 .cinfo{background:linear-gradient(180deg,#001510,#000A08);}
+.c9 .cnabi{color:#6EE7B7;}.c9 .cbadge{background:rgba(110,231,183,0.15);color:#6EE7B7;border:1px solid rgba(110,231,183,0.3);}
+
+.c10 .cscene{background:linear-gradient(135deg,#150520,#2A0A40,#400A60);}
+.c10 .cinfo{background:linear-gradient(180deg,#100418,#08020C);}
+.c10 .cnabi{color:#C084FC;}.c10 .cbadge{background:rgba(192,132,252,0.15);color:#C084FC;border:1px solid rgba(192,132,252,0.3);}
+
+.c11 .cscene{background:linear-gradient(135deg,#1A0A00,#3A1500,#6A2800);}
+.c11 .cinfo{background:linear-gradient(180deg,#180800,#0C0400);}
+.c11 .cnabi{color:#FDBA74;}.c11 .cbadge{background:rgba(253,186,116,0.15);color:#FDBA74;border:1px solid rgba(253,186,116,0.3);}
+
+.c12 .cscene{background:linear-gradient(135deg,#001A1A,#003535,#005A5A);}
+.c12 .cinfo{background:linear-gradient(180deg,#001515,#000A0A);}
+.c12 .cnabi{color:#5EEAD4;}.c12 .cbadge{background:rgba(94,234,212,0.15);color:#5EEAD4;border:1px solid rgba(94,234,212,0.3);}
+
+.c13 .cscene{background:linear-gradient(135deg,#1A1500,#3A2E00,#5A4500);}
+.c13 .cinfo{background:linear-gradient(180deg,#181200,#0C0A00);}
+.c13 .cnabi{color:#FDE047;}.c13 .cbadge{background:rgba(253,224,71,0.15);color:#FDE047;border:1px solid rgba(253,224,71,0.3);}
+
+/* BOOK SCREEN */
+.bscreen{background:#060D24;align-items:center;padding:0 0 40px;}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;position:sticky;top:0;z-index:10;background:rgba(6,13,36,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.backbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:7px 14px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;background:rgba(255,255,255,0.12);}
+.tbtitle{font-family:'Baloo 2',cursive;font-size:13px;color:#FFD700;font-weight:800;text-align:center;flex:1;padding:0 8px;}
+.tbcount{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;}
+.pwrap{width:100%;max-width:520px;padding:8px 16px 0;margin:0 auto;}
+.ptrack{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.pfill{height:100%;border-radius:10px;transition:width .5s;}
+.plabel{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;}
+.dotsrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px 16px 4px;max-width:520px;width:100%;}
+.dot{width:8px;height:8px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;transition:all .3s;flex-shrink:0;}
+.bwrap{width:100%;max-width:520px;padding:10px 16px 0;}
+.page{display:none;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:pin .4s ease;}
+.page.active{display:block;}
+@keyframes pin{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+.pscene{height:220px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+.pcontent{padding:16px 18px 4px;}
+.pbadge{display:inline-block;font-size:10px;font-weight:800;padding:3px 11px;border-radius:20px;margin-bottom:7px;color:white;}
+.ptitle{font-family:'Baloo 2',cursive;font-size:20px;line-height:1.25;margin-bottom:9px;}
+.pstory{font-size:13.5px;line-height:1.85;font-weight:600;}
+.ptip{border-radius:12px;padding:10px 12px;margin:11px 0 4px;font-size:12px;font-weight:700;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 16px;}
+.pnbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:9px 18px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.pnbtn:active{transform:scale(.96);}
+.pinfo{font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.35);}
+.ch{position:absolute;bottom:12px;animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<div class="screen active" id="home">
+  <span class="hmoon">⚔️</span>
+  <div class="htitle">Kisah Perang Islam</div>
+  <div class="hsub">Jihad Nabi ﷺ & Khulafaur Rasyidin</div>
+  <p class="hdesc">Kisah perang-perang besar Islam yang penuh keberanian dan pertolongan Allah! 🌟🤲</p>
+
+  <div class="era-label">🌙 Zaman Nabi Muhammad ﷺ</div>
+  <div class="grid" id="gridNabi"></div>
+
+  <div class="era-label" style="margin-top:20px">👑 Zaman Khulafaur Rasyidin</div>
+  <div class="grid" id="gridKhalifah"></div>
+
+  <!-- Navigasi -->
+  <div style="width:100%;max-width:480px;margin-top:24px;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">🧭 Navigasi</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+      <a href="index.html" style="font-family:'Baloo 2',cursive;font-size:12px;padding:7px 16px;border:2px solid rgba(255,255,255,0.2);border-radius:50px;color:rgba(255,255,255,0.6);background:transparent;font-weight:700;text-decoration:none;">🌙 Kisah Nabi</a>
+      <a href="sahabat-index.html" style="font-family:'Baloo 2',cursive;font-size:12px;padding:7px 16px;border:2px solid rgba(255,215,0,0.3);border-radius:50px;color:#FFD700;background:rgba(255,215,0,0.08);font-weight:700;text-decoration:none;">⭐ Kisah Sahabat</a>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;color:rgba(255,255,255,0.25);font-size:10px;font-weight:700;letter-spacing:1px">⚔️ Dibuat dengan ❤️ untuk buah hati tercinta<br><span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span></div>
+</div>
+
+<div class="screen bscreen" id="bscreen">
+  <div class="topbar">
+    <button class="backbtn" onclick="goHome()">← Kembali</button>
+    <div class="tbtitle" id="tbtitle"></div>
+    <div class="tbcount" id="tbcount"></div>
+  </div>
+  <div class="pwrap">
+    <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="plabel"><span id="pltext">Cover</span><span id="plpct">0%</span></div>
+  </div>
+  <div class="dotsrow" id="dotsrow"></div>
+  <div class="bwrap" id="bwrap"></div>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('sf');
+  for(var i=0;i<80;i++){
+    var s=document.createElement('div');s.className='sd';
+    var sz=(Math.random()*2+0.5).toFixed(1);
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100).toFixed(1)+'%;left:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--o:'+(0.4+Math.random()*0.5).toFixed(2)+';--dl:'+(Math.random()*4).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+
+var NABI=[
+{title:'Perang Badar',emoji:'⚡',accent:'#38BDF8',prog:'linear-gradient(90deg,#38BDF8,#0284C7)',
+label:'2 Hijriah · Kemenangan Pertama',labelColor:'#38BDF8',
+desc:'313 vs 1000! Kemenangan pertama umat Islam yang mengubah sejarah dunia.',badge:'⚡ 8 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001520,#002A3D,#004060)',cbg:'linear-gradient(180deg,#001018,#00080F)',ctc:'#38BDF8',sbg:'linear-gradient(135deg,#38BDF8,#0284C7)',sub:'8 Halaman · 2 Hijriah',desc:'313 vs 1000! Kemenangan pertama umat Islam yang menentukan masa depan Islam selamanya. ⚡'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'⚡ Hal 1/8',title:'Latar Belakang Perang Badar ⚡',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #38BDF8)">⚔️</span>',
+story:'Tahun ke-2 Hijriah — Islam baru 2 tahun di Madinah.\n\nNabi ﷺ mendengar kafilah dagang Quraisy yang dipimpin [Abu Sufyan] sedang dalam perjalanan pulang dari Syam dengan membawa [harta rampasan] dari kaum muslimin yang ditinggal saat hijrah!\n\nNabi ﷺ mengutus pasukan untuk mencegat kafilah itu...\n\nTapi Abu Sufyan sudah mengirim kabar ke Makkah!\n\n[Abu Jahal] pun langsung bergerak membawa [1000 prajurit Quraisy] untuk menghadang kaum muslimin. 😤\n\nPerang pertama Islam pun tidak terhindarkan! ⚔️',
+tipicon:'⚡',tiptext:'Badar adalah ujian pertama — apakah Islam akan bertahan? Allah sudah menjamin kemenangan! 🌟'},
+{bg:'linear-gradient(180deg,#020C1E,#051830)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'💪 Hal 2/8',title:'313 vs 1000 — Kekuatan Iman! 💪',
+scene:'<span class="fl" style="bottom:60px;left:5%;font-size:30px;--fd:3.2s">🏹</span><span class="fl" style="bottom:58px;right:5%;font-size:28px;--fd:3.5s;--fdl:0.5s">⚔️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #38BDF8)">🌙</span>',
+story:'Pasukan Muslim:\n🌙 [313 pejuang] — sangat sedikit!\n🐪 [2 ekor kuda] — hampir tidak ada kavaleri\n🐫 [70 unta] — kekurangan tunggangan\n\nPasukan Quraisy:\n😤 [1000 prajurit bersenjata lengkap]\n🐎 [100 kuda perang]\n🐫 [700 unta]\n\nSemua orang tahu: [secara logika mustahil Muslim menang!]\n\nTapi Nabi ﷺ berdoa sepanjang malam:\n[Ya Allah! Jika pasukan ini hancur hari ini, Engkau tidak akan disembah lagi di muka bumi!] 🤲',
+tipicon:'💪',tiptext:'313 vs 1000! Kemenangan bukan dari jumlah tapi dari pertolongan Allah. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003A20)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'😇 Hal 3/8',title:'Malaikat Turun Membantu! 😇',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:20%;font-size:68px;filter:drop-shadow(0 0 16px gold)">😇</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">⚔️</span><span class="ch" style="right:20%;font-size:68px;filter:drop-shadow(0 0 16px gold)">😇</span>',
+story:'Saat perang dimulai, Allah menurunkan [1000 Malaikat] untuk membantu kaum muslimin! 😇\n\nAllah berfirman:\n[Ketika kamu memohon pertolongan kepada Tuhanmu, lalu Dia mengabulkannya untukmu: Aku akan mendatangkan bala bantuan kepadamu dengan seribu malaikat yang datang berturut-turut!]\n\nPara sahabat melihat tanda-tanda aneh — musuh tiba-tiba jatuh padahal tidak ada yang memukul!\n\nAbu Jahal — musuh Islam nomor satu — terbunuh di medan Badar! 🌟\n\nSubhanallah! Allah benar-benar membantu hamba-Nya yang beriman! 🤲',
+tipicon:'😇',tiptext:'1000 Malaikat turun di Badar! Allah selalu membantu orang yang beriman dan bersabar. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'🏆 Hal 4/8',title:'Kemenangan Besar Islam! 🏆',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(56,189,248,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #38BDF8)">🏆</span>',
+story:'Hasil Perang Badar:\n\n☑️ [70 pemuka Quraisy terbunuh] termasuk Abu Jahal!\n☑️ [70 orang ditawan] oleh kaum muslimin\n☑️ [Pasukan Quraisy lari tunggang langgang!]\n\nSementara kaum muslimin:\n🌟 Gugur syahid hanya [14 orang]\n\nIni bukan sekadar kemenangan militer!\n\nNabi ﷺ bersabda:\n[Inilah [Jibril] yang datang dengan memegang kepala kudanya, siap untuk berperang!]\n\nSetelah Badar, [nama Islam bergema di seluruh Jazirah Arab!] 🌟',
+tipicon:'🏆',tiptext:'70 gugur di pihak musuh, 14 syahid di pihak Islam. Angka yang menunjukkan pertolongan Allah yang nyata! 🌟'},
+{bg:'linear-gradient(180deg,#0A0520,#200A50)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#5B21B6',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#5B21B6,#3B1F6E',
+badge:'❤️ Hal 5/8',title:'Kisah Tawanan — Islam yang Lembut ❤️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #38BDF8)">🌙</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">💬</span><span class="ch" style="right:22%;font-size:65px;--fdl:0.3s">😔</span>',
+story:'Nabi ﷺ memperlakukan tawanan Badar dengan [sangat manusiawi]!\n\nPara tawanan diberi makan bahkan sebelum para pejuang Muslim makan sendiri.\n\nKetentuan tebusan:\n📚 Bagi yang [bisa membaca dan menulis] — ajarkan 10 anak Muslim membaca, maka bebas!\n💰 Bagi yang tidak — bayar tebusan sesuai kemampuan\n🆓 Bagi yang tidak mampu — [dibebaskan gratis!]\n\nBahkan ada tawanan yang masuk Islam karena menyaksikan [keindahan akhlak umat Islam]! 🌟',
+tipicon:'❤️',tiptext:'Islam memperlakukan tawanan dengan sangat manusiawi! Itulah akhlak Islam yang sesungguhnya. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003A20)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌟 Hal 6/8',title:'Para Pahlawan Badar 🌟',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #38BDF8)">🌙</span>',
+story:'Para pahlawan yang bersinar di Badar:\n\n⚡ [Ali bin Abi Thalib] — paling banyak membunuh musuh\n🦁 [Hamzah bin Abdul Muthalib] — singa yang tak tertaklukkan\n⚔️ [Zubair bin Awwam] — pertama menghunus pedang\n💪 [Sa\'ad bin Abi Waqqash] — pemanah terhebat\n🌟 [Umar bin Khattab] — membunuh saudaranya sendiri yang kafir\n\nNabi ﷺ menyebut para veteran Badar sebagai [Ahlu Badar] — golongan paling mulia di antara para sahabat! 🤲',
+tipicon:'🌟',tiptext:'Para Ahlu Badar adalah orang-orang paling mulia di antara sahabat! Badar mengukuhkan nama-nama besar Islam. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'📖 Hal 7/8',title:'Dampak Badar untuk Islam 📖',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">🌍</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🌏</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #38BDF8)">📖</span>',
+story:'Dampak Perang Badar sangat besar:\n\n🌍 [Nama Islam dikenal dan ditakuti] di seluruh Jazirah Arab\n💪 [Semangat kaum muslimin melonjak] — Allah membuktikan janjinya!\n😔 [Quraisy terpukul] — kehilangan 70 pemimpin terbaik mereka\n🤲 [Wahyu turun] mengabadikan kemenangan Badar dalam Al-Quran\n📖 [Surah Al-Anfal] diturunkan khusus tentang Perang Badar\n\nBadar bukan sekadar perang — ini adalah [titik balik sejarah Islam!] 🌟',
+tipicon:'📖',tiptext:'Badar diabadikan Allah dalam Al-Quran! Itulah betapa pentingnya perang ini dalam sejarah Islam. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#001E2E)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'💡 Hal 8/8',title:'Pelajaran dari Perang Badar ⚡',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(56,189,248,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #38BDF8)">⚡</span>',
+story:'Dari Perang Badar, kita belajar! 📚\n\n⚡ [Pertolongan Allah nyata] — 1000 malaikat turun langsung\n💪 [Jumlah bukan penentu] — 313 mengalahkan 1000\n🤲 [Doa adalah senjata terkuat] — Nabi berdoa sepanjang malam\n❤️ [Akhlak dalam perang] — tawanan diperlakukan mulia\n📖 [Iman mengalahkan segalanya] — inilah pelajaran abadi Badar',
+tipicon:'⚡',tiptext:'Badar mengajarkan bahwa pertolongan Allah datang kepada yang benar-benar beriman dan bertawakal! 🌟'}
+]},
+{title:'Perang Uhud',emoji:'😔',accent:'#FCA5A5',prog:'linear-gradient(90deg,#FCA5A5,#DC2626)',
+label:'3 Hijriah · Ujian Besar',labelColor:'#FCA5A5',
+desc:'Ujian terbesar! Hampir menang tapi melanggar perintah Nabi. Hamzah gugur syahid.',badge:'😔 8 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0500,#3A0E00,#6A1A00)',cbg:'linear-gradient(180deg,#180400,#0C0200)',ctc:'#FCA5A5',sbg:'linear-gradient(135deg,#FCA5A5,#DC2626)',sub:'8 Halaman · 3 Hijriah',desc:'Perang Uhud — ujian terberat umat Islam. Hampir menang tapi para pemanah meninggalkan pos dan mengubah segalanya. 😔'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'😔 Hal 1/8',title:'Balas Dendam Quraisy! 😤',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌑</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">⛈️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">😤</span>',
+story:'Setelah kalah di Badar, Quraisy menyiapkan [pembalasan yang sangat besar]!\n\n[Abu Sufyan] memimpin [3000 pasukan] — tiga kali lipat Badar!\n\nMereka juga membawa [700 prajurit berbaju besi] dan [200 pasukan berkuda].\n\nBahkan para wanita Quraisy ikut untuk [menyemangati prajurit]!\n\nHind — istri Abu Sufyan — ikut serta karena ingin [membalas kematian ayahnya] yang gugur di Badar.\n\nMereka bergerak menuju Madinah dengan penuh dendam! 😤',
+tipicon:'😔',tiptext:'Dendam membuat Quraisy semakin kuat. Tapi kekuatan dari dendam tidak akan bertahan lama! 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🏹 Hal 2/8',title:'Strategi Nabi ﷺ yang Brilian 🏹',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;right:8%;font-size:36px;--fd:3.2s">⛰️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FCA5A5)">🌙</span>',
+story:'Nabi ﷺ memilih posisi bertempur di [lereng Gunung Uhud].\n\nStrategi utama: [50 pemanah] ditempatkan di [Bukit Ainain] untuk menjaga sayap kiri!\n\nNabi ﷺ berpesan SANGAT TEGAS kepada para pemanah:\n[Jagalah posisi kalian! Jangan tinggalkan bukit ini apapun yang terjadi — baik kami menang atau kalah!]\n\nAwal pertempuran: [kaum muslimin unggul]!\n\nPasukan Quraisy mulai lari...\n\nTapi kemudian terjadi kesalahan fatal yang mengubah segalanya... 😔',
+tipicon:'🏹',tiptext:'Nabi sudah memberi perintah yang sangat jelas kepada para pemanah! Ini adalah pelajaran tentang taat pada pemimpin. 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'⚠️ Hal 3/8',title:'Kesalahan Fatal Para Pemanah! ⚠️',
+scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s">🏹</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 16px #FCA5A5)">⚠️</span>',
+story:'Melihat Quraisy lari dan rampasan perang berserakan...\n\nSebagian besar pemanah berteriak:\n[Rampasan perang! Rampasan perang! Mari ambil!]\n\nKomandan pemanah [Abdullah bin Jubair] melarang keras:\n[Ingat pesan Nabi! Jangan tinggalkan bukit!]\n\nTapi [40 dari 50 pemanah turun] meninggalkan pos!\n\n[Khalid bin Walid] — saat itu masih di pihak Quraisy — langsung melihat celah ini!\n\nIa memimpin serangan dari belakang melalui bukit yang kosong...\n\n[Kemenangan tiba-tiba berbalik menjadi malapetaka!] 😱',
+tipicon:'⚠️',tiptext:'40 pemanah melanggar perintah Nabi demi rampasan perang! Inilah pelajaran terbesar Uhud: taat pada pemimpin. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'😢 Hal 4/8',title:'Hamzah Gugur — Nabi Menangis 😢',
+scene:'<span class="fl" style="top:10px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#600800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #FCA5A5)">🦁</span>',
+story:'Di tengah kekacauan, [Hamzah bin Abdul Muthalib] — paman Nabi dan Singa Allah — berjuang seorang diri dengan gagah!\n\nWahsyi — pemburu bayaran — melempar tombaknya dari kejauhan...\n\nHamzah pun [gugur sebagai syahid]. 😢\n\nHind — istri Abu Sufyan — yang sangat membenci Hamzah bahkan memutilasi jenazahnya.\n\nNabi ﷺ saat melihat jenazah Hamzah [menangis tersedu-sedu] — air mata yang paling menyayat hati.\n\nNabi bersabda: [Hamzah adalah Sayyidusy Syuhada — Pemimpin Para Syahid!] 🌹',
+tipicon:'😢',tiptext:'Nabi menangisi Hamzah — paman yang sangat dicintainya. Uhud mengajarkan harga sebuah ketidaktaatan. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'🛡️ Hal 5/8',title:'Nabi ﷺ Terluka tapi Tetap Teguh! 🛡️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 16px #FCA5A5)">🛡️</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+story:'Musuh menyebarkan berita bohong: [Muhammad telah terbunuh!]\n\nBerita ini membuat sebagian sahabat panik dan menyerah...\n\nTapi Nabi ﷺ sebenarnya hanya terluka! [Gigi beliau patah, wajah beliau terluka, dan helm besi menancap di pipi beliau].\n\nThalhah dan Abu Bakar berjuang keras melindungi Nabi ﷺ.\n\nAbu Dujanah bahkan [membungkukkan punggungnya di atas Nabi] agar anak panah mengenai dirinya bukan Nabi!\n\nNabi ﷺ berkata: [Aku adalah Nabi Allah dan aku tidak lari!] 💪',
+tipicon:'🛡️',tiptext:'Para sahabat rela mati demi melindungi Nabi ﷺ! Itulah cinta yang paling mulia. 🌟'},
+{bg:'linear-gradient(180deg,#0A1500,#1A2A00)',cbg:'#F8FFF0',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+badge:'🤲 Hal 6/8',title:'Doa Nabi ﷺ yang Mengharukan 🤲',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FCA5A5,rgba(252,165,165,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FCA5A5)">🙏</span>',
+story:'Setelah peperangan, Nabi ﷺ mendapat pertanyaan:\n[Ya Rasulullah, mengapa kamu tidak mendoakan keburukan untuk Quraisy?]\n\nNabi ﷺ menjawab dengan penuh kasih:\n[Aku tidak diutus untuk mengutuk — aku diutus sebagai [rahmat untuk seluruh alam]!]\n\nNabi kemudian berdoa:\n[Ya Allah, ampunilah kaumku karena mereka tidak tahu!] 🤲\n\nSubhanallah! Di tengah luka dan kesedihan, Nabi ﷺ masih mendoakan kebaikan untuk musuh-musuhnya! 🌟',
+tipicon:'🤲',tiptext:'Nabi mendoakan kebaikan untuk musuhnya meski sedang terluka! Itulah akhlak yang paling mulia. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#2E0E00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'💡 Hal 7/8',title:'Pelajaran dari Perang Uhud 😔',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FCA5A5)">😔</span>',
+story:'Dari Perang Uhud, kita belajar! 📚\n\n⚠️ [Taat pada pemimpin] — 40 pemanah meninggalkan pos dan mengubah hasil perang\n💰 [Jangan tergoda dunia] — rampasan perang mengalihkan fokus\n😢 [Ujian datang untuk mendewasakan] — Uhud membuat Muslim lebih kuat\n🤲 [Sabar menghadapi kekalahan] — Allah punya rencana yang lebih baik\n💪 [Bangkit dari kekalahan] — setahun setelah Uhud, Islam terus maju!',
+tipicon:'😔',tiptext:'Uhud mengajarkan bahwa ketidaktaatan kepada pemimpin bisa mengubah kemenangan menjadi kekalahan! 🌟'}
+]},
+{title:'Perang Khandaq',emoji:'⛏️',accent:'#86EFAC',prog:'linear-gradient(90deg,#86EFAC,#16A34A)',
+label:'5 Hijriah · Parit Salman',labelColor:'#86EFAC',
+desc:'10.000 musuh mengepung Madinah! Ide genius Salman Al-Farisi menyelamatkan Islam.',badge:'⛏️ 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#0A1A00,#1A3500,#2A5500)',cbg:'linear-gradient(180deg,#0A1200,#050800)',ctc:'#86EFAC',sbg:'linear-gradient(135deg,#86EFAC,#16A34A)',sub:'7 Halaman · 5 Hijriah',desc:'10.000 musuh mengepung Madinah dari semua arah! Parit genius Salman Al-Farisi menyelamatkan Islam. ⛏️'},
+{bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'⛏️ Hal 1/7',title:'10.000 Musuh Mengepung Madinah! 😱',
+scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="top:14px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">⛈️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #86EFAC)">😱</span>',
+story:'Ini adalah ancaman terbesar dalam sejarah Madinah!\n\nQuraisy berhasil [mengumpulkan semua musuh Islam] dalam satu koalisi besar:\n\n⚔️ Quraisy Makkah: [4.000 prajurit]\n⚔️ Suku Ghatafan: [6.000 prajurit]\n⚔️ Suku-suku Arab lainnya\n\n[Total: 10.000 pasukan!] mengepung Madinah dari segala arah!\n\nKaum muslimin hanya [3.000 orang] di dalam kota.\n\nNabi ﷺ bermusyawarah dengan para sahabat: [Bagaimana cara terbaik bertahan?] 🤔',
+tipicon:'⛏️',tiptext:'10.000 vs 3.000! Tapi Allah tidak pernah meninggalkan orang yang beriman. 🌟'},
+{bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'💡 Hal 2/7',title:'Ide Genius Salman Al-Farisi! 💡',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s">⛏️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #86EFAC)">💡</span>',
+story:'[Salman Al-Farisi] angkat bicara:\n\n[Ya Rasulullah! Di Persia, kami menggali parit saat dikepung musuh!]\n\nNabi ﷺ langsung setuju — ini adalah [taktik baru yang tidak dikenal orang Arab]!\n\nSeluruh kaum muslimin bergotong royong menggali parit sepanjang [5 km] dalam [6 hari!]\n\nNabi ﷺ sendiri ikut menggali, mengangkat tanah, dan [berpuasa bersama para sahabat yang kelelahan]!\n\nBahkan perut Nabi sempat diganjal batu karena lapar! 😔\n\nTapi semangat tidak pernah padam! 💪',
+tipicon:'💡',tiptext:'Ilmu dari Persia digunakan Salman untuk menyelamatkan Islam! Setiap ilmu bisa bermanfaat di jalan Allah. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'😤 Hal 3/7',title:'Musuh Terkejut dengan Parit! 😤',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 16px #86EFAC)">⛏️</span><span class="fl" style="bottom:65px;left:44%;font-size:32px;--fd:2.5s">😤</span><span class="ch" style="right:22%;font-size:65px;filter:grayscale(0.3)">😱</span>',
+story:'Saat 10.000 pasukan tiba di depan Madinah...\n\nMereka terkejut melihat [parit lebar dan dalam] membentang di hadapan mereka!\n\nPanglima Quraisy berkata: [Ini taktik yang tidak pernah dikenal orang Arab! Ini pasti akal orang Persia!]\n\nPasukan musuh [tidak bisa menyeberangi parit]!\n\nSemua usaha untuk menyeberang digagalkan oleh pemanah Muslim.\n\nHanya [satu jagoan Quraisy — Amr bin Abd Wudd] yang berhasil melompati parit... dan ia langsung dihadapi Ali bin Abi Thalib! ⚔️',
+tipicon:'😤',tiptext:'Parit membuat 10.000 musuh tidak berdaya! Strategi cerdas mengalahkan kekuatan jumlah. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'⚔️ Hal 4/7',title:'Ali vs Jagoan Quraisy! ⚔️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #86EFAC)">🦁</span><span class="fl" style="bottom:65px;left:44%;font-size:32px;--fd:2.5s">⚔️</span><span class="ch" style="right:22%;font-size:68px;filter:grayscale(0.4)">😤</span>',
+story:'[Amr bin Abd Wudd] — dijuluki setara seribu prajurit — melompati parit!\n\nIa berteriak: [Siapa yang berani melawanku?!]\n\n[Ali bin Abi Thalib] maju dengan tenang.\n\nNabi ﷺ berkata: [Ini Amr!]\nAli menjawab: [Aku juga Ali!]\n\nDuel pun terjadi... dan [Ali berhasil mengalahkan Amr]!\n\nKemenangan Ali membuat semangat musuh jatuh total.\n\nNabi ﷺ bersabda: [Duel Ali dengan Amr di Khandaq lebih baik dari seluruh amal umatku!] 🌟',
+tipicon:'⚔️',tiptext:'Ali mengalahkan jagoan yang setara seribu prajurit! Keberanian dengan iman mengalahkan segalanya. 🌟'},
+{bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌬️ Hal 5/7',title:'Angin Allah Mengalahkan Musuh! 🌬️',
+scene:'<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.5s">🌬️</span><span class="fl" style="top:10px;right:14%;font-size:32px;--fd:2.8s;--fdl:0.3s">💨</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.3s;--fdl:0.5s">🌬️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #86EFAC)">🌙</span>',
+story:'Pengepungan berlangsung [hampir sebulan]...\n\nKaum muslimin mulai kelelahan dan kelaparan.\n\nNabi ﷺ berdoa: [Ya Allah, Yang Menurunkan Kitab dan Yang Cepat Perhitungan-Nya, kalahkanlah pasukan berserikat ini!] 🤲\n\nAllah mengabulkan!\n\n[Angin kencang yang sangat dahsyat] menyerang perkemahan musuh — tenda-tenda beterbangan, periuk-periuk terbalik, api padam!\n\nMusuh panik dan kacau...\n\nDan Allah mengirimkan [Malaikat yang menimbulkan ketakutan di hati mereka]!\n\nAbu Sufyan pun memerintahkan: [Mundur!] 😲',
+tipicon:'🌬️',tiptext:'Allah mengirimkan angin dan malaikat untuk mengusir 10.000 musuh! Doa Nabi dikabulkan Allah. Subhanallah! 🌟'},
+{bg:'linear-gradient(180deg,#0A1A00,#1A2A00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'💡 Hal 6/7',title:'Pelajaran dari Perang Khandaq ⛏️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #86EFAC)">⛏️</span>',
+story:'Dari Perang Khandaq, kita belajar! 📚\n\n💡 [Strategi cerdas mengalahkan jumlah] — parit 5km menghadang 10.000 musuh\n🌍 [Ilmu dari manapun bisa digunakan] — taktik Persia menyelamatkan Islam\n🤲 [Doa adalah senjata terkuat] — angin Allah mengusir musuh\n💪 [Gotong royong] — Nabi ikut menggali bersama sahabat\n🌬️ [Pertolongan Allah datang saat paling dibutuhkan]',
+tipicon:'⛏️',tiptext:'Khandaq mengajarkan bahwa kecerdasan strategi ditambah doa yang tulus adalah kombinasi yang tidak terkalahkan! 🌟'}
+]},
+{title:'Fathu Makkah',emoji:'🕌',accent:'#FDE68A',prog:'linear-gradient(90deg,#FDE68A,#D97706)',
+label:'8 Hijriah · Pembebasan Makkah',labelColor:'#FDE68A',
+desc:'Kota Makkah dibebaskan tanpa pertumpahan darah! Nabi ﷺ memaafkan semua musuhnya.',badge:'🕌 8 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A1000,#3A2500,#6A4000)',cbg:'linear-gradient(180deg,#1A1000,#0D0800)',ctc:'#FDE68A',sbg:'linear-gradient(135deg,#FDE68A,#D97706)',sub:'8 Halaman · 8 Hijriah',desc:'Makkah dibebaskan tanpa pertumpahan darah! 10.000 prajurit masuk Makkah dan Nabi memaafkan semua musuh. 🕌'},
+{bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'🕌 Hal 1/8',title:'8 Tahun Perjuangan Berbuah! 🌟',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FDE68A)">🕌</span>',
+story:'8 tahun setelah Nabi ﷺ terusir dari Makkah...\n\nSaatnya [kembali membebaskan kota yang paling dicintainya]!\n\nQuraisy melanggar Perjanjian Hudaibiyah dengan menyerang sekutu Muslim.\n\nNabi ﷺ bergerak dengan [10.000 prajurit] — kekuatan terbesar yang belum pernah ada!\n\nAbu Sufyan — pemimpin Quraisy — keluar dan berkata:\n[Tidak ada harapan melawan kekuatan sebesar ini...]\n\nAbu Sufyan pun [masuk Islam] dan Nabi memberi perlindungan kepada siapapun yang masuk rumahnya! 🌟',
+tipicon:'🕌',tiptext:'8 tahun berjuang, akhirnya Makkah bebas! Kesabaran panjang selalu berbuah kemenangan yang manis. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003A20)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌿 Hal 2/8',title:'Masuk Makkah dengan Damai 🌿',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE68A)">🌙</span>',
+story:'10.000 prajurit Muslim bergerak masuk Makkah dalam [4 barisan dari 4 arah]!\n\nNabi ﷺ masuk dengan [kepala menunduk penuh rasa syukur] sambil membaca:\n[Sungguh Kami telah memberikan kepadamu kemenangan yang nyata!]\n\nPertempuran hampir tidak ada — hanya [12 orang gugur] dalam insiden kecil.\n\nNabi ﷺ segera menuju Kabah...\n\nDengan tangan beliau sendiri, [360 berhala di sekitar Kabah dijatuhkan] satu per satu!\n\nNabi membaca: [Kebenaran telah datang dan kebatilan telah lenyap!] ✨',
+tipicon:'🌿',tiptext:'Makkah dibebaskan hampir tanpa darah! Itulah keistimewaan Fathu Makkah yang tidak tertandingi. 🌟'},
+{bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'❤️ Hal 3/8',title:'Pemaafan Terbesar Sepanjang Sejarah ❤️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #FDE68A)">❤️</span>',
+story:'Para pemuka Quraisy berkumpul di depan Nabi ﷺ dengan penuh rasa takut...\n\nMereka yang dulu [menyiksa, mengusir, dan membunuh kaum muslimin] kini berdiri menunduk.\n\nNabi ﷺ bertanya: [Apa yang kalian harapkan dariku?]\n\nMereka menjawab: [Perlakuan baik, wahai saudara yang mulia!]\n\nNabi ﷺ berkata:\n[Pergilah! Kalian semua [BEBAS]! Tidak ada hukuman hari ini!] ❤️\n\nSubhanallah! Ini adalah [pemaafan terbesar dalam sejarah umat manusia!] 😭🌟',
+tipicon:'❤️',tiptext:'Nabi memaafkan semua musuh yang pernah menyiksanya! Tidak ada pemimpin yang pernah melakukan ini sebelumnya. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'🎵 Hal 4/8',title:'Azan Bilal di Atas Kabah! 🎵',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE68A)">📣</span>',
+story:'Nabi ﷺ memerintahkan [Bilal bin Rabah] untuk naik ke atas Kabah!\n\nBilal yang dulu budak hina yang disiksa di atas pasir panas Makkah...\n\nKini [berdiri di atas Kabah] dan mengumandangkan azan!\n\n[Allahu Akbar! Allahu Akbar!]\n\nSeluruh Makkah hening mendengar suara Bilal yang menggetarkan!\n\nPara pemuka Quraisy yang dulu menyiksanya hanya bisa [tertunduk diam].\n\nItulah keagungan Islam — [yang dulu diinjak kini dimuliakan]! 😭🌟',
+tipicon:'🎵',tiptext:'Bilal yang dulu disiksa di Makkah kini azan di atas Kabah! Islam membuktikan semua manusia setara. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003A20)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌍 Hal 5/8',title:'Masuk Islam Berbondong-bondong! 🌍',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🌍</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🌏</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE68A)">🕌</span>',
+story:'Setelah Fathu Makkah, terjadi hal yang luar biasa!\n\nSeluruh suku Arab seakan menunggu momen ini.\n\n[Delegasi dari seluruh penjuru Arabia] berdatangan ke Madinah untuk menyatakan keislaman mereka!\n\nAllah menyebut ini dalam Al-Quran:\n[Apabila telah datang pertolongan Allah dan kemenangan, dan kamu melihat manusia masuk agama Allah berbondong-bondong...]\n\nRibu-ribuan orang masuk Islam setelah Fathu Makkah!\n\n[Islam bukan lagi agama sekelompok orang — Islam menjadi agama seluruh Arabia!] 🌟',
+tipicon:'🌍',tiptext:'Setelah Fathu Makkah, Arab masuk Islam berbondong-bondong! Inilah puncak kemenangan dakwah Nabi ﷺ. 🌟'},
+{bg:'linear-gradient(180deg,#1A1000,#201800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'💡 Hal 6/8',title:'Pelajaran dari Fathu Makkah 🕌',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FDE68A)">🕌</span>',
+story:'Dari Fathu Makkah, kita belajar! 📚\n\n❤️ [Pemaafan adalah kekuatan terbesar] — Nabi memaafkan semua musuhnya\n🕌 [Sabar membawa kemenangan] — 8 tahun perjuangan akhirnya berbuah\n🎵 [Yang dizalimi akan dimuliakan] — Bilal azan di atas Kabah\n🌍 [Kemenangan dengan dakwah, bukan kekerasan] — hampir tanpa pertumpahan darah\n💪 [Rendah hati dalam kemenangan] — Nabi masuk Makkah dengan kepala menunduk',
+tipicon:'🕌',tiptext:'Fathu Makkah adalah puncak kemenangan Islam — diraih dengan kesabaran, doa, dan pemaafan! 🌟'}
+]},
+{title:'Perang Hunain',emoji:'🏹',accent:'#E879F9',prog:'linear-gradient(90deg,#E879F9,#9333EA)',
+label:'8 Hijriah · Jangan Sombong!',labelColor:'#E879F9',
+desc:'Setelah Fathu Makkah, hampir kalah karena bangga diri. Allah tegur langsung!',badge:'🏹 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0A1A,#350A35,#500A50)',cbg:'linear-gradient(180deg,#180818,#0C040C)',ctc:'#E879F9',sbg:'linear-gradient(135deg,#E879F9,#9333EA)',sub:'6 Halaman · 8 Hijriah',desc:'Setelah Fathu Makkah, pasukan Islam hampir kalah karena bangga diri. Allah langsung menegur dalam Al-Quran! 🏹'},
+{bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+badge:'🏹 Hal 1/6',title:'Pasukan Terbesar — Tapi Hampir Kalah! 😱',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #E879F9)">😱</span>',
+story:'Setelah Fathu Makkah, umat Islam menghadapi suku [Hawazin dan Tsaqif] — dua suku paling kuat di Arabia!\n\nKali ini pasukan Muslim sangat besar: [12.000 prajurit]!\n\nSebagian sahabat berbisik dengan bangga:\n[Kali ini kita tidak akan kalah — kita terlalu banyak!]\n\nNabi ﷺ mendengar ini dan khawatir...\n\nDan benar! Saat memasuki lembah Hunain, [ribuan pemanah musuh tiba-tiba menyerang dari semua sisi]!\n\nPasukan Muslim yang 12.000 itu [lari cerai-berai dalam kepanikan!] 😱',
+tipicon:'🏹',tiptext:'12.000 prajurit hampir kalah karena sebagian bangga diri! Kesombongan adalah racun yang paling berbahaya. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'💪 Hal 2/6',title:'Nabi ﷺ Maju Sendirian! 💪',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #E879F9)">🌙</span>',
+story:'Saat pasukan lari, [Nabi ﷺ tidak bergerak satu langkah pun]!\n\nBeliau berseru keras:\n[Ana an-Nabiyyu la kadzib! Ana ibn Abdul Muthalib!]\n[Aku adalah Nabi, ini bukan bohong! Aku putra Abdul Muthalib!]\n\nHanya sekitar [80-100 sahabat] yang tetap bertahan di sisi Nabi!\n\nNabi ﷺ memerintahkan Abbas untuk memanggil semua yang lari:\n[Wahai kaum Anshar! Wahai para sahabat pohon Ridwan!]\n\nSatu per satu mereka kembali dengan malu-malu... dan perang pun berbalik arah! 💪',
+tipicon:'💪',tiptext:'Nabi ﷺ tidak lari meski ditinggal sebagian besar pasukan! Itulah keberanian yang sejati. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A1A,#280A28)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Hunain 🏹',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #E879F9)">🏹</span>',
+story:'Dari Perang Hunain, kita belajar! 📚\n\n🏹 [Jangan sombong dengan kekuatan] — 12.000 hampir kalah karena bangga diri\n💪 [Pemimpin sejati tidak lari] — Nabi tetap teguh sendirian\n🤲 [Kemenangan hanya dari Allah] — bukan dari jumlah pasukan\n😱 [Ujian datang di saat terduga] — saat paling kuat justru diuji\n📖 [Allah tegur langsung dalam Al-Quran] — Surah At-Taubah ayat 25',
+tipicon:'🏹',tiptext:'Hunain mengajarkan bahwa jumlah besar bukan jaminan kemenangan — hanya tawakkal kepada Allah yang menjamin! 🌟'}
+]},
+{title:'Perang Tabuk',emoji:'🏜️',accent:'#4ADE80',prog:'linear-gradient(90deg,#4ADE80,#16A34A)',
+label:'9 Hijriah · Ujian Iman & Harta',labelColor:'#4ADE80',
+desc:'Jihad terberat — panas terik, jauh, dan miskin. Ujian iman dan pengorbanan harta.',badge:'🏜️ 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001A0A,#003518,#006030)',cbg:'linear-gradient(180deg,#001508,#000A04)',ctc:'#4ADE80',sbg:'linear-gradient(135deg,#4ADE80,#16A34A)',sub:'6 Halaman · 9 Hijriah',desc:'Perang Tabuk — jihad terberat! Panas 40 derajat, jarak jauh, perbekalan minim, tapi iman tidak pernah goyah. 🏜️'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🏜️ Hal 1/6',title:'Melawan Romawi — Kekuatan Terbesar! 🏜️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #4ADE80)">🏜️</span>',
+story:'Tabuk adalah ekspedisi paling berat yang pernah dilakukan Muslim!\n\nMereka harus menghadapi [pasukan Romawi] — kekuatan super power dunia saat itu!\n\nKondisi saat berangkat sangat berat:\n🌡️ [Musim panas terik] — suhu mencapai 40+ derajat\n🏜️ [Jarak sangat jauh] — 700+ km dari Madinah\n🍽️ [Perbekalan sangat kurang]\n💸 [Kondisi ekonomi sedang sulit]\n\nNabi ﷺ menyerukan jihad...\n\nDan [37.000 prajurit Muslim] menyambut seruan itu! 💪',
+tipicon:'🏜️',tiptext:'37.000 prajurit Muslim rela pergi ke Tabuk meski kondisi sangat berat! Itulah kekuatan iman yang sesungguhnya. 🌟'},
+{bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'💰 Hal 2/6',title:'Pengorbanan Harta yang Luar Biasa 💰',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s">💰</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #4ADE80)">💰</span>',
+story:'Untuk membiayai ekspedisi Tabuk, para sahabat berlomba-lomba berinfak:\n\n💰 [Utsman bin Affan] menyumbang [1000 dinar + 300 unta + 50 kuda]!\n\n🧺 [Umar bin Khattab] membawa separuh seluruh hartanya.\n\n😢 Tapi yang paling mengharukan:\n[Abu Aqil] — seorang fakir — hanya bisa menyumbang [2 sha\'  kurma] hasil kerja semalam!\n\nOrang munafik mengejek: [Allah tidak butuh sedekah secuil itu!]\n\nNabi ﷺ menjawab: [Abu Aqil telah menyedekahkan semua yang dia miliki — itu lebih mulia dari segalanya!] 🌟',
+tipicon:'💰',tiptext:'Abu Aqil menyedekahkan semua yang ia punya meski hanya sedikit! Keikhlasan yang dinilai, bukan jumlahnya. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#002A14)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#16A34A',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#16A34A,#0A4A25',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Tabuk 🏜️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(74,222,128,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #4ADE80)">🏜️</span>',
+story:'Dari Perang Tabuk, kita belajar! 📚\n\n🏜️ [Iman diuji di kondisi paling berat] — panas, lapar, jauh, tapi tetap berangkat\n💰 [Berinfaklah sesuai kemampuan] — Abu Aqil lebih mulia dari yang kaya tapi kikir\n🤲 [Tawakkal kepada Allah] — Romawi tidak jadi berperang tanpa sebab yang jelas\n😔 [Waspadai kemunafikan] — Tabuk membuka siapa yang benar-benar beriman\n💪 [Pengorbanan harta adalah bukti iman]',
+tipicon:'🏜️',tiptext:'Tabuk mengajarkan bahwa jihad yang sesungguhnya adalah melawan rasa malas dan cinta dunia! 🌟'}
+]},
+{title:'Perang Mu\'tah',emoji:'🦅',accent:'#FBBF24',prog:'linear-gradient(90deg,#FBBF24,#D97706)',
+label:'8 Hijriah · vs Romawi',labelColor:'#FBBF24',
+desc:'Melawan 200.000 pasukan Romawi dengan 3.000 Muslim! Khalid bin Walid jadi legenda.',badge:'🦅 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0A00,#3D1A00,#6A2A00)',cbg:'linear-gradient(180deg,#1A0800,#0D0400)',ctc:'#FBBF24',sbg:'linear-gradient(135deg,#FBBF24,#D97706)',sub:'6 Halaman · 8 Hijriah',desc:'3.000 Muslim vs 200.000 Romawi! Perang ini melahirkan gelar Saifullah untuk Khalid bin Walid. 🦅'},
+{bg:'linear-gradient(180deg,#1A0A00,#3D1A00)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+badge:'🦅 Hal 1/6',title:'3.000 vs 200.000! 😱',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #FBBF24)">😱</span>',
+story:'Nabi ﷺ mengirim pasukan ke Syam untuk menyebarkan dakwah.\n\nTapi utusan Nabi [dibunuh] oleh penguasa setempat yang didukung Romawi!\n\nNabi ﷺ mengirim pasukan [3.000 orang] untuk meminta pertanggungjawaban.\n\nSampai di sana mereka menemukan:\n[200.000 pasukan Romawi] bersama bala bantuan lainnya!\n\nTotal musuh: [200.000+ prajurit berbaju besi!]\n\nPara sahabat bermusyawarah: mundur atau tetap maju?\n\n[Abdullah bin Rawahah] berkata: [Kita tidak datang untuk jumlah tapi untuk iman!] 💪',
+tipicon:'🦅',tiptext:'3.000 vs 200.000 — perbandingan 1:66! Tapi iman membuat mereka tidak gentar. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'⚔️ Hal 2/6',title:'Tiga Panglima Gugur Satu per Satu ⚔️',
+scene:'<span class="fl" style="top:10px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#600800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FBBF24)">🦅</span>',
+story:'Nabi ﷺ menunjuk tiga panglima berturut-turut:\n\n1️⃣ [Zaid bin Haritsah] — panglima pertama, gugur syahid! 😢\n2️⃣ [Jafar bin Abi Thalib] — mengambil panji, kedua tangannya putus, gugur syahid! Ia memeluk panji dengan dadanya! 😢\n3️⃣ [Abdullah bin Rawahah] — panglima ketiga, juga gugur syahid! 😢\n\nNabi ﷺ di Madinah mengetahui ini melalui wahyu dan [menangis].\n\nBeliau bersabda: [Kemudian panji diambil oleh Pedang Allah — [Khalid bin Walid]!] ⚔️',
+tipicon:'⚔️',tiptext:'Tiga panglima gugur satu per satu tapi panji Islam tidak jatuh! Itulah semangat syahid yang sesungguhnya. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A00,#1E0C00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Mu\'tah 🦅',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FBBF24)">🦅</span>',
+story:'Dari Perang Mu\'tah, kita belajar! 📚\n\n🦅 [Iman melampaui kalkulasi] — 3.000 tidak takut melawan 200.000\n😢 [Syahid adalah kehormatan] — tiga panglima gugur dengan mulia\n⚔️ [Saifullah lahir di Mutah] — Khalid mendapat gelar Pedang Allah\n💪 [Terus berjuang meski pemimpin gugur] — panji Islam tidak pernah jatuh\n🤲 [Nabi mengetahui dari jauh] — wahyu Allah selalu menjaga umat-Nya',
+tipicon:'🦅',tiptext:'Mutah mengajarkan bahwa perjuangan tidak boleh berhenti meski pemimpin gugur! Islam terus bergerak maju. 🌟'}
+]}
+];
+
+var KHALIFAH=[
+{title:'Perang Riddah',emoji:'⚖️',accent:'#A5B4FC',prog:'linear-gradient(90deg,#A5B4FC,#4F46E5)',
+label:'Zaman Abu Bakar · 11 Hijriah',labelColor:'#A5B4FC',
+desc:'Abu Bakar melawan kaum murtad dan yang menolak zakat. Menyelamatkan Islam dari kehancuran!',badge:'⚖️ 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#0A0A20,#1A1A40,#2A2A60)',cbg:'linear-gradient(180deg,#0A0A1E,#050510)',ctc:'#A5B4FC',sbg:'linear-gradient(135deg,#A5B4FC,#4F46E5)',sub:'6 Halaman · Zaman Abu Bakar',desc:'Setelah Nabi wafat, banyak suku Arabia murtad. Abu Bakar berdiri tegas menyelamatkan Islam! ⚖️'},
+{bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+badge:'⚖️ Hal 1/6',title:'Krisis Terbesar Setelah Nabi Wafat! ⚖️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌑</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">⛈️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #A5B4FC)">⚖️</span>',
+story:'Ketika Nabi Muhammad ﷺ wafat, [krisis besar melanda umat Islam]!\n\nBanyak suku Arabia yang masuk Islam karena takut atau terpaksa, kini kembali murtad!\n\nMereka berkata: [Kami taat kepada Muhammad, tapi Muhammad sudah mati!]\n\nDan yang lebih mengkhawatirkan — [banyak yang menolak membayar zakat]!\n\n[Musailamah Al-Kadzab] — nabi palsu — muncul dengan pengikut ribuan!\n\nBeberapa sahabat mengusulkan kompromi dengan kaum pembangkang...\n\nTapi [Abu Bakar berdiri tegas]! ⚖️',
+tipicon:'⚖️',tiptext:'Abu Bakar menghadapi krisis terbesar pasca Nabi wafat dengan ketegasan yang luar biasa! 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'💪 Hal 2/6',title:'Ketegasan Abu Bakar yang Menyelamatkan Islam 💪',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #A5B4FC)">💪</span>',
+story:'Abu Bakar berkata dengan lantang:\n\n[Demi Allah! Aku akan perangi siapapun yang memisahkan antara sholat dan zakat!]\n[Jika mereka menolak memberikan zakat padaku padahal dulu mereka memberikannya kepada Rasulullah ﷺ — [aku PASTI akan memerangi mereka]!]\n\nUmar bin Khattab yang awalnya ragu akhirnya berkata:\n[Aku melihat Allah telah melapangkan dada Abu Bakar untuk berperang!]\n\nAbu Bakar mengirim [11 pasukan] ke berbagai penjuru Arabia secara bersamaan!\n\n[Islam diselamatkan oleh ketegasan Abu Bakar!] 🌟',
+tipicon:'💪',tiptext:'Abu Bakar sendirian yang tegas saat semua ragu! Satu orang yang benar bisa menyelamatkan segalanya. 🌟'},
+{bg:'linear-gradient(180deg,#0A0A20,#141428)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Riddah ⚖️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #A5B4FC)">⚖️</span>',
+story:'Dari Perang Riddah, kita belajar! 📚\n\n⚖️ [Iman tidak bisa dipilah-pilah] — sholat dan zakat tidak bisa dipisah\n💪 [Pemimpin harus tegas dalam kebenaran] — Abu Bakar tidak kompromi\n🕌 [Islam diselamatkan di momen paling kritis]\n📖 [Al-Quran terjaga] — Perang Yamamah melahirkan pengumpulan Al-Quran\n🌟 [Satu jiwa yang teguh bisa mengubah sejarah] — Abu Bakar melakukannya',
+tipicon:'⚖️',tiptext:'Riddah mengajarkan bahwa iman harus utuh — tidak bisa menerima sebagian dan menolak sebagian! 🌟'}
+]},
+{title:'Perang Qadisiyah',emoji:'🏰',accent:'#FB923C',prog:'linear-gradient(90deg,#FB923C,#EA580C)',
+label:'Zaman Umar · 14 Hijriah',labelColor:'#FB923C',
+desc:'Sa\'ad bin Abi Waqqash menghancurkan kekaisaran Persia! Puncak peradaban Islam.',badge:'🏰 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0500,#3A0E00,#6A1A00)',cbg:'linear-gradient(180deg,#180400,#0C0200)',ctc:'#FB923C',sbg:'linear-gradient(135deg,#FB923C,#EA580C)',sub:'6 Halaman · Zaman Umar',desc:"Sa'ad bin Abi Waqqash memimpin 30.000 Muslim menghancurkan kekaisaran Persia yang ribuan tahun berdiri! 🏰"},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'🏰 Hal 1/6',title:'Melawan Kekaisaran Persia! 🏰',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s">🏰</span><span class="fl" style="bottom:58px;right:8%;font-size:36px;--fd:3.5s;--fdl:0.5s">🐘</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FB923C)">🏰</span>',
+story:'Di zaman Khalifah Umar bin Khattab, Islam berhadapan dengan [Kekaisaran Persia] — salah satu kerajaan paling kuat di dunia!\n\nPersia memiliki:\n🐘 [Gajah-gajah perang] yang sangat menakutkan\n⚔️ Pasukan terlatih yang sangat banyak\n🏰 Benteng-benteng yang kokoh\n\nKhalifah Umar menunjuk [Sa\'ad bin Abi Waqqash] memimpin [30.000 pasukan Muslim].\n\nSa\'ad bergerak memimpin dari atas tandu karena [sakit bisul yang sangat parah]!\n\nTapi semangatnya tidak pernah padam! 💪',
+tipicon:'🏰',tiptext:"Sa'ad memimpin perang sambil sakit bisul dari atas tandu! Semangat berjuang tidak mengenal kondisi fisik. 🌟"},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'🎺 Hal 2/6',title:'Takbir Menggetarkan Bumi! 🎺',
+scene:'<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.5s">⭐</span><span class="fl" style="top:10px;right:14%;font-size:32px;--fd:2.8s;--fdl:0.3s">⭐</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.3s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FB923C)">🌙</span>',
+story:'Sebelum perang, Sa\'ad memerintahkan semua pasukan untuk [membaca takbir 4 kali bersama-sama]!\n\nAllahu Akbar — 1\nAllahu Akbar — 2\nAllahu Akbar — 3\nAllahu Akbar — 4...\n\n[Suara takbir 30.000 prajurit menggetarkan bumi dan langit!]\n\nGajah-gajah perang Persia yang biasanya membuat musuh ketakutan...\n\n[GAJAH-GAJAH ITU LARI TUNGGANG LANGGANG] mendengar takbir!\n\nPassukan Persia yang menungganginya ikut kacau!\n\nAllah membantu hamba-Nya yang bertakbir! 🌟',
+tipicon:'🎺',tiptext:'Takbir 30.000 prajurit membuat gajah-gajah perang lari! Allahu Akbar adalah senjata paling dahsyat! 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#1E0800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Qadisiyah 🏰',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,146,60,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FB923C)">🏰</span>',
+story:'Dari Perang Qadisiyah, kita belajar! 📚\n\n🏰 [Takbir adalah senjata paling dahsyat] — mengalahkan gajah perang Persia\n💪 [Semangat melampaui kondisi fisik] — Sa\'ad memimpin sambil sakit keras\n🌍 [Islam membawa keadilan] — banyak rakyat Persia yang tertindas justru membantu Muslim\n⭐ [Iman mengalahkan kekuatan dunia] — kekaisaran ribuan tahun runtuh di tangan Islam\n🤲 [Doa sebelum perang adalah kunci]',
+tipicon:'🏰',tiptext:'Qadisiyah mengajarkan bahwa Allahu Akbar bukan sekadar ucapan — itu adalah keyakinan yang mengubah dunia! 🌟'}
+]},
+{title:'Perang Yarmuk',emoji:'🌊',accent:'#6EE7B7',prog:'linear-gradient(90deg,#6EE7B7,#059669)',
+label:'Zaman Abu Bakar-Umar · 13 Hijriah',labelColor:'#6EE7B7',
+desc:'Pertempuran terbesar melawan Romawi! 40.000 Muslim vs 240.000 Romawi. Islam menang!',badge:'🌊 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001A10,#003525,#006040)',cbg:'linear-gradient(180deg,#001510,#000A08)',ctc:'#6EE7B7',sbg:'linear-gradient(135deg,#6EE7B7,#059669)',sub:'6 Halaman · 13 Hijriah',desc:'Pertempuran terbesar dalam sejarah Islam! 40.000 Muslim vs 240.000 Romawi. Kemenangan yang mengubah sejarah dunia. 🌊'},
+{bg:'linear-gradient(180deg,#001A10,#003525)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'🌊 Hal 1/6',title:'40.000 vs 240.000 — Pertarungan Epik! 🌊',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #6EE7B7)">🌊</span>',
+story:'Ini adalah [salah satu pertempuran terbesar dalam sejarah dunia]!\n\nKekaisaran Romawi Timur mengirim [240.000 pasukan] untuk menghentikan ekspansi Islam di Syam!\n\nPasukan Muslim hanya [40.000 orang] — dipimpin [Khalid bin Walid]!\n\nRomawi sangat percaya diri — 6 kali lipat lebih banyak!\n\nTapi pertempuran berlangsung [6 hari penuh]...\n\nDan hasilnya mengejutkan seluruh dunia:\n[Islam menang telak!] 🌟',
+tipicon:'🌊',tiptext:'40.000 vs 240.000 — perbandingan 1:6! Tapi kemenangan Islam membuktikan bahwa pertolongan Allah tidak terbatas. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'⚔️ Hal 2/6',title:'Khalid bin Walid — Legenda Yarmuk ⚔️',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #6EE7B7)">⚔️</span>',
+story:'Di Yarmuk, Khalid bin Walid menunjukkan [kejeniusan militer tertingginya]!\n\nIa membagi pasukan menjadi [40 unit kecil yang bergerak fleksibel].\n\nStrategi Khalid membuat formasi Romawi yang besar [tidak efektif dan kacau]!\n\nPaling heroik: saat pasukan Romawi hampir menerobos barisan, Khalid [berpindah titik pertempuran 9 kali dalam satu hari!]\n\nPara prajurit berkata: [Kita tidak pernah melihat seseorang bergerak secepat Khalid!]\n\nDi Yarmuk, [9 pedang Khalid patah] karena digunakan terus-menerus! 😲🌟',
+tipicon:'⚔️',tiptext:'9 pedang patah dalam satu hari pertempuran! Itulah Saifullah — Pedang Allah yang tidak kenal lelah. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#001E14)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'💡 Hal 3/6',title:'Pelajaran dari Perang Yarmuk 🌊',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #6EE7B7)">🌊</span>',
+story:'Dari Perang Yarmuk, kita belajar! 📚\n\n🌊 [Strategi cerdas mengalahkan jumlah] — 40.000 mengalahkan 240.000\n⚔️ [Khalid lahirkan taktik perang modern] — formasi fleksibel yang revolusioner\n💪 [Semangat tidak kenal lelah] — 9 pedang patah dalam satu hari\n🌍 [Kemenangan membuka pintu Syam] — Damaskus, Yordania, Palestina terbuka\n🤲 [Allah memberikan kemenangan kepada yang bersungguh-sungguh]',
+tipicon:'🌊',tiptext:'Yarmuk mengajarkan bahwa strategi yang cerdas dan semangat yang membara adalah kombinasi yang tidak terkalahkan! 🌟'}
+]},
+{title:'Pembukaan Mesir',emoji:'🌅',accent:'#FDE047',prog:'linear-gradient(90deg,#FDE047,#CA8A04)',
+label:'Zaman Umar · 20 Hijriah',labelColor:'#FDE047',
+desc:'Amr bin Ash membebaskan Mesir! Peradaban Islam masuk ke benua Afrika.',badge:'🌅 5 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A1500,#3A2E00,#5A4500)',cbg:'linear-gradient(180deg,#181200,#0C0A00)',ctc:'#FDE047',sbg:'linear-gradient(135deg,#FDE047,#CA8A04)',sub:'5 Halaman · Zaman Umar',desc:'Amr bin Ash membebaskan Mesir dengan 4.000 prajurit dan membuka pintu Islam ke Afrika! 🌅'},
+{bg:'linear-gradient(180deg,#1A1500,#3A2E00)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+badge:'🌅 Hal 1/5',title:'Amr bin Ash — Penakluk Mesir 🌅',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s">🏛️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE047)">🌅</span>',
+story:'[Amr bin Ash] adalah diplomat dan jenderal genius yang masuk Islam setelah Perjanjian Hudaibiyah.\n\nIa mendapat izin dari Khalifah Umar untuk [membuka Mesir].\n\nAmr berangkat dengan hanya [4.000 prajurit]!\n\nMesir saat itu adalah [lumbung pangan terkaya] yang dikuasai Romawi.\n\nPerjalanan dimulai dengan semangat yang luar biasa:\n[Amr bergerak cepat sebelum izin resmi Umar tiba] karena khawatir Umar akan membatalkan! 😄\n\nDan ternyata Umar membiarkannya melanjutkan! 🌟',
+tipicon:'🌅',tiptext:'Amr berangkat dengan 4.000 prajurit untuk membuka Mesir! Keberanian dan inisiatif adalah kunci kejayaan. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003525)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'🌍 Hal 2/5',title:'Islam Membawa Keadilan ke Mesir 🌍',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🌍</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE047)">🌅</span>',
+story:'Sebelum Islam, rakyat Mesir hidup dalam [penindasan berat di bawah Romawi]!\n\nMereka harus membayar pajak yang sangat berat dan diperlakukan sebagai warga kelas dua.\n\nSaat Islam datang:\n🌍 [Pajak dikurangi] — jizyah jauh lebih ringan dari pajak Romawi\n⚖️ [Semua orang diperlakukan adil] — tidak ada diskriminasi\n🕌 [Kebebasan beragama] — tidak dipaksa masuk Islam\n\nBanyak rakyat Mesir yang justru [menyambut dan membantu] pasukan Muslim!\n\nMesir pun terbuka dan [Islam masuk ke Afrika]! 🌟',
+tipicon:'🌍',tiptext:'Islam membawa keadilan ke Mesir yang tertindas! Islam bukan datang untuk menjajah tapi untuk membebaskan. 🌟'},
+{bg:'linear-gradient(180deg,#1A1500,#201800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+badge:'💡 Hal 3/5',title:'Pelajaran dari Pembukaan Mesir 🌅',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,224,71,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FDE047)">🌅</span>',
+story:'Dari Pembukaan Mesir, kita belajar! 📚\n\n🌅 [Islam membawa keadilan, bukan penjajahan]\n🌍 [4.000 mengalahkan kekuatan Romawi di Mesir]\n💪 [Inisiatif dan keberanian Amr bin Ash]\n❤️ [Rakyat yang tertindas menyambut Islam]\n🕌 [Islam masuk ke Afrika — misi yang mengubah sejarah benua]\n\nAmr bin Ash mengajarkan bahwa [kepemimpinan yang adil dan bijaksana] membuat penaklukan tanpa perlu banyak kekerasan! 🌟',
+tipicon:'🌅',tiptext:'Amr mengajarkan bahwa keadilan adalah kunci membuka hati manusia jauh lebih efektif dari pedang! 🌟'}
+]}
+];
+
+var cur={book:null,page:0,total:0,visited:{}};
+
+function buildGrid(data,gridId,offset){
+  var grid=document.getElementById(gridId);
+  data.forEach(function(b,i){
+    var idx=offset+i;
+    var div=document.createElement('div');
+    div.className='bcard c'+idx;
+    div.innerHTML='<div class="cscene">'+b.emoji+'</div><div class="cinfo"><div style="font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;display:inline-block;background:rgba(255,255,255,0.1);color:'+b.labelColor+'">'+b.label+'</div><div class="cnabi">'+b.title+'</div><div class="cdesc">'+b.desc+'</div><span class="cbadge">'+b.badge+'</span></div>';
+    div.onclick=(function(book){return function(){openBook(book);};})(b);
+    grid.appendChild(div);
+  });
+}
+buildGrid(NABI,'gridNabi',0);
+buildGrid(KHALIFAH,'gridKhalifah',8);
+
+function renderStory(t,hb,hc){
+  return t.replace(/\[([^\]]+)\]/g,'<span style="background:'+hb+';color:'+hc+';padding:1px 7px;border-radius:8px;font-weight:800;display:inline">$1</span>').replace(/\n/g,'<br>');
+}
+
+function buildPages(book){
+  var html='',pages=book.pages,total=pages.length-1;
+  pages.forEach(function(p,i){
+    if(p.cover){
+      html+='<div class="page active" data-page="0"><div class="pscene" style="background:'+p.bg+';display:flex;align-items:center;justify-content:center;"><span style="font-size:80px;filter:drop-shadow(0 0 22px '+book.accent+');animation:fl 3.5s ease-in-out infinite">'+book.emoji+'</span></div><div style="background:'+p.cbg+';padding:18px;text-align:center;"><div style="font-family:Baloo 2,cursive;font-size:22px;color:'+p.ctc+';line-height:1.3;margin-bottom:4px">'+book.title+'<br><span style="font-size:14px;opacity:0.7">'+p.sub+'</span></div><p style="font-size:13px;line-height:1.8;font-weight:600;color:'+p.ctc+';opacity:0.82;margin:10px 0 16px">'+p.desc+'</p><button onclick="goToPage(1)" style="font-family:Baloo 2,cursive;font-size:16px;padding:11px 28px;border:none;border-radius:50px;cursor:pointer;background:'+p.sbg+';color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.3)">⚔️ Mulai Cerita ⚔️</button></div></div>';
+    } else {
+      var hl=(p.hl||'#eee,#000').split(','),tip=(p.tip||'#f5f5f5,#333,#ccc').split(','),bl=(p.bl||'#444,#222').split(',');
+      var isLast=(i===total);
+      var prev='<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i-1)+')">← Kembali</button>';
+      var next=isLast?'<button class="pnbtn" style="background:linear-gradient(135deg,#FFD700,#D4A017);color:#5A3E00" onclick="goHome()">🏠 Beranda</button>':'<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i+1)+')">Lanjut →</button>';
+      html+='<div class="page" data-page="'+i+'"><div class="pscene" style="background:'+p.bg+'">'+p.scene+'</div><div class="pcontent" style="background:'+p.cbg+'"><span class="pbadge" style="background:'+p.bc+'">'+p.badge+'</span><div class="ptitle" style="color:'+p.tc+'">'+p.title+'</div><p class="pstory" style="color:'+p.sc+'">'+renderStory(p.story,hl[0],hl[1])+'</p><div class="ptip" style="background:'+tip[0]+';color:'+tip[1]+';border:2px dashed '+tip[2]+'"><span style="font-size:19px;flex-shrink:0">'+p.tipicon+'</span><span>'+p.tiptext+'</span></div></div><div class="pnav" style="background:'+p.cbg+'">'+prev+'<div class="pinfo">'+i+'/'+total+'</div>'+next+'</div></div>';
+    }
+  });
+  return html;
+}
+
+function openBook(book){
+  cur.book=book;cur.page=0;cur.total=book.pages.length-1;cur.visited={};
+  document.getElementById('bwrap').innerHTML=buildPages(book);
+  document.getElementById('tbtitle').textContent=book.title;
+  document.getElementById('pfill').style.background=book.prog;
+  var dr=document.getElementById('dotsrow');dr.innerHTML='';
+  for(var i=0;i<book.pages.length;i++){var d=document.createElement('div');d.className='dot';(function(n){d.onclick=function(){goToPage(n);};})(i);dr.appendChild(d);}
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('bscreen').classList.add('active');
+  goToPage(0);
+}
+function goHome(){document.getElementById('bscreen').classList.remove('active');document.getElementById('home').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function goToPage(n){
+  var pages=document.querySelectorAll('#bwrap .page');
+  for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+  var t=document.querySelector('#bwrap .page[data-page="'+n+'"]');
+  if(t)t.classList.add('active');
+  cur.page=n;cur.visited[n]=true;
+  var dots=document.querySelectorAll('#dotsrow .dot');
+  for(var i=0;i<dots.length;i++){
+    var a=(i===n),v=!!cur.visited[i];
+    dots[i].style.background=a?cur.book.accent:(v?'rgba(255,255,255,0.15)':'');
+    dots[i].style.borderColor=a?cur.book.accent:(v?'rgba(255,255,255,0.35)':'rgba(255,255,255,0.2)');
+    dots[i].style.transform=a?'scale(1.5)':'';
+    dots[i].style.boxShadow=a?('0 0 8px '+cur.book.accent):'';
+  }
+  var pct=n===0?0:Math.round(n/cur.total*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pltext').textContent=n===0?'Cover':('Halaman '+n+' dari '+cur.total);
+  document.getElementById('plpct').textContent=pct+'%';
+  document.getElementById('tbcount').textContent=n===0?'':(n+'/'+cur.total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<script src="premium_features.js"></script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Sahabat Nabi — Jilid 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+.sf{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:0;}50%{opacity:var(--o,.5);}}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+
+#home{background:linear-gradient(180deg,#020818,#060D24,#0A1A3A);align-items:center;padding:20px 16px 50px;}
+.hmoon{font-size:50px;animation:fl 4s ease-in-out infinite;display:block;margin-bottom:4px;}
+.htitle{font-family:'Baloo 2',cursive;font-size:clamp(22px,5.5vw,40px);color:#FFD700;text-align:center;text-shadow:3px 3px 0 rgba(0,0,0,0.4);margin-bottom:3px;}
+.hsub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.hdesc{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;line-height:1.8;font-weight:600;max-width:360px;margin-bottom:22px;}
+.grid{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;}
+.bcard{border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.4);transition:transform .2s;border:1px solid rgba(255,255,255,0.08);}
+.bcard:active{transform:scale(0.97);}
+.cscene{height:100px;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative;overflow:hidden;}
+.cinfo{padding:12px 16px 14px;}
+.cnabi{font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;margin-bottom:2px;}
+.cdesc{font-size:12px;font-weight:600;opacity:0.7;line-height:1.5;}
+.cbadge{display:inline-block;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px;margin-top:6px;}
+.fl{position:absolute;animation:fl var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+
+.c0 .cscene{background:linear-gradient(135deg,#1A1000,#3A2500,#6A4000);}
+.c0 .cinfo{background:linear-gradient(180deg,#1A1000,#0D0800);}
+.c0 .cnabi{color:#FDE68A;} .c0 .cbadge{background:rgba(253,230,138,0.15);color:#FDE68A;border:1px solid rgba(253,230,138,0.3);}
+
+.c1 .cscene{background:linear-gradient(135deg,#1A0500,#3A0E00,#6A1800);}
+.c1 .cinfo{background:linear-gradient(180deg,#180400,#0C0200);}
+.c1 .cnabi{color:#FCA5A5;} .c1 .cbadge{background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);}
+
+.c2 .cscene{background:linear-gradient(135deg,#001A1A,#003535,#006060);}
+.c2 .cinfo{background:linear-gradient(180deg,#001515,#000A0A);}
+.c2 .cnabi{color:#5EEAD4;} .c2 .cbadge{background:rgba(94,234,212,0.15);color:#5EEAD4;border:1px solid rgba(94,234,212,0.3);}
+
+.c3 .cscene{background:linear-gradient(135deg,#1A0A1A,#350A35,#500A50);}
+.c3 .cinfo{background:linear-gradient(180deg,#180818,#0C040C);}
+.c3 .cnabi{color:#E879F9;} .c3 .cbadge{background:rgba(232,121,249,0.15);color:#E879F9;border:1px solid rgba(232,121,249,0.3);}
+
+.c4 .cscene{background:linear-gradient(135deg,#0A0A00,#1A1A00,#2A2A00);}
+.c4 .cinfo{background:linear-gradient(180deg,#0A0A00,#050500);}
+.c4 .cnabi{color:#FDE047;} .c4 .cbadge{background:rgba(253,224,71,0.15);color:#FDE047;border:1px solid rgba(253,224,71,0.3);}
+
+.c5 .cscene{background:linear-gradient(135deg,#001A0A,#003518,#006030);}
+.c5 .cinfo{background:linear-gradient(180deg,#001508,#000A04);}
+.c5 .cnabi{color:#86EFAC;} .c5 .cbadge{background:rgba(134,239,172,0.15);color:#86EFAC;border:1px solid rgba(134,239,172,0.3);}
+
+.c6 .cscene{background:linear-gradient(135deg,#1A0A00,#3D2000,#6A3800);}
+.c6 .cinfo{background:linear-gradient(180deg,#1A0800,#0D0400);}
+.c6 .cnabi{color:#FBBF24;} .c6 .cbadge{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3);}
+
+.c7 .cscene{background:linear-gradient(135deg,#0A0A20,#1A1A40,#2A1A50);}
+.c7 .cinfo{background:linear-gradient(180deg,#0A0A20,#050510);}
+.c7 .cnabi{color:#A5B4FC;} .c7 .cbadge{background:rgba(165,180,252,0.15);color:#A5B4FC;border:1px solid rgba(165,180,252,0.3);}
+
+.bscreen{background:#060D24;align-items:center;padding:0 0 40px;}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;position:sticky;top:0;z-index:10;background:rgba(6,13,36,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.backbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:7px 14px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;background:rgba(255,255,255,0.12);}
+.tbtitle{font-family:'Baloo 2',cursive;font-size:14px;color:#FFD700;font-weight:800;}
+.tbcount{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;}
+.pwrap{width:100%;max-width:520px;padding:8px 16px 0;margin:0 auto;}
+.ptrack{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.pfill{height:100%;border-radius:10px;transition:width .5s;}
+.plabel{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;}
+.dotsrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px 16px 4px;max-width:520px;width:100%;}
+.dot{width:8px;height:8px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;transition:all .3s;flex-shrink:0;}
+.bwrap{width:100%;max-width:520px;padding:10px 16px 0;}
+.page{display:none;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:pin .4s ease;}
+.page.active{display:block;}
+@keyframes pin{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+.pscene{height:220px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+.pcontent{padding:16px 18px 4px;}
+.pbadge{display:inline-block;font-size:10px;font-weight:800;padding:3px 11px;border-radius:20px;margin-bottom:7px;color:white;}
+.ptitle{font-family:'Baloo 2',cursive;font-size:20px;line-height:1.25;margin-bottom:9px;}
+.pstory{font-size:13.5px;line-height:1.85;font-weight:600;}
+.ptip{border-radius:12px;padding:10px 12px;margin:11px 0 4px;font-size:12px;font-weight:700;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 16px;}
+.pnbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:9px 18px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.pnbtn:active{transform:scale(.96);}
+.pinfo{font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.35);}
+.ch{position:absolute;bottom:12px;animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));}
+
+/* Label sahabat */
+.sahabat-label{display:inline-block;font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<div class="screen active" id="home">
+  <span class="hmoon">⭐</span>
+  <div class="htitle">Kisah Sahabat Nabi</div>
+  <div class="hsub">Jilid 1 · Para Pejuang Islam Pertama</div>
+  <p class="hdesc">Kenali para sahabat Nabi Muhammad ﷺ yang luar biasa! Mereka adalah bintang-bintang Islam. 🌟</p>
+  <div class="grid" id="homeGrid"></div>
+  <div style="margin-top:22px;text-align:center;color:rgba(255,255,255,0.3);font-size:11px;font-weight:700;letter-spacing:1px">
+    ⭐ 8 Sahabat · Jilid 1 · Dibuat dengan ❤️
+  </div>
+
+  <!-- Navigasi Shortcut -->
+  <div style="width:100%;max-width:480px;margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">🔗 Navigasi Cepat</div>
+    <div style="display:flex;gap:8px;">
+      <a href="index.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">🌙</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.7);font-weight:800;">Beranda Nabi</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:600;">25 Nabi</div>
+        </div>
+      </a>
+      <a href="sahabat-index.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">⭐</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:#FFD700;font-weight:800;">Index Sahabat</div>
+          <div style="font-size:10px;color:rgba(255,215,0,0.5);font-weight:600;">18 Sahabat</div>
+        </div>
+      </a>
+      <a href="sahabat-nabi-jilid-2.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">⚔️</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.7);font-weight:800;">Jilid 2</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:600;">10 Sahabat</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;color:rgba(255,255,255,0.25);font-size:10px;font-weight:700;letter-spacing:1px">Dibuat dengan ❤️ untuk buah hati tercinta<br><span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span></div>
+</div>
+
+<div class="screen bscreen" id="bscreen">
+  <div class="topbar">
+    <button class="backbtn" onclick="goHome()">← Beranda</button>
+    <div class="tbtitle" id="tbtitle">Kisah Sahabat</div>
+    <div class="tbcount" id="tbcount"></div>
+  </div>
+  <div class="pwrap">
+    <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="plabel"><span id="pltext">Cover</span><span id="plpct">0%</span></div>
+  </div>
+  <div class="dotsrow" id="dotsrow"></div>
+  <div class="bwrap" id="bwrap"></div>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('sf');
+  for(var i=0;i<80;i++){
+    var s=document.createElement('div');s.className='sd';
+    var sz=(Math.random()*2+0.5).toFixed(1);
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100).toFixed(1)+'%;left:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--o:'+(0.4+Math.random()*0.5).toFixed(2)+';--dl:'+(Math.random()*4).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+
+var BOOKS = [
+{
+  title:'Abu Bakar As-Shiddiq', emoji:'🌟', accent:'#FDE68A',
+  prog:'linear-gradient(90deg,#FDE68A,#D97706)',
+  desc:'Sahabat paling dekat dan terpercaya Nabi. Khalifah pertama umat Islam!',
+  badge:'🌟 10 Halaman',
+  label:'Khalifah ke-1', labelColor:'#FDE68A',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A1000,#3A2500,#6A4000)',cbg:'linear-gradient(180deg,#1A1000,#0D0800)',ctc:'#FDE68A',sbg:'linear-gradient(135deg,#FDE68A,#D97706)',sub:'10 Halaman · Khalifah Pertama',desc:'Yuk kenali Abu Bakar, sahabat paling dekat Nabi Muhammad ﷺ! Orang pertama yang percaya kepada Nabi dari kalangan pria dewasa.'},
+    {bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+     badge:'⭐ Hal 1/10',title:'Siapa Abu Bakar? ⭐',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FDE68A)">👴</span>',
+     story:'Abu Bakar memiliki nama lengkap [Abdullah bin Abi Quhafah]. 📜\n\nBeliau lahir 2 tahun setelah Nabi Muhammad ﷺ dan merupakan [sahabat karib Nabi sejak sebelum Islam].\n\nKetika Nabi menyampaikan wahyu pertama, Abu Bakar adalah [orang pertama dari kalangan pria dewasa yang beriman] tanpa ragu sedikit pun!\n\nNabi ﷺ bersabda: [Tidak pernah aku mengajak seseorang masuk Islam kecuali ia ragu-ragu — kecuali Abu Bakar. Ia langsung menerimanya tanpa ragu!] 🌟',
+     tipicon:'⭐',tiptext:'Abu Bakar beriman langsung tanpa ragu! Itulah mengapa ia mendapat gelar As-Shiddiq — yang paling membenarkan. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0800,#1A1400)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'💎 Hal 2/10',title:'As-Shiddiq — Si Maha Membenarkan 💎',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FDE68A)">💎</span>',
+     story:'Saat Nabi Muhammad ﷺ menceritakan peristiwa [Isra dan Miraj] — perjalanan malam ke langit — banyak orang tidak percaya dan menghina Nabi!\n\nTapi Abu Bakar dengan tegas berkata:\n[Jika Muhammad ﷺ yang berkata demikian, maka aku PASTI membenarkannya! Bahkan untuk hal yang lebih menakjubkan dari itu sekalipun!]\n\nSejak itulah Nabi memberinya gelar [As-Shiddiq] — yang paling membenarkan. 💎\n\nSubhanallah! Itulah iman sejati! 🌟',
+     tipicon:'💎',tiptext:'Abu Bakar membenarkan Isra Miraj tanpa ragu! Itulah iman yang kuat kepada Allah dan Rasul-Nya. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0800,#3A1200)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#C2410C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#C2410C,#7C2D12',
+     badge:'💰 Hal 3/10',title:'Membebaskan Budak dengan Hartanya 💰',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">⛓️</span><span class="ch" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💰</span><span class="ch" style="right:22%;font-size:65px;--fdl:0.3s">😊</span>',
+     story:'Abu Bakar adalah seorang pedagang kaya yang sukses.\n\nKetika melihat kaum muslimin yang lemah disiksa karena imannya, Abu Bakar tidak tinggal diam!\n\nIa [mengeluarkan seluruh hartanya] untuk membeli dan membebaskan budak-budak yang disiksa karena beriman kepada Allah!\n\nDi antaranya yang ia bebaskan adalah [Bilal bin Rabah] — muadzin pertama Islam yang terkenal.\n\nAbu Bakar tidak peduli hartanya habis — [iman lebih berharga dari dunia seisinya!] 🌟',
+     tipicon:'💰',tiptext:'Abu Bakar mengorbankan hartanya untuk membebaskan orang yang dizalimi. Harta terbaik adalah yang digunakan untuk kebaikan! 🌟'},
+    {bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+     badge:'🏔️ Hal 4/10',title:'Di Gua Thur — Dua Orang Bersama Allah 🏔️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">⛰️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+     story:'Saat hijrah dari Makkah ke Madinah, Nabi dan Abu Bakar bersembunyi di [Gua Thur] selama 3 hari!\n\nMusuh mendekat hingga hanya beberapa langkah dari mulut gua...\n\nAbu Bakar ketakutan dan berkata: [Ya Rasulullah, kalau mereka melihat ke bawah, mereka akan melihat kita!]\n\nNabi menenangkannya: [Apa pendapatmu tentang dua orang yang ketiganya adalah Allah?]\n\nAllah mengabadikan momen ini dalam Al-Quran:\n[Jangan bersedih, sesungguhnya Allah bersama kita!] ✨',
+     tipicon:'🏔️',tiptext:'Allah selalu bersama orang yang beriman! Seperti Nabi dan Abu Bakar di Gua Thur. 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'⚔️ Hal 5/10',title:'Perang Badar — Ujian Pertama ⚔️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span><span class="fl" style="bottom:65px;left:44%;font-size:32px;--fd:2.8s">⚔️</span><span class="ch" style="right:22%;font-size:65px;--fdl:0.3s">🌙</span>',
+     story:'Di Perang Badar — perang pertama umat Islam — Abu Bakar berdiri di sisi Nabi ﷺ dengan penuh keberanian!\n\nPasukan Muslim hanya [313 orang] melawan [1000 pasukan Quraisy]!\n\nTapi dengan pertolongan Allah, kaum muslimin menang!\n\nDalam perang itu, [putra Abu Bakar sendiri — Abdurrahman — ada di pihak musuh!]\n\nNamun Abu Bakar tetap memilih [Allah dan Rasul-Nya di atas segalanya]. 💪\n\nKelak Abdurrahman masuk Islam dan menjadi sahabat yang mulia. 🌟',
+     tipicon:'⚔️',tiptext:'Abu Bakar memilih Allah dan Rasul-Nya bahkan ketika harus berhadapan dengan putranya sendiri! Itulah iman sejati. 🌟'},
+    {bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+     badge:'💕 Hal 6/10',title:'Kasih Sayang Abu Bakar 💕',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #FDE68A)">💕</span>',
+     story:'Abu Bakar dikenal sebagai sahabat yang [paling lembut hatinya] di antara para sahabat.\n\nNabi ﷺ bersabda: [Orang yang paling pengasih di antara umatku kepada umatku adalah Abu Bakar!]\n\nSetiap hari Abu Bakar berkeliling untuk [memberi makan orang miskin dan menolong yang lemah].\n\nBahkan setelah menjadi khalifah, ia masih [memerah susu domba milik janda tua] di kampungnya setiap pagi!\n\nSederhana, rendah hati, dan penuh kasih sayang. 🌟',
+     tipicon:'💕',tiptext:'Abu Bakar Khalifah tapi masih memerah susu untuk janda tua! Jabatan tidak membuat seseorang sombong. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A0800)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'👑 Hal 7/10',title:'Menjadi Khalifah Pertama! 👑',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FDE68A)">👑</span>',
+     story:'Ketika Nabi Muhammad ﷺ wafat, umat Islam berduka luar biasa.\n\nUmar bin Khattab bahkan berteriak: [Siapa yang berkata Muhammad wafat, akan aku penggal lehernya!]\n\nAbu Bakar tampil dengan tenang dan berkata:\n[Barang siapa menyembah Muhammad, sesungguhnya Muhammad telah wafat. Barang siapa menyembah Allah, sesungguhnya Allah Maha Hidup dan tidak mati!]\n\nUmat pun tenang. Abu Bakar kemudian terpilih sebagai [Khalifah pertama] umat Islam. 👑',
+     tipicon:'👑',tiptext:'Abu Bakar menenangkan umat Islam saat Nabi wafat dengan kata-kata yang bijaksana. Pemimpin sejati tidak panik! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'💪 Hal 8/10',title:'Memerangi Orang yang Murtad 💪',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FDE68A)">💪</span>',
+     story:'Setelah Nabi wafat, banyak suku Arab yang [murtad dan menolak membayar zakat]!\n\nSebagian sahabat mengusulkan untuk bersabar dan kompromi...\n\nTapi Abu Bakar dengan tegas berkata:\n[Demi Allah! Aku akan perangi siapa pun yang memisahkan antara sholat dan zakat! Zakat adalah hak harta — jika mereka menolak membayar zakat padaku sedangkan dulu mereka membayarnya kepada Rasulullah ﷺ, aku PASTI akan memerangi mereka!]\n\nKetegasan Abu Bakar [menyelamatkan Islam] dari perpecahan! 🌟',
+     tipicon:'💪',tiptext:'Abu Bakar tegas dalam menjaga ajaran Islam. Kebaikan harus ditegakkan dengan berani! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'📖 Hal 9/10',title:'Mengumpulkan Al-Quran 📖',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.28),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #FDE68A)">📖</span>',
+     story:'Setelah Perang Yamamah, banyak [penghafal Al-Quran yang gugur] sebagai syahid!\n\nUmar bin Khattab mengusulkan kepada Abu Bakar untuk [mengumpulkan Al-Quran dalam satu mushaf].\n\nAwalnya Abu Bakar ragu: [Bagaimana aku melakukan sesuatu yang tidak pernah dilakukan Rasulullah?]\n\nTapi kemudian ia setuju dan menugaskan [Zaid bin Tsabit] untuk mengumpulkan seluruh ayat Al-Quran.\n\nHasilnya: [Mushaf pertama Al-Quran] tersimpan rapi untuk generasi berikutnya! 📖',
+     tipicon:'📖',tiptext:'Abu Bakar yang memprakarsai pengumpulan Al-Quran! Berkat beliau, kita bisa membaca Al-Quran hingga hari ini. 🌟'},
+    {bg:'linear-gradient(180deg,#1A1000,#2A1800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+     badge:'🌿 Hal 10/10',title:'Wafat dalam Kemuliaan 🌿',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌸</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE68A,rgba(253,230,138,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span>',
+     story:'Abu Bakar menjadi khalifah hanya selama [2 tahun 3 bulan] — tapi prestasinya luar biasa!\n\nBeliau wafat pada usia 63 tahun — sama seperti usia Nabi ﷺ saat wafat.\n\nKata-kata terakhirnya: [Ya Allah, wafatkanlah aku dalam keadaan muslim dan gabungkanlah aku dengan orang-orang yang saleh!] 🤲\n\nBeliau dimakamkan di samping Nabi Muhammad ﷺ di Madinah.\n\nNabi ﷺ pernah bersabda: [Abu Bakar adalah orang yang paling berjasa kepadaku dengan persahabatan dan hartanya!] 🌟',
+     tipicon:'🌿',tiptext:'Abu Bakar wafat di samping Nabi ﷺ — di dunia dan di akhirat selalu bersama! Betapa indahnya persahabatan ini. 🌟'}
+  ]
+},
+{
+  title:'Umar bin Khattab', emoji:'⚡', accent:'#FCA5A5',
+  prog:'linear-gradient(90deg,#FCA5A5,#DC2626)',
+  desc:'Dari musuh Islam menjadi pelindung Islam! Khalifah yang paling ditakuti musuh.',
+  badge:'⚡ 10 Halaman',
+  label:'Khalifah ke-2', labelColor:'#FCA5A5',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0500,#3A0E00,#6A1800)',cbg:'linear-gradient(180deg,#180400,#0C0200)',ctc:'#FCA5A5',sbg:'linear-gradient(135deg,#FCA5A5,#DC2626)',sub:'10 Halaman · Khalifah Kedua',desc:'Yuk kenali Umar bin Khattab! Dari orang yang paling keras memusuhi Islam hingga menjadi pelindung Islam yang paling kuat. ⚡'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+     badge:'⚡ Hal 1/10',title:'Umar Si Singa Quraisy ⚡',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FCA5A5)">🦁</span>',
+     story:'Umar bin Khattab adalah salah satu orang Quraisy yang paling [ditakuti dan disegani] di Makkah!\n\nBertubuh tinggi, kuat, dan bersuara menggelegar.\n\nSebelum masuk Islam, Umar adalah [musuh paling keras Islam] — ia bahkan pernah menyiksa kaum muslimin yang lemah!\n\nNabi ﷺ pernah berdoa:\n[Ya Allah, muliakanlah Islam dengan salah satu dari dua Umar — Umar bin Khattab atau Amr bin Hisyam!]\n\nAllah mengabulkan doa Nabi dengan [Umar bin Khattab!] 🌟',
+     tipicon:'⚡',tiptext:'Allah mengabulkan doa Nabi ﷺ dengan masuk Islamnya Umar! Doa Nabi ﷺ pasti dikabulkan Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#200500,#500A00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'🔥 Hal 2/10',title:'Mau Membunuh Nabi — Malah Masuk Islam! 🔥',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">⚔️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #FCA5A5)">😤</span>',
+     story:'Suatu hari Umar keluar dengan pedang terhunus bertekad [membunuh Nabi Muhammad ﷺ]!\n\nDi tengah jalan ia bertemu seseorang yang memberitahu: [Adikmu Fatimah sudah masuk Islam!]\n\nUmar pun pergi ke rumah adiknya dengan marah.\n\nDi sana ia mendengar bacaan Al-Quran...\n\nHatinya tiba-tiba [gemetar dan bergetar mendengar keindahannya].\n\nIa meminta untuk membacanya dan ketika membaca Surah Thaha... [Umar menangis dan langsung memutuskan masuk Islam!] 😭🌟',
+     tipicon:'🔥',tiptext:'Al-Quran menggerakkan hati Umar yang paling keras sekalipun! Itulah mukjizat Al-Quran. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'📣 Hal 3/10',title:'Islam Jadi Terang-terangan! 📣',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">📣</span>',
+     story:'Sebelum Umar masuk Islam, kaum muslimin [beribadah sembunyi-sembunyi] karena takut.\n\nBegitu Umar masuk Islam, ia langsung berkata kepada Nabi:\n[Ya Rasulullah! Bukankah kita berada di atas kebenaran? Mengapa kita bersembunyi?!]\n\nNabi menjawab: [Benar!]\n\nUmar berkata: [Kalau begitu, mari kita tampil terang-terangan!]\n\nSejak itu, kaum muslimin [sholat terang-terangan di depan Kabah] untuk pertama kalinya!\n\nKarena tidak ada yang berani melawan Umar! 💪',
+     tipicon:'📣',tiptext:'Masuk Islamnya Umar membuat Islam bisa tampil terang-terangan! Itulah dampak satu orang yang beriman. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+     badge:'😈 Hal 4/10',title:'Setan Takut kepada Umar! 😈',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">😈</span>',
+     story:'Nabi Muhammad ﷺ pernah bersabda kepada Umar:\n\n[Demi Dzat yang jiwaku ada di tangan-Nya, tidaklah setan melihatmu berjalan di suatu jalan melainkan ia [pasti akan memilih jalan lain] selain jalanmu!]\n\nSubhanallah! Bahkan setan takut kepada Umar bin Khattab!\n\nIni karena [keimanan, ketegasan, dan keadilan] Umar yang sangat luar biasa.\n\nBahkan dalam mimpi pun, kaum muslimin sering bermimpi melihat Umar mengalahkan setan! 🌟',
+     tipicon:'😈',tiptext:'Setan takut kepada Umar! Orang yang kuat imannya tidak mudah digoda setan. 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'👑 Hal 5/10',title:'Khalifah yang Sangat Adil 👑',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #FCA5A5)">⚖️</span>',
+     story:'Umar menjadi khalifah selama [10 tahun] dan memperluas wilayah Islam hingga luar biasa!\n\nTapi yang paling menakjubkan adalah [keadilannya yang tiada tara]:\n\n🌙 Ia berkeliling kota Madinah sendiri setiap malam untuk memastikan rakyatnya aman.\n🍞 Saat kelaparan melanda, ia [menolak makan daging] sebelum rakyatnya kenyang!\n⚖️ Ia berkata: [Seandainya seekor keledai terperosok di Iraq, aku khawatir Allah akan memintaku pertanggungjawaban!]\n\nBetapa luar biasanya pemimpin ini! 🌟',
+     tipicon:'👑',tiptext:'Umar bertanggung jawab atas setiap rakyatnya bahkan hingga seekor keledai! Itulah pemimpin sejati. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'🌍 Hal 6/10',title:'Penaklukan Besar Umar 🌍',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s;--fdl:0.2s">🌍</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🌏</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FCA5A5)">⚡</span>',
+     story:'Di bawah kepemimpinan Umar, wilayah Islam berkembang luar biasa!\n\n🌍 [Persia] ditaklukkan — kerajaan besar yang sangat kuat!\n🌍 [Romawi Timur] kalah di banyak pertempuran!\n🕌 [Baitul Maqdis (Yerusalem)] dibuka dengan damai!\n\nSaat memasuki Yerusalem, Umar [tidak menunggang kuda] — ia berjalan kaki bersama hambanya secara bergantian!\n\nPenduduk Yerusalem heran melihat pemimpin besar yang begitu [sederhana dan rendah hati]! 🌟',
+     tipicon:'🌍',tiptext:'Umar masuk Yerusalem dengan berjalan kaki! Pemimpin yang besar selalu rendah hati. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'😊 Hal 7/10',title:'Umar Si Pemberani yang Lembut 😊',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">😊</span>',
+     story:'Di balik kegarangannya, Umar memiliki [hati yang sangat lembut].\n\nIa pernah [menangis tersedu-sedu] saat membaca ayat Al-Quran.\n\nIa sering menangis di malam hari karena takut kepada Allah.\n\nIa selalu [mendahulukan janda, anak yatim, dan orang miskin] dalam setiap kebijakannya.\n\nPernah suatu malam ia menemukan seorang ibu yang memasak batu untuk menenangkan anaknya yang kelaparan — Umar langsung [pergi sendiri membawa makanan] dari gudang negara! 🌟',
+     tipicon:'😊',tiptext:'Umar yang keras kepada musuh, sangat lembut kepada rakyat yang lemah! Itulah keseimbangan yang sempurna. 🌟'},
+    {bg:'linear-gradient(180deg,#1A1000,#3A2500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+     badge:'🌙 Hal 8/10',title:'Umar dan Doa Istikharahnya 🌙',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FCA5A5,rgba(252,165,165,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FCA5A5)">🙏</span>',
+     story:'Umar bin Khattab dikenal sebagai orang yang [sangat banyak berkonsultasi dengan Allah] dalam setiap keputusannya.\n\nIa selalu melakukan sholat dan berdoa sebelum mengambil keputusan besar.\n\nIa juga dikenal sering [menangis dalam sholat malamnya] sambil membaca Al-Quran.\n\nUmar pernah berkata:\n[Andai ada orang yang menyerukan dari langit: wahai manusia, kalian semua masuk surga kecuali satu orang — aku khawatir orang itu adalah aku!]\n\nItulah [rasa takut kepada Allah yang sejati]! 🌟',
+     tipicon:'🌙',tiptext:'Umar yang perkasa selalu takut kepada Allah! Takut kepada Allah adalah tanda keimanan yang tinggi. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'⚡ Hal 9/10',title:'Syahid di Mihrab Masjid ⚡',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:2.8s">⚡</span><span class="fl" style="top:10px;right:14%;font-size:30px;--fd:3s;--fdl:0.3s">⚡</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 18px #FCA5A5)">🕌</span>',
+     story:'Umar wafat sebagai [syahid] — kematian yang paling ia impikan!\n\nSaat memimpin sholat Subuh di masjid, [Abu Luluah — seorang budak — menikam Umar beberapa kali!]\n\nUmar jatuh terluka parah...\n\nTapi ia tetap bertanya: [Apakah saya ditikam oleh seorang muslim?]\n\nDijawab: [Bukan, ia orang kafir.]\n\nUmar berkata: [Alhamdulillah, aku bersyukur tidak ada seorang muslim yang membunuhku!] 🤲\n\nUmar wafat 3 hari kemudian dalam keadaan [tenang dan ridha kepada Allah]. ✨',
+     tipicon:'⚡',tiptext:'Umar wafat syahid saat memimpin sholat — kematian paling mulia! Semoga kita juga khusnul khatimah. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#2A0E00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+     badge:'📖 Hal 10/10',title:'Pelajaran dari Umar bin Khattab ⚡',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FCA5A5)">⚡</span>',
+     story:'Dari kisah Umar bin Khattab, kita belajar! 📚\n\n⚡ [Tidak ada kata terlambat untuk beriman] — Umar musuh Islam tapi jadi pelindung Islam\n📖 [Al-Quran bisa mengubah hati siapapun] — bahkan hati yang paling keras\n👑 [Pemimpin yang adil dan rendah hati] — tidak harus mewah untuk dihormati\n😊 [Tegas kepada kejahatan, lembut kepada yang lemah]\n🌙 [Selalu takut dan bertanggung jawab kepada Allah]',
+     tipicon:'⚡',tiptext:'Umar mengajarkan bahwa berubah menjadi lebih baik bisa terjadi kapan saja dan untuk siapa saja! 🌟'}
+  ]
+},
+{
+  title:'Utsman bin Affan', emoji:'💎', accent:'#5EEAD4',
+  prog:'linear-gradient(90deg,#5EEAD4,#0D9488)',
+  desc:'Sahabat yang paling dermawan! Menikah dengan dua putri Nabi dan menyalin Al-Quran.',
+  badge:'💎 8 Halaman',
+  label:'Khalifah ke-3', labelColor:'#5EEAD4',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#001A1A,#003535,#006060)',cbg:'linear-gradient(180deg,#001515,#000A0A)',ctc:'#5EEAD4',sbg:'linear-gradient(135deg,#5EEAD4,#0D9488)',sub:'8 Halaman · Khalifah Ketiga',desc:'Yuk kenali Utsman bin Affan, sahabat paling dermawan! Menikah dengan dua putri Nabi ﷺ secara berturut-turut. 💎'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'💎 Hal 1/8',title:'Dzun Nurain — Pemilik Dua Cahaya 💎',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(94,234,212,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #5EEAD4)">💎</span>',
+     story:'Utsman bin Affan mendapat gelar [Dzun Nurain] yang artinya [pemilik dua cahaya].\n\nIni karena ia menikahi dua putri Nabi Muhammad ﷺ secara berturut-turut!\n\nPertama menikah dengan [Ruqayyah], dan setelah Ruqayyah wafat, ia menikah dengan [Ummu Kultsum].\n\nNabi ﷺ bersabda: [Seandainya aku memiliki putri ketiga, niscaya aku nikahkan dengan Utsman!]\n\nBetapa mulianya Utsman di mata Nabi ﷺ! 🌟',
+     tipicon:'💎',tiptext:'Utsman menikahi dua putri Nabi! Kemuliaan akhlaknya membuat Nabi sangat mencintainya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'💰 Hal 2/8',title:'Mendanai Pasukan Tabuk Seorang Diri! 💰',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">🐪</span><span class="fl" style="bottom:58px;right:8%;font-size:36px;--fd:3.5s;--fdl:0.5s">⚔️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #5EEAD4)">💰</span>',
+     story:'Saat Nabi ﷺ menyerukan Perang Tabuk, kondisi kaum muslimin sangat sulit — [kekurangan dana dan perbekalan]!\n\nNabi ﷺ bersabda: [Siapa yang membekali pasukan Tabuk, ia mendapat ampunan Allah!]\n\nUtsman bangkit dan menyerahkan:\n[300 ekor unta beserta pelana dan muatannya]\n[1000 dinar emas] langsung ke tangan Nabi ﷺ!\n\nNabi ﷺ berdoa: [Ya Allah, ridhai Utsman! Aku ridha kepadanya!]\n\nUtsman terus menyumbang hingga [total 10.000 dinar!] 😲',
+     tipicon:'💰',tiptext:'Utsman mendanai pasukan seorang diri! Harta yang digunakan di jalan Allah adalah investasi terbaik. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'💧 Hal 3/8',title:'Membeli Sumur untuk Umat Islam 💧',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3.5s">💧</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #5EEAD4)">💎</span>',
+     story:'Di Madinah, terdapat sebuah sumur bernama [Bi\'r Ruma] yang dimiliki seorang Yahudi.\n\nAir sumur itu dijual mahal dan kaum muslimin kesulitan mendapatkan air!\n\nNabi ﷺ bersabda: [Siapa yang membeli sumur Bi\'r Ruma dan mewakafkannya untuk kaum muslimin, ia mendapat surga!]\n\nUtsman langsung membeli sumur itu dengan harga yang sangat mahal dan [mewakafkannya gratis untuk seluruh kaum muslimin]!\n\nSumur itu mengalir hingga hari ini — [pahalanya terus mengalir untuk Utsman!] 🌟',
+     tipicon:'💧',tiptext:'Wakaf Utsman masih mengalir pahalanya hingga sekarang! Amal jariyah tidak pernah putus pahalanya. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'📖 Hal 4/8',title:'Menyatukan Mushaf Al-Quran 📖',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(94,234,212,0.28),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #5EEAD4)">📖</span>',
+     story:'Di masa Utsman, Islam sudah menyebar ke berbagai wilayah.\n\nMuncul perbedaan cara membaca Al-Quran di berbagai daerah yang menimbulkan perselisihan!\n\nUtsman mengambil keputusan besar: [menyatukan seluruh mushaf Al-Quran] dalam satu standar bacaan yang baku!\n\nIa memerintahkan penyalinan Al-Quran dan mengirimkannya ke seluruh penjuru wilayah Islam.\n\nMushaf yang kita baca hingga hari ini dikenal sebagai [Mushaf Utsmani]! 📖\n\nSubhanallah! Jasa Utsman abadi selamanya! 🌟',
+     tipicon:'📖',tiptext:'Al-Quran yang kita baca sekarang adalah berkat jasa Utsman! Terima kasih ya Utsman! 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'😊 Hal 5/8',title:'Akhlak Utsman yang Sangat Mulia 😊',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(94,234,212,0.25),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #5EEAD4)">😊</span>',
+     story:'Utsman dikenal memiliki akhlak yang sangat mulia dan tampan parasnya.\n\nNabi ﷺ bersabda: [Orang yang paling pemalu di antara umatku adalah Utsman!]\n\nBahkan [para malaikat pun merasa malu kepada Utsman] — karena kemuliaan akhlaknya!\n\nNabi ﷺ pernah berkata: [Tidakkah aku merasa malu kepada orang yang malaikat-malaikat pun merasa malu kepadanya?]\n\nUtsman tidak pernah berkata kasar, tidak pernah menyakiti siapapun. 🌟',
+     tipicon:'😊',tiptext:'Bahkan malaikat malu kepada Utsman karena kemuliaan akhlaknya! Mari kita jaga akhlak kita. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'❤️ Hal 6/8',title:'Syahid sambil Membaca Al-Quran ❤️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">📖</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌸</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#5EEAD4,rgba(94,234,212,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #5EEAD4)">💎</span>',
+     story:'Di akhir kepemimpinannya, Utsman dikepung oleh kaum pemberontak di rumahnya.\n\nPara sahabat menawarkan untuk membela Utsman dengan pedang...\n\nTapi Utsman [menolak agar tidak ada darah yang tumpah karena dirinya]!\n\nIa duduk membaca Al-Quran...\n\nDarah Utsman menetes di atas mushaf Al-Quran tepat di ayat:\n[Maka Allah akan mencukupi engkau dari mereka — dan Dia Maha Mendengar lagi Maha Mengetahui!]\n\nUtsman wafat sebagai [syahid] sambil memegang kitab Allah! ✨',
+     tipicon:'❤️',tiptext:'Utsman wafat sambil membaca Al-Quran! Betapa indahnya akhir hayat seorang mukmin sejati. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#002A2A)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'🌟 Hal 7/8',title:'Surga Menjamin Utsman 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(94,234,212,0.25),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #5EEAD4)">🌟</span>',
+     story:'Nabi Muhammad ﷺ pernah masuk ke kebun dan memerintahkan Abu Bakar, Umar, dan Utsman untuk masuk.\n\nNabi memberitahu bahwa kebun itu adalah surga.\n\nNabi duduk di tepi sumur, lalu Abu Bakar datang dan Nabi berkata: [Biarkan dia masuk dan beri kabar gembira dengan surga!]\n\nDemikian juga Umar, dan kemudian Utsman...\n\nNabi berkata: [Biarkan dia masuk dan beri kabar gembira dengan surga, meski ia akan menghadapi ujian berat!]\n\nDan memang, Utsman menghadapi banyak fitnah tapi tetap tabah! 🌟',
+     tipicon:'🌟',tiptext:'Nabi sendiri memberi kabar surga untuk Utsman! Betapa beruntungnya orang yang dijamin surga oleh Nabi ﷺ. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#001E1E)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Utsman bin Affan 💎',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(94,234,212,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #5EEAD4)">💎</span>',
+     story:'Dari kisah Utsman bin Affan, kita belajar! 📚\n\n💰 [Gunakan harta untuk Islam] — Utsman tidak ragu mengorbankan seluruh kekayaannya\n📖 [Jaga Al-Quran] — mushaf yang kita baca adalah warisan Utsman\n😊 [Jaga akhlak dan rasa malu] — bahkan malaikat malu kepada Utsman\n❤️ [Sabar menghadapi fitnah] — Utsman tidak membalas dengan kekerasan\n💧 [Wakaf untuk ummat] — pahalanya mengalir terus!',
+     tipicon:'💎',tiptext:'Utsman dermawan, santun, dan sabar. Itulah tiga sifat yang membuat hidupnya penuh berkah! 🌟'}
+  ]
+},
+{
+  title:'Ali bin Abi Thalib', emoji:'🦁', accent:'#E879F9',
+  prog:'linear-gradient(90deg,#E879F9,#9333EA)',
+  desc:'Sepupu sekaligus menantu Nabi! Masuk Islam sejak kecil dan pemuda terpemberani.',
+  badge:'🦁 9 Halaman',
+  label:'Khalifah ke-4', labelColor:'#E879F9',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0A1A,#350A35,#500A50)',cbg:'linear-gradient(180deg,#180818,#0C040C)',ctc:'#E879F9',sbg:'linear-gradient(135deg,#E879F9,#9333EA)',sub:'9 Halaman · Khalifah Keempat',desc:'Yuk kenali Ali bin Abi Thalib, sepupu dan menantu Nabi ﷺ! Anak pertama yang masuk Islam dan pahlawan Islam yang sangat gagah. 🦁'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+     badge:'🦁 Hal 1/9',title:'Anak Pertama yang Masuk Islam 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #E879F9)">🦁</span>',
+     story:'Ali bin Abi Thalib adalah [sepupu Nabi Muhammad ﷺ] yang tinggal di rumah Nabi sejak kecil.\n\nSaat Nabi menerima wahyu dan menyerukan Islam, Ali adalah [anak pertama yang masuk Islam] — saat itu ia baru berusia [9-10 tahun!]\n\nKetika Nabi bertanya kepada keluarganya siapa yang mau membantunya, hanya Ali yang dengan berani berkata:\n[Aku, ya Rasulullah! Aku akan menjadi pembantumu!]\n\nNabi tersenyum dan memeluknya. 🌟',
+     tipicon:'🦁',tiptext:'Ali beriman kepada Nabi sejak usia 9-10 tahun! Tidak ada usia terlalu muda untuk beriman kepada Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0520,#200A50)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#7B2FBE',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#7B2FBE,#4A0A7A',
+     badge:'🌙 Hal 2/9',title:'Tidur di Tempat Tidur Nabi! 🌙',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:28px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #E879F9)">😴</span>',
+     story:'Saat Nabi hendak hijrah ke Madinah, para pemuka Quraisy berencana [membunuh Nabi di malam hari]!\n\nMereka mengepung rumah Nabi dan berencana menyerang saat fajar.\n\nNabi meminta Ali untuk [tidur di tempat tidurnya dan mengenakan selimut hijaunya] — agar musuh mengira Nabi masih di sana!\n\nAli tahu risikonya: [nyawanya bisa terancam]!\n\nTapi Ali setuju tanpa ragu — ia rela mati demi Nabi ﷺ! 💪\n\nPagi harinya, musuh mendapati yang tidur bukan Nabi tapi Ali! Nabi sudah selamat! ✨',
+     tipicon:'🌙',tiptext:'Ali rela tidur menggantikan Nabi meski nyawanya terancam! Itulah cinta sejati kepada Rasulullah ﷺ. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+     badge:'❤️ Hal 3/9',title:'Menikah dengan Fatimah Az-Zahra ❤️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #E879F9)">🦁</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px #F0ABFC)">🌸</span>',
+     story:'Ali menikah dengan [Fatimah Az-Zahra] — putri bungsu Nabi Muhammad ﷺ yang paling dicintai!\n\nPernikahan mereka sangat sederhana — mahar Ali hanyalah [baju besi miliknya].\n\nRumah mereka kecil, tidur di atas pelepah kurma.\n\nTapi mereka hidup dengan [penuh cinta dan keimanan].\n\nDari pernikahan mereka lahir [Hasan dan Husain] — cucu Nabi ﷺ yang sangat dicintai.\n\nNabi ﷺ bersabda: [Fatimah adalah bagian dariku. Siapa yang menyakitinya, berarti menyakitiku!] 🌹',
+     tipicon:'❤️',tiptext:'Ali dan Fatimah hidup sederhana tapi penuh cinta dan keberkahan. Kebahagiaan bukan dari harta! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'⚔️ Hal 4/9',title:'Pahlawan di Setiap Peperangan ⚔️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #E879F9)">⚔️</span>',
+     story:'Ali bin Abi Thalib adalah [pahlawan perang yang paling gagah] di antara para sahabat!\n\nPedangnya bernama [Dzulfikar] — pedang bermata dua yang sangat terkenal.\n\nDi [Perang Badar], Ali membunuh banyak jagoan Quraisy.\nDi [Perang Uhud], Ali berdiri melindungi Nabi saat banyak sahabat lari.\nDi [Perang Khaibar], Ali menerobos benteng yang tidak bisa ditaklukkan!\n\nNabi ﷺ bersabda: [Laa fata illa Ali, laa saifa illa Dzulfikar!]\n[Tidak ada pemuda seperti Ali, tidak ada pedang seperti Dzulfikar!] 💪',
+     tipicon:'⚔️',tiptext:'Ali adalah pahlawan terhebat di setiap perang Islam! Keberaniannya menginspirasi seluruh umat. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'📚 Hal 5/9',title:'Pintu Ilmu Nabi ﷺ 📚',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.25),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #E879F9)">📚</span>',
+     story:'Nabi Muhammad ﷺ bersabda:\n[Aku adalah kota ilmu, dan Ali adalah pintunya!]\n\nAli memang dikenal sebagai [sahabat yang paling berilmu] setelah Abu Bakar.\n\nIa sangat cerdas, hafal Al-Quran, dan memahami hadis dengan sangat mendalam.\n\nAli juga dikenal sebagai [ahli hukum dan qadhi (hakim)] yang bijaksana.\n\nNabi ﷺ selalu mengutus Ali untuk menyelesaikan masalah-masalah yang sulit karena [kepandaian dan kebijaksanaannya]. 🌟',
+     tipicon:'📚',tiptext:'Ali adalah pintu ilmu Nabi ﷺ! Jadilah orang yang terus belajar dan berilmu seperti Ali. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+     badge:'👑 Hal 6/9',title:'Menjadi Khalifah Keempat 👑',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #E879F9)">👑</span>',
+     story:'Setelah Utsman syahid, umat Islam [memilih Ali sebagai khalifah keempat].\n\nAli memerintah selama [hampir 5 tahun] dalam kondisi yang sangat penuh ujian.\n\nMasa pemerintahan Ali ditandai dengan berbagai [fitnah dan peperangan internal] yang menyedihkan.\n\nNamun Ali tetap memegang teguh [kebenaran dan keadilan] dalam setiap keputusannya.\n\nIa hidup sangat sederhana meski menjadi khalifah — makannya roti dan garam, bajunya tambalan! 🌟',
+     tipicon:'👑',tiptext:'Ali hidup sangat sederhana meski jadi khalifah! Kekuasaan tidak harus membuat seseorang mewah. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0520,#200A50)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#7B2FBE',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#7B2FBE,#4A0A7A',
+     badge:'💝 Hal 7/9',title:'Kata-Kata Mutiara Ali 💝',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.25),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #E879F9)">💝</span>',
+     story:'Ali bin Abi Thalib dikenal dengan [kata-kata hikmah yang sangat indah]:\n\n💝 [Nilailah manusia dari akalnya, bukan dari rambutnya!]\n📚 [Ilmu itu lebih baik dari harta — ilmu menjagamu, sedangkan kamu yang menjaga harta!]\n🌙 [Ketika kamu tidak bisa berbuat baik kepada seseorang, jangan menyakitinya!]\n⚔️ [Musuh besarmu adalah hawa nafsumu!]\n🌟 [Manusia tidur, dan saat mati ia terbangun!]\n\nSubhanallah! Hikmah Ali masih relevan hingga hari ini! 🌟',
+     tipicon:'💝',tiptext:'Kata-kata hikmah Ali begitu indah dan dalam! Baca dan renungkan kata-katanya setiap hari. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'⚡ Hal 8/9',title:'Syahid di Masjid Kufah ⚡',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:2.8s">⚡</span><span class="fl" style="top:10px;right:14%;font-size:30px;--fd:3s;--fdl:0.3s">⚡</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 18px #E879F9)">🕌</span>',
+     story:'Ali wafat sebagai [syahid] — seperti dua khalifah sebelumnya!\n\nSaat melaksanakan sholat Subuh di Masjid Kufah, seorang yang bernama [Ibnu Muljam] menyerang Ali dengan pedang beracun!\n\nAli terluka parah...\n\nTapi ia berkata dengan tenang: [Demi Allah, aku tidak akan mati dari luka ini kecuali memang Allah menghendakinya!]\n\nKemudian Ali memaafkan Ibnu Muljam dan berpesan agar ia tidak disiksa!\n\nAli wafat 2 hari kemudian dalam [keadaan berzikir kepada Allah]. ✨',
+     tipicon:'⚡',tiptext:'Ali memaafkan orang yang membunuhnya! Itulah kebesaran hati seorang mukmin sejati. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#280A28)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+     badge:'📖 Hal 9/9',title:'Pelajaran dari Ali bin Abi Thalib 🦁',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(232,121,249,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #E879F9)">🦁</span>',
+     story:'Dari kisah Ali bin Abi Thalib, kita belajar! 📚\n\n🦁 [Keberanian sejati] — Ali tidak gentar menghadapi apapun\n📚 [Cintai ilmu] — jadilah orang yang terus belajar\n❤️ [Kesederhanaan dalam hidup] — Ali khalifah tapi hidup sederhana\n💝 [Pemaaf yang lapang dada] — memaafkan orang yang membunuhnya\n🌙 [Setia kepada Nabi] — rela berkorban jiwa untuk Rasulullah ﷺ',
+     tipicon:'🦁',tiptext:'Ali pahlawan, ulama, dan khalifah sekaligus! Jadilah seperti Ali — berani, berilmu, dan bijaksana. 🌟'}
+  ]
+},
+{
+  title:'Bilal bin Rabah', emoji:'🎵', accent:'#FDE047',
+  prog:'linear-gradient(90deg,#FDE047,#CA8A04)',
+  desc:'Budak Habasyah yang menjadi muadzin pertama Islam! Suaranya menggetarkan langit.',
+  badge:'🎵 8 Halaman',
+  label:'Muadzin Pertama', labelColor:'#FDE047',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#0A0A00,#1A1A00,#2A2A00)',cbg:'linear-gradient(180deg,#0A0A00,#050500)',ctc:'#FDE047',sbg:'linear-gradient(135deg,#FDE047,#CA8A04)',sub:'8 Halaman · Muadzin Pertama Islam',desc:'Yuk kenali Bilal bin Rabah, budak yang menjadi muadzin pertama Islam! Dari penyiksaan hingga langit ketujuh. 🎵'},
+    {bg:'linear-gradient(180deg,#0A0A00,#1A1A00)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+     badge:'🎵 Hal 1/8',title:'Budak yang Paling Disiksa 💔',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FDE047)">🧔</span>',
+     story:'Bilal bin Rabah adalah seorang [budak berkulit hitam dari Habasyah (Ethiopia)].\n\nTuannya bernama Umayyah bin Khalaf — orang yang sangat kejam!\n\nKetika Bilal beriman kepada Islam, Umayyah menyiksanya dengan cara yang sangat kejam:\n\n[Bilal ditidurkan di atas pasir panas di bawah terik matahari, lalu batu besar ditaruh di dadanya!]\n\nBilal hanya berkata: [Ahad! Ahad!] — [Satu! Satu!] — maksudnya Allah itu Satu!\n\nBilal tidak mau melepaskan imannya meski disiksa! 💪',
+     tipicon:'🎵',tiptext:'Bilal disiksa tapi terus berkata Ahad! Iman Bilal tidak bisa dibeli dengan siksaan apapun. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🕊️ Hal 2/8',title:'Dibebaskan Abu Bakar! 🕊️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">💰</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FDE068)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">🕊️</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px #FDE047)">🧔</span>',
+     story:'Abu Bakar melihat penyiksaan Bilal dan hatinya tergerak!\n\nIa mendatangi Umayyah dan bertanya: [Berapa harga Bilal?]\n\nUmayyah mengejek: [Ambil saja! Ia tidak berguna!]\n\nAbu Bakar [membeli Bilal dengan harga yang sangat mahal] — 9 uqiyah emas!\n\nBegitu bebas, Bilal langsung [menjadi sahabat setia Nabi ﷺ]!\n\nNabi ﷺ sangat mencintai Bilal. Rasulullah pernah bersabda: [Bilal adalah penghulu orang-orang yang beriman!] 🌟',
+     tipicon:'🕊️',tiptext:'Abu Bakar membebaskan Bilal dengan hartanya! Persaudaraan Islam tidak mengenal perbedaan warna kulit. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A00,#1A1A00)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+     badge:'📣 Hal 3/8',title:'Muadzin Pertama Islam! 📣',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FDE047)">📣</span>',
+     story:'Ketika masjid pertama Islam dibangun di Madinah, Nabi memilih [Bilal sebagai muadzin pertama]!\n\nMengapa Bilal? Karena ia memiliki [suara yang paling lantang, indah, dan menggetarkan]!\n\nBilal naik ke atas atap dan mengumandangkan:\n[Allahu Akbar... Allahu Akbar...]\n[Asyhadu alla ilaaha illallah...]\n[Asyhadu anna Muhammadan Rasulullah...]\n[Hayya alas-sholah... Hayya alal-falah...]\n\nSeluruh Madinah tergetar mendengar azan Bilal! 🌟',
+     tipicon:'📣',tiptext:'Bilal muadzin pertama Islam! Setiap kali kita azan, kita meneruskan tradisi yang dimulai Bilal. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'🕌 Hal 4/8',title:'Azan di Atas Kabah! 🕌',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FDE047)">📣</span>',
+     story:'Saat Makkah ditaklukkan pada tahun ke-8 Hijriah, Nabi ﷺ memerintahkan Bilal untuk [naik ke atas Kabah dan mengumandangkan azan]!\n\nBayangkan! Bilal yang dulu budak hina yang disiksa di bawah terik matahari Makkah...\n\nKini [berdiri di atas Kabah — tempat paling mulia di bumi] dan mengumandangkan azan!\n\nPara pemuka Quraisy yang dulu menyiksanya hanya bisa terdiam menyaksikan...\n\nItulah [keagungan Islam yang tidak membeda-bedakan manusia]! 😭🌟',
+     tipicon:'🕌',tiptext:'Bilal yang dulu budak, kini berdiri di atas Kabah! Islam membuktikan semua manusia setara. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'👟 Hal 5/8',title:'Suara Sandal Bilal di Surga! 👟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,224,71,0.28),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #FDE047)">👟</span>',
+     story:'Suatu malam Nabi ﷺ bermimpi melihat surga...\n\nDi dalam surga, Nabi mendengar [suara sandal seseorang di depannya]!\n\nNabi bertanya: [Suara sandal siapa itu?]\n\nDijawab oleh Allah: [Itu adalah suara sandal Bilal!]\n\nNabi pun memberitahu Bilal dan berkata:\n[Aku mendengar suara sandalmu di surga tadi malam!] 😲\n\nSubhanallah! [Bilal dijamin masuk surga] oleh Nabi ﷺ!\n\nIni adalah karena [istiqamah Bilal dalam kebaikan]! 🌟',
+     tipicon:'👟',tiptext:'Suara sandal Bilal terdengar di surga! Konsistensi dalam ibadah membawa kita ke surga. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A00,#1A1A00)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+     badge:'😢 Hal 6/8',title:'Azan Terakhir yang Mengharukan 😢',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE047,rgba(253,224,71,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FDE047)">😢</span>',
+     story:'Setelah Nabi ﷺ wafat, Bilal tidak sanggup lagi mengumandangkan azan...\n\n[Setiap kali sampai di bagian "Asyhadu anna Muhammadan Rasulullah" — Bilal menangis tersedu-sedu dan tidak bisa melanjutkan!]\n\nBilal pun meminta izin untuk pergi dari Madinah ke Syam — karena Madinah terlalu menyakitkan tanpa kehadiran Nabi ﷺ.\n\nBaru sekali lagi Bilal mengumandangkan azan — saat diminta oleh cucu Nabi, Hasan bin Ali...\n\nSaat itu [seluruh Madinah menangis] mendengar azan Bilal! 😭',
+     tipicon:'😢',tiptext:'Bilal tidak sanggup azan tanpa Nabi ﷺ — betapa cintanya Bilal kepada Rasulullah. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌿 Hal 7/8',title:'Wafat dengan Senyum Bahagia 🌿',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE047,rgba(253,224,71,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FDE047)">🧔</span>',
+     story:'Bilal wafat di [Damaskus, Syam] sekitar tahun 20 Hijriah.\n\nSaat sakaratul maut, istrinya menangis: [Duh, kesedihan!]\n\nTapi Bilal tersenyum dan berkata: [Wahai, kebahagiaan! Besok aku akan bertemu dengan orang-orang yang kucintai — Muhammad ﷺ dan para sahabat!]\n\nBilal wafat dengan [senyum bahagia di wajahnya]. 😊✨\n\nDari budak yang disiksa hingga menjadi penghuni surga yang suaranya menggetarkan langit — itulah perjalanan hidup Bilal yang luar biasa! 🌟',
+     tipicon:'🌿',tiptext:'Bilal wafat dengan senyum karena akan bertemu Nabi ﷺ! Itulah kematian orang yang beriman. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A00,#181800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#CA8A04',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#CA8A04,#7A5A00',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Bilal bin Rabah 🎵',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,224,71,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FDE047)">🎵</span>',
+     story:'Dari kisah Bilal bin Rabah, kita belajar! 📚\n\n🎵 [Iman tidak mengenal perbedaan warna kulit] — Bilal budak hitam tapi mulia\n💪 [Teguh di atas kebenaran] — Ahad! meski disiksa\n📣 [Gunakan bakatmu untuk Islam] — suara Bilal untuk azan\n🕊️ [Islam membebaskan] — dari perbudakan menuju kemuliaan\n😊 [Cintai Nabi ﷺ] — Bilal tidak bisa hidup tanpa Rasulullah',
+     tipicon:'🎵',tiptext:'Bilal mengajarkan bahwa kemuliaan bukan dari keturunan atau warna kulit, tapi dari iman dan takwa! 🌟'}
+  ]
+},
+{
+  title:'Salman Al-Farisi', emoji:'🌍', accent:'#86EFAC',
+  prog:'linear-gradient(90deg,#86EFAC,#16A34A)',
+  desc:'Pencari kebenaran dari Persia! Menjelajahi dunia selama puluhan tahun demi menemukan Islam.',
+  badge:'🌍 8 Halaman',
+  label:'Pencari Kebenaran', labelColor:'#86EFAC',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#001A0A,#003518,#005A28)',cbg:'linear-gradient(180deg,#001508,#000A04)',ctc:'#86EFAC',sbg:'linear-gradient(135deg,#86EFAC,#16A34A)',sub:'8 Halaman · Pencari Kebenaran Sejati',desc:'Yuk kenali Salman Al-Farisi yang mengembara puluhan tahun dari Persia demi menemukan Islam! 🌍'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌍 Hal 1/8',title:'Pemuda Persia yang Gelisah 🌍',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #86EFAC)">🌍</span>',
+     story:'Salman lahir di [Persia (Iran)] dari keluarga bangsawan yang beragama Majusi (penyembah api).\n\nSejak kecil, Salman sudah merasakan [kegelisahan yang dalam] — seolah agama keluarganya tidak memuaskan hatinya.\n\nSuatu hari ia melewati sebuah gereja dan mendengar [suara doa yang sangat indah].\n\nHatinya tergetar! Ia berdiri terpesona mendengarnya...\n\nSejak itu Salman tahu: [ada agama yang lebih benar yang harus ia temukan!] 🌟',
+     tipicon:'🌍',tiptext:'Salman merasakan kegelisahan dalam pencarian kebenaran. Hati yang mencari kebenaran pasti akan menemukan Islam! 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F8FFF0',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'✈️ Hal 2/8',title:'Kabur dari Rumah demi Kebenaran! ✈️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">🌍</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #86EFAC)">✈️</span>',
+     story:'Salman bercerita kepada sang pendeta tentang kegelisahannya.\n\nPendeta berkata: [Pergilah ke Syam — di sana ada pendeta-pendeta yang bisa membimbingmu!]\n\nSalman memutuskan [kabur dari rumah] meski ayahnya sangat keberatan!\n\nDemi mencari kebenaran, Salman meninggalkan segalanya — kekayaan, keluarga, dan tanah airnya!\n\nIa bergabung dengan sebuah kafilah yang menuju Syam untuk memulai [perjalanan panjang mencari Tuhan yang sejati]. 🌟',
+     tipicon:'✈️',tiptext:'Salman meninggalkan segalanya demi mencari kebenaran! Kebenaran layak diperjuangkan dengan segalanya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🕊️ Hal 3/8',title:'Mengikuti Pendeta demi Pendeta 🕊️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:65px;filter:drop-shadow(0 0 14px #86EFAC)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">💬</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">🌍</span>',
+     story:'Di Syam, Salman berguru kepada [seorang pendeta Kristen] yang saleh.\n\nSaat pendeta itu hendak wafat, ia berwasiat: [Pergilah ke kota Mosul, cari pendeta bernama fulan!]\n\nDemikianlah Salman berpindah dari satu pendeta ke pendeta lain selama [bertahun-tahun]...\n\nHingga pendeta terakhirnya berwasiat:\n[Sebentar lagi akan muncul seorang Nabi di tanah Arab! Ia menerima hadiah tapi tidak makan sedekah, dan ada tanda kenabian di punggungnya!]\n\nSalman pun berangkat ke [jazirah Arab!] 🌟',
+     tipicon:'🕊️',tiptext:'Salman berpindah dari satu guru ke guru lain demi kebenaran! Semangat belajar yang luar biasa. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+     badge:'⛓️ Hal 4/8',title:'Dijual sebagai Budak! 😔',
+     scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">⛓️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #86EFAC)">😔</span>',
+     story:'Dalam perjalanan ke Arab, Salman [ditipu dan dijual sebagai budak] oleh sekelompok pedagang!\n\nIa berpindah tangan berkali-kali hingga akhirnya dibeli oleh seorang Yahudi di Madinah.\n\nSalman bekerja sebagai budak di kebun kurma...\n\nTapi Allah tidak meninggalkannya!\n\nDi sinilah Salman mendengar berita tentang [kedatangan seorang Nabi di Makkah yang berhijrah ke Madinah]!\n\nHati Salman berdegup kencang — [Apakah ini Nabi yang dinanti-nantikannya?!] 😲',
+     tipicon:'😔',tiptext:'Meski jadi budak, Allah tidak melupakan Salman! Allah selalu punya rencana indah untuk hamba-Nya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 5/8',title:'Bertemu Nabi Muhammad ﷺ! 🌟',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #86EFAC)">🌍</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+     story:'Salman mendekati Nabi ﷺ dan menyodorkan makanan sebagai [sedekah].\n\nNabi [tidak memakannya] — hanya membagikannya kepada sahabat. ✅ [Tanda pertama cocok!]\n\nLalu Salman menyodorkan makanan sebagai [hadiah].\n\nNabi memakannya bersama-sama! ✅ [Tanda kedua cocok!]\n\nKemudian Salman [melihat tanda kenabian di punggung Nabi] ﷺ...\n\n✅ [Tanda ketiga cocok!]\n\nSalman langsung jatuh menangis dan [memeluk kaki Nabi ﷺ]: [Inilah Nabi yang dinanti-nantikanku!] 😭🌟',
+     tipicon:'🌟',tiptext:'Setelah berpuluh tahun mencari, Salman akhirnya menemukan Nabi ﷺ! Allah tidak menyia-nyiakan pencarian kebenaran. 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F8FFF0',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'🪖 Hal 6/8',title:'Ide Parit yang Menyelamatkan Islam! 🪖',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:12%;font-size:36px;--fd:3.2s;--fdl:0.2s">⛏️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #86EFAC)">🌍</span>',
+     story:'Saat [10.000 pasukan musuh] mengepung Madinah dalam Perang Ahzab...\n\nKaum muslimin hanya 3.000 orang! Bagaimana cara bertahan?\n\nSalman mengusulkan ide jenius dari pengalamannya di Persia:\n[Ya Rasulullah! Di Persia, ketika kami dikepung, kami menggali parit!]\n\nNabi ﷺ setuju dan Salman memimpin penggalian parit selama [6 hari 6 malam]!\n\nPasukan musuh tidak bisa menyeberangi parit dan [akhirnya mundur kalah!]\n\nIde Salman [menyelamatkan Madinah!] 🌟',
+     tipicon:'🪖',tiptext:'Ilmu dari Persia digunakan Salman untuk menyelamatkan Islam! Setiap ilmu bisa berguna di jalan Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌏 Hal 7/8',title:'Salman Milik Seluruh Dunia Islam 🌏',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.28),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #86EFAC)">🌏</span>',
+     story:'Nabi Muhammad ﷺ pernah ditanya tentang Salman:\n[Dari manakah Salman ini?]\n\nNabi ﷺ menjawab dengan bangga:\n[Salman Al-Farisi — [Salman adalah bagian dari keluargaku!]] 💕\n\nDan ketika para sahabat berebut mengklaim Salman:\nOrang Muhajirin berkata: [Salman dari golongan kami!]\nOrang Anshar berkata: [Salman dari golongan kami!]\n\nNabi ﷺ bersabda: [Salman [milik seluruh kaum muslimin]!]\n\nSalman memang milik seluruh dunia Islam! 🌟',
+     tipicon:'🌏',tiptext:'Nabi menganggap Salman bagian dari keluarganya! Islam tidak mengenal batas negara dan bangsa. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#002A14)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#16A34A',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#16A34A,#0A4A25',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Salman Al-Farisi 🌍',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #86EFAC)">🌍</span>',
+     story:'Dari kisah Salman Al-Farisi, kita belajar! 📚\n\n🌍 [Carilah kebenaran meski jauh] — Salman menempuh puluhan tahun untuk menemukan Islam\n💪 [Jangan menyerah pada rintangan] — dijual jadi budak pun tidak menghentikannya\n🧠 [Gunakan ilmumu] — ide parit dari Persia menyelamatkan Islam\n❤️ [Islam tidak mengenal batas bangsa] — Salman Persia tapi disebut keluarga Nabi ﷺ\n🌟 [Allah selalu membimbing yang mencari kebenaran]',
+     tipicon:'🌍',tiptext:'Salman mengajarkan bahwa pencarian kebenaran yang tulus pasti akan Allah pertemukan dengan Islam! 🌟'}
+  ]
+},
+{
+  title:'Khadijah binti Khuwailid', emoji:'💕', accent:'#FBBF24',
+  prog:'linear-gradient(90deg,#FBBF24,#D97706)',
+  desc:'Istri pertama dan cinta sejati Nabi ﷺ! Wanita pertama yang masuk Islam.',
+  badge:'💕 8 Halaman',
+  label:'Ummul Mukminin ke-1', labelColor:'#FBBF24',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0A00,#3D2000,#6A3800)',cbg:'linear-gradient(180deg,#1A0800,#0D0400)',ctc:'#FBBF24',sbg:'linear-gradient(135deg,#FBBF24,#D97706)',sub:'8 Halaman · Ibu Orang-Orang Beriman',desc:'Yuk kenali Khadijah, istri pertama dan wanita pertama yang masuk Islam! Cinta sejati dan pilar terkuat Nabi ﷺ. 💕'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3D2000)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+     badge:'💕 Hal 1/8',title:'Wanita Paling Mulia di Masanya 💕',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FBBF24)">💕</span>',
+     story:'Khadijah binti Khuwailid adalah [wanita paling mulia di Makkah] pada masanya.\n\nIa adalah seorang [pedagang kaya raya] yang sangat cerdas dan memiliki reputasi yang sangat baik.\n\nKaum Quraisy menjulukinya [Ath-Thahirah] — wanita yang suci dan mulia.\n\nMeski banyak pria kaya dan bangsawan yang ingin melamarnya, Khadijah [menolak semuanya].\n\nHingga datanglah seorang pemuda bernama [Muhammad] yang bekerja mengelola perdagangannya... 🌟',
+     tipicon:'💕',tiptext:'Khadijah adalah wanita paling mulia di Makkah! Kemuliaan wanita bukan dari kecantikan tapi dari akhlaknya. 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F8FFF0',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'💼 Hal 2/8',title:'Khadijah yang Melamar Nabi ﷺ! 💼',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FBBF24)">💕</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💌</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+     story:'Muhammad ﷺ bekerja membawa dagangan Khadijah ke Syam.\n\nSahabat Khadijah yang ikut melapor: [Aku belum pernah melihat pedagang yang jujur dan amanah seperti Muhammad!]\n\nKhadijah pun mulai mengagumi Muhammad ﷺ.\n\nKhadijah meminta sahabatnya Nafisah untuk menjajaki:\n[Apakah Muhammad mau menikah?]\n\nMuhammad ﷺ setuju. [Khadijahyang melamar Muhammad ﷺ!]\n\nSaat itu Khadijah berusia 40 tahun dan Muhammad ﷺ 25 tahun. 🌟',
+     tipicon:'💼',tiptext:'Khadijah yang kaya dan mulia melamar Muhammad ﷺ yang yatim piatu! Ia melihat kemuliaan akhlak, bukan harta. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3D2000)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+     badge:'🤲 Hal 3/8',title:'Wanita Pertama yang Masuk Islam! 🤲',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FBBF24,rgba(251,191,36,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FBBF24)">🤲</span>',
+     story:'Saat Nabi ﷺ menerima wahyu pertama di Gua Hira, beliau pulang dengan gemetar!\n\nNabi berkata kepada Khadijah: [Selimuti aku! Selimuti aku!]\n\nKhadijah menyelimuti Nabi dan bertanya dengan lembut apa yang terjadi.\n\nSetelah Nabi menceritakan semuanya, Khadijah berkata dengan penuh keyakinan:\n[Demi Allah! Allah tidak akan menghinakanmu selamanya. Kamu selalu menyambung tali silaturahmi, menanggung beban orang yang lemah, dan membela kebenaran!]\n\nKhadijah adalah [orang pertama yang masuk Islam] — bahkan sebelum siapapun! 🌟',
+     tipicon:'🤲',tiptext:'Khadijah yang pertama percaya kepada Nabi ﷺ! Ia adalah pilar pertama Islam. Betapa mulianya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'💰 Hal 4/8',title:'Mengorbankan Seluruh Harta untuk Islam 💰',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">💰</span><span class="fl" style="bottom:58px;right:8%;font-size:32px;--fd:3.5s;--fdl:0.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FBBF24)">💕</span>',
+     story:'Khadijah adalah wanita terkaya di Makkah.\n\nTapi seluruh kekayaannya ia [gunakan untuk mendukung dakwah Nabi ﷺ]!\n\nIa membiayai para sahabat yang masuk Islam dan tidak punya tempat berlindung.\nIa membeli dan membebaskan budak-budak yang disiksa karena beriman.\nIa menopang kehidupan rumah tangga Nabi ﷺ dengan sepenuh hati.\n\nKhadijah berkata kepada Nabi: [Seluruh hartaku adalah milikmu — gunakanlah untuk jalan Allah!]\n\nKetika ia wafat, [seluruh harta Khadijah sudah habis untuk Islam]. 🌟',
+     tipicon:'💰',tiptext:'Khadijah habiskan seluruh hartanya untuk Islam! Itulah pengorbanan tertinggi seorang istri untuk suami dan agamanya. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'😇 Hal 5/8',title:'Salam dari Allah untuk Khadijah! 😇',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 15px gold)">😇</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💌</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px #FBBF24)">💕</span>',
+     story:'Malaikat Jibril pernah datang kepada Nabi ﷺ dan berkata:\n\n[Wahai Rasulullah! Khadijah akan datang membawa makanan untukmu. Jika ia datang, [sampaikan salam dari Allah dan dariku!] Dan beritahukan padanya tentang rumahnya di surga — dari mutiara yang tidak ada kebisingan dan tidak ada kepayahan di dalamnya!] 😇\n\nSubhanallah! [Khadijah mendapat salam langsung dari Allah] melalui Malaikat Jibril!\n\nBetapa luar biasa kemuliaan Khadijah di sisi Allah! 🌟',
+     tipicon:'😇',tiptext:'Allah sendiri mengucapkan salam untuk Khadijah! Tidak ada penghargaan yang lebih tinggi dari itu. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3D2000)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+     badge:'😢 Hal 6/8',title:'Tahun Kesedihan Nabi ﷺ 😢',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌹</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌸</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FBBF24,rgba(251,191,36,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FBBF24)">😢</span>',
+     story:'Khadijah wafat pada tahun ke-10 kenabian setelah [25 tahun menikah dengan Nabi ﷺ].\n\nNabi sangat berduka kehilangan Khadijah...\n\nTahun itu disebut [Amul Huzn — Tahun Kesedihan] karena di tahun yang sama paman Nabi Abu Thalib juga wafat.\n\nNabi ﷺ selalu mengenang Khadijah sepanjang hidupnya.\n\nBahkan setelah bertahun-tahun Khadijah wafat, Nabi ﷺ masih sering [menyebut namanya dengan penuh kasih sayang].\n\nAisyah pernah cemburu: [Ya Rasulullah, mengapa kamu masih sering menyebut Khadijah?] 🌟',
+     tipicon:'😢',tiptext:'Nabi ﷺ selalu mengenang Khadijah sepanjang hidupnya. Itulah bukti cinta sejati yang abadi. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#2A1400)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#FBBF24',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#FBBF24,#D97706',
+     badge:'❤️ Hal 7/8',title:'Cinta Nabi ﷺ yang Abadi ❤️',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.28),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #FBBF24)">❤️</span>',
+     story:'Saat Aisyah bertanya mengapa Nabi masih mengenang Khadijah, Nabi ﷺ menjawab:\n\n[Allah tidak menggantikan untukku yang lebih baik dari Khadijah. Ia beriman kepadaku saat orang-orang mengingkariku. Ia membenarkanku saat orang-orang mendustakanku. Ia membantu dengan hartanya saat orang-orang tidak mau membantuku. Dan Allah memberiku anak dari Khadijah!] 💕\n\nNabi juga bersabda: [Sebaik-baik wanita surga adalah Maryam binti Imran, Khadijah binti Khuwailid, Fatimah binti Muhammad, dan Asiyah istri Firaun!]\n\nKhadijah termasuk [4 wanita terbaik sepanjang masa]! 🌟',
+     tipicon:'❤️',tiptext:'Khadijah termasuk 4 wanita terbaik sepanjang masa! Pengorbanannya untuk Islam abadi selamanya. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#1E0C00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Khadijah binti Khuwailid 💕',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FBBF24)">💕</span>',
+     story:'Dari kisah Khadijah binti Khuwailid, kita belajar! 📚\n\n💕 [Dukung orang yang kita cintai] — Khadijah pilar terkuat Nabi ﷺ\n💰 [Gunakan harta di jalan Allah] — seluruh kekayaan Khadijah untuk Islam\n🤲 [Jadilah yang pertama beriman] — Khadijah tidak ragu saat orang lain meragukan\n❤️ [Kesetiaan yang abadi] — Nabi mengenang Khadijah seumur hidup\n😇 [Allah memuliakan wanita shalihah] — salam Allah langsung untuk Khadijah',
+     tipicon:'💕',tiptext:'Khadijah adalah teladan sempurna istri, wanita, dan mukminah. Semoga kita bisa meniru kebaikannya! 🌟'}
+  ]
+},
+{
+  title:'Aisyah binti Abu Bakar', emoji:'📖', accent:'#A5B4FC',
+  prog:'linear-gradient(90deg,#A5B4FC,#4F46E5)',
+  desc:'Istri Nabi yang paling berilmu! Pewaris setengah ilmu agama Islam untuk umat.',
+  badge:'📖 8 Halaman',
+  label:'Ummul Mukminin ke-3', labelColor:'#A5B4FC',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#0A0A20,#1A1A40,#2A1A50)',cbg:'linear-gradient(180deg,#0A0A20,#050510)',ctc:'#A5B4FC',sbg:'linear-gradient(135deg,#A5B4FC,#4F46E5)',sub:'8 Halaman · Ibu Ilmu Agama',desc:'Yuk kenali Aisyah, istri Nabi ﷺ yang paling berilmu! Pewaris setengah ilmu agama Islam untuk seluruh umat. 📖'},
+    {bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+     badge:'📖 Hal 1/8',title:'Putri As-Shiddiq yang Cerdas 📖',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #A5B4FC)">📖</span>',
+     story:'Aisyah adalah putri [Abu Bakar As-Shiddiq] — sahabat paling dekat Nabi ﷺ.\n\nSejak kecil Aisyah dikenal sebagai anak yang [sangat cerdas, kuat hafalannya, dan penuh semangat belajar].\n\nNabi ﷺ menikahi Aisyah dan bersamanya Nabi mengajarkan hampir seluruh ilmu agama.\n\nSahabat besar Urwah bin Zubair berkata:\n[Aku tidak pernah melihat seseorang yang lebih mengetahui Al-Quran, hukum halal haram, syair, sejarah Arab, dan ilmu kedokteran selain Aisyah!] 🌟',
+     tipicon:'📖',tiptext:'Aisyah penguasai banyak ilmu sekaligus! Jadilah orang yang terus belajar dan mengembangkan diri. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🎓 Hal 2/8',title:'Tempat Nabi Belajar dan Beristirahat 🎓',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:28px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #A5B4FC)">📖</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">💬</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+     story:'Aisyah bukan hanya istri Nabi ﷺ — ia adalah [teman diskusi dan tempat Nabi berbagi].\n\nNabi ﷺ sering menceritakan banyak hal kepada Aisyah — tentang wahyu, tentang para sahabat, tentang sejarah.\n\nAisyah mencatat dan menghafalkan semuanya dengan sangat teliti.\n\nBahkan saat Nabi wafat di [pangkuan Aisyah] — itulah tempat paling nyaman bagi Nabi!\n\nNabi ﷺ bersabda: [Keutamaan Aisyah atas seluruh wanita adalah seperti keutamaan tsarid (makanan istimewa) atas seluruh makanan!] 🌟',
+     tipicon:'🎓',tiptext:'Aisyah adalah tempat Nabi ﷺ bersandar dan berbagi. Jadilah orang yang bisa dipercaya oleh orang-orang dekat kita! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+     badge:'🏆 Hal 3/8',title:'Pewaris Setengah Ilmu Agama! 🏆',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.3),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #A5B4FC)">🏆</span>',
+     story:'Para ulama hadis mencatat bahwa Aisyah meriwayatkan [2.210 hadis Nabi ﷺ]!\n\nItu adalah jumlah terbesar ketiga setelah Abu Hurairah dan Abdullah bin Umar.\n\nSahabat besar Al-Qasim bin Muhammad berkata:\n[Aisyah adalah salah satu dari empat orang yang paling faqih (ahli hukum Islam) di masanya!]\n\nSeorang ulama tabiin bernama Atha bin Abi Rabah berkata:\n[Aisyah adalah orang yang paling faqih, paling mengetahui, dan paling baik pendapatnya di antara seluruh manusia!] 🌟',
+     tipicon:'🏆',tiptext:'Aisyah meriwayatkan ribuan hadis! Berkat Aisyah kita bisa mengenal Nabi ﷺ dengan lebih baik. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#134E4A',sc:'#0F3D3A',bc:'#0D9488',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0D9488,#134E4A',
+     badge:'💪 Hal 4/8',title:'Aisyah yang Berani dan Tegas 💪',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #A5B4FC)">💪</span>',
+     story:'Aisyah bukan hanya wanita yang lembut — ia juga [sangat berani dan tegas]!\n\nSaat ada yang mengatakan hal yang salah tentang agama, Aisyah langsung meluruskan — meski yang berbicara adalah sahabat besar!\n\nSahabat Umar bin Khattab pun pernah [dikoreksi oleh Aisyah] dalam masalah hukum agama!\n\nPara sahabat sering [bertanya kepada Aisyah] ketika ada masalah agama yang sulit.\n\nAisyah tidak segan mengatakan: [Ini tidak benar!] jika memang tidak sesuai dengan apa yang ia dengar dari Nabi ﷺ! 🌟',
+     tipicon:'💪',tiptext:'Aisyah berani meluruskan kesalahan meski dari orang yang lebih tua! Keberanian dalam kebenaran adalah kebaikan. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#7B2FBE',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#7B2FBE,#4A0A7A',
+     badge:'🌸 Hal 5/8',title:'Kehidupan Aisyah yang Sederhana 🌸',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #A5B4FC)">🌸</span>',
+     story:'Aisyah hidup dalam [kesederhanaan yang luar biasa] bersama Nabi ﷺ.\n\nRumahnya sangat kecil — hanya cukup untuk sholat di dalamnya.\nMakanannya sederhana — sering hanya air dan kurma.\nBajunya pun sangat sederhana.\n\nNamun Aisyah tidak pernah mengeluh!\n\nAisyah pernah berkata: [Terkadang kami tidak memasak selama satu bulan penuh — hanya makan kurma dan air!]\n\nTapi hatinya selalu [kaya dengan iman dan ilmu]! 🌟',
+     tipicon:'🌸',tiptext:'Aisyah hidup sangat sederhana tapi tidak pernah mengeluh! Kebahagiaan bukan dari kemewahan. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+     badge:'🤲 Hal 6/8',title:'Kedermawanan Aisyah yang Luar Biasa 🤲',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">💰</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #A5B4FC)">🤲</span>',
+     story:'Meski hidupnya sederhana, Aisyah [sangat dermawan].\n\nPernah seseorang memberikan hadiah uang yang sangat banyak kepada Aisyah...\n\nAisyah langsung [membagi-bagikannya semua] kepada orang yang membutuhkan dalam satu hari!\n\nSaudaranya Asma berkata keheranan: [Apakah tidak ada yang tersisa untuk buka puasa kita?]\n\nAisyah menjawab: [Mengapa tidak kamu ingatkan aku dari tadi?!]\n\nItulah Aisyah — selalu [mengutamakan orang lain sebelum dirinya sendiri]. 🌟',
+     tipicon:'🤲',tiptext:'Aisyah membagi habis uangnya untuk orang lain! Itulah kedermawanan yang sesungguhnya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 7/8',title:'Guru Besar Umat Islam 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.25),transparent);pointer-events:none"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #A5B4FC)">🌟</span>',
+     story:'Setelah Nabi ﷺ wafat, Aisyah menjadi [guru besar bagi seluruh umat Islam] selama hampir 50 tahun!\n\nRatusan sahabat dan tabiin belajar dari Aisyah.\n\nMasjid Nabawi menjadi tempat Aisyah mengajar — hanya dipisahkan oleh tirai tipis.\n\nSahabat besar seperti Abu Hurairah, Abdullah bin Umar, dan bahkan Abu Bakar sendiri pernah belajar dari Aisyah!\n\nAisyah wafat pada usia [66 tahun] dalam keadaan berpuasa dan berzikir kepada Allah! ✨',
+     tipicon:'🌟',tiptext:'Aisyah mengajar selama 50 tahun setelah Nabi wafat! Ilmu yang disebarkan adalah amal jariyah yang tidak putus. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A20,#141428)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Aisyah binti Abu Bakar 📖',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #A5B4FC)">📖</span>',
+     story:'Dari kisah Aisyah binti Abu Bakar, kita belajar! 📚\n\n📖 [Cintai ilmu sepanjang hayat] — Aisyah belajar dan mengajar hingga akhir hidupnya\n💪 [Berani menegakkan kebenaran] — tidak takut mengoreksi siapapun yang salah\n🌸 [Sederhana dan bersyukur] — hidup sederhana tapi hati kaya\n🤲 [Dermawan tanpa batas] — mengutamakan orang lain\n🌟 [Wariskan ilmu] — ilmu Aisyah masih kita gunakan hingga hari ini',
+     tipicon:'📖',tiptext:'Aisyah mengajarkan bahwa wanita juga bisa menjadi ulama dan guru besar! Semangat belajar tidak mengenal gender. 🌟'}
+  ]
+}
+];
+
+var cur={book:null,page:0,total:0,visited:{}};
+
+(function(){
+  var grid=document.getElementById('homeGrid');
+  BOOKS.forEach(function(b,i){
+    var div=document.createElement('div');
+    div.className='bcard c'+i;
+    div.innerHTML='<div class="cscene">'+b.emoji+'</div><div class="cinfo"><div style="font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;display:inline-block;background:rgba(255,255,255,0.1);color:'+b.labelColor+'">'+b.label+'</div><div class="cnabi">'+b.title+'</div><div class="cdesc">'+b.desc+'</div><span class="cbadge">'+b.badge+'</span></div>';
+    div.onclick=(function(idx){return function(){openBook(idx);};})(i);
+    grid.appendChild(div);
+  });
+})();
+
+function renderStory(text,hlbg,hlc){
+  return text.replace(/\[([^\]]+)\]/g,'<span style="background:'+hlbg+';color:'+hlc+';padding:1px 7px;border-radius:8px;font-weight:800;display:inline">$1</span>').replace(/\n/g,'<br>');
+}
+
+function buildPages(book){
+  var html='';var pages=book.pages;var total=pages.length-1;
+  pages.forEach(function(p,i){
+    if(p.cover){
+      html+='<div class="page active" data-page="0"><div class="pscene" style="background:'+p.bg+';display:flex;align-items:center;justify-content:center;flex-direction:column;"><span style="font-size:80px;filter:drop-shadow(0 0 22px '+book.accent+');animation:fl 3.5s ease-in-out infinite">'+book.emoji+'</span></div><div style="background:'+p.cbg+';padding:18px;text-align:center;"><div style="font-family:Baloo 2,cursive;font-size:22px;color:'+p.ctc+';line-height:1.3;margin-bottom:4px">'+book.title+'<br><span style="font-size:14px;opacity:0.7">'+p.sub+'</span></div><p style="font-size:13px;line-height:1.8;font-weight:600;color:'+p.ctc+';opacity:0.82;margin:10px 0 16px">'+p.desc+'</p><button onclick="goToPage(1)" style="font-family:Baloo 2,cursive;font-size:16px;padding:11px 28px;border:none;border-radius:50px;cursor:pointer;background:'+p.sbg+';color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.3)">⭐ Mulai Cerita ⭐</button></div></div>';
+    } else {
+      var hl=(p.hl||'#eee,#000').split(',');
+      var tip=(p.tip||'#f5f5f5,#333,#ccc').split(',');
+      var bl=(p.bl||'#444,#222').split(',');
+      var isLast=(i===total);
+      var prevBtn='<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i-1)+')">← Kembali</button>';
+      var nextBtn=isLast?'<button class="pnbtn" style="background:linear-gradient(135deg,#FFD700,#D4A017);color:#5A3E00" onclick="goHome()">🏠 Beranda</button>':'<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i+1)+')">Lanjut →</button>';
+      html+='<div class="page" data-page="'+i+'"><div class="pscene" style="background:'+p.bg+'">'+p.scene+'</div><div class="pcontent" style="background:'+p.cbg+'"><span class="pbadge" style="background:'+p.bc+'">'+p.badge+'</span><div class="ptitle" style="color:'+p.tc+'">'+p.title+'</div><p class="pstory" style="color:'+p.sc+'">'+renderStory(p.story,hl[0],hl[1])+'</p><div class="ptip" style="background:'+tip[0]+';color:'+tip[1]+';border:2px dashed '+tip[2]+'"><span style="font-size:19px;flex-shrink:0">'+p.tipicon+'</span><span>'+p.tiptext+'</span></div></div><div class="pnav" style="background:'+p.cbg+'">'+prevBtn+'<div class="pinfo">'+i+'/'+total+'</div>'+nextBtn+'</div></div>';
+    }
+  });
+  return html;
+}
+
+function openBook(idx){
+  var book=BOOKS[idx];cur.book=book;cur.page=0;cur.total=book.pages.length-1;cur.visited={};
+  document.getElementById('bwrap').innerHTML=buildPages(book);
+  document.getElementById('tbtitle').textContent=book.title;
+  document.getElementById('pfill').style.background=book.prog;
+  var dr=document.getElementById('dotsrow');dr.innerHTML='';
+  for(var i=0;i<book.pages.length;i++){
+    var d=document.createElement('div');d.className='dot';
+    (function(n){d.onclick=function(){goToPage(n);};})(i);
+    dr.appendChild(d);
+  }
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('bscreen').classList.add('active');
+  goToPage(0);
+}
+
+function goHome(){
+  document.getElementById('bscreen').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToPage(n){
+  var pages=document.querySelectorAll('#bwrap .page');
+  for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+  var t=document.querySelector('#bwrap .page[data-page="'+n+'"]');
+  if(t)t.classList.add('active');
+  cur.page=n;cur.visited[n]=true;
+  var dots=document.querySelectorAll('#dotsrow .dot');
+  for(var i=0;i<dots.length;i++){
+    var a=(i===n),v=!!cur.visited[i];
+    dots[i].style.background=a?cur.book.accent:(v?'rgba(255,255,255,0.15)':'');
+    dots[i].style.borderColor=a?cur.book.accent:(v?'rgba(255,255,255,0.35)':'rgba(255,255,255,0.2)');
+    dots[i].style.transform=a?'scale(1.5)':'';
+    dots[i].style.boxShadow=a?('0 0 8px '+cur.book.accent):'';
+  }
+  var pct=n===0?0:Math.round(n/cur.total*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pltext').textContent=n===0?'Cover':('Halaman '+n+' dari '+cur.total);
+  document.getElementById('plpct').textContent=pct+'%';
+  document.getElementById('tbcount').textContent=n===0?'':(n+'/'+cur.total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<script src="premium_features.js"></script>
+</body>
+</html>

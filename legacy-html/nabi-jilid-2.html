@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Para Nabi — Jilid 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+.sf{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:0;}50%{opacity:var(--o,.5);}}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* HOME */
+#home{background:linear-gradient(180deg,#020818,#060D24,#0A1A3A);align-items:center;padding:20px 16px 50px;}
+.hmoon{font-size:50px;animation:fl 4s ease-in-out infinite;display:block;margin-bottom:4px;}
+.htitle{font-family:'Baloo 2',cursive;font-size:clamp(22px,5.5vw,40px);color:#FFD700;text-align:center;text-shadow:3px 3px 0 rgba(0,0,0,0.4);margin-bottom:3px;}
+.hsub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.hdesc{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;line-height:1.8;font-weight:600;max-width:360px;margin-bottom:22px;}
+.jilid-nav{display:flex;gap:8px;margin-bottom:20px;}
+.jbtn{font-family:'Baloo 2',cursive;font-size:12px;padding:7px 16px;border:2px solid rgba(255,255,255,0.2);border-radius:50px;cursor:pointer;color:rgba(255,255,255,0.6);background:transparent;font-weight:700;transition:all .2s;}
+.jbtn.active{background:#FFD700;color:#000;border-color:#FFD700;}
+.jbtn:hover{border-color:rgba(255,255,255,0.5);color:white;}
+.grid{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;}
+.bcard{border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.4);transition:transform .2s;border:1px solid rgba(255,255,255,0.08);}
+.bcard:active{transform:scale(0.97);}
+.cscene{height:100px;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative;overflow:hidden;}
+.cinfo{padding:12px 16px 14px;}
+.cnabi{font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;margin-bottom:2px;}
+.cdesc{font-size:12px;font-weight:600;opacity:0.7;line-height:1.5;}
+.cbadge{display:inline-block;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px;margin-top:6px;}
+.fl{position:absolute;animation:fl var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+
+/* Card themes */
+.c0 .cscene{background:linear-gradient(135deg,#1A0A00,#3D1A00,#7A3500);}
+.c0 .cinfo{background:linear-gradient(180deg,#1A0800,#0D0400);}
+.c0 .cnabi{color:#FBBF24;} .c0 .cbadge{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3);}
+
+.c1 .cscene{background:linear-gradient(135deg,#0A1A00,#1A3500,#2A5A00);}
+.c1 .cinfo{background:linear-gradient(180deg,#0A1500,#050A00);}
+.c1 .cnabi{color:#86EFAC;} .c1 .cbadge{background:rgba(134,239,172,0.15);color:#86EFAC;border:1px solid rgba(134,239,172,0.3);}
+
+.c2 .cscene{background:linear-gradient(135deg,#1A1A00,#3A3500,#5A5000);}
+.c2 .cinfo{background:linear-gradient(180deg,#1A1800,#0D0C00);}
+.c2 .cnabi{color:#FDE68A;} .c2 .cbadge{background:rgba(253,230,138,0.15);color:#FDE68A;border:1px solid rgba(253,230,138,0.3);}
+
+.c3 .cscene{background:linear-gradient(135deg,#1A0A1A,#3A1A3E,#5A1A5A);}
+.c3 .cinfo{background:linear-gradient(180deg,#1A0818,#0D0410);}
+.c3 .cnabi{color:#F0ABFC;} .c3 .cbadge{background:rgba(240,171,252,0.15);color:#F0ABFC;border:1px solid rgba(240,171,252,0.3);}
+
+.c4 .cscene{background:linear-gradient(135deg,#001A1A,#003535,#005A5A);}
+.c4 .cinfo{background:linear-gradient(180deg,#001518,#000A0D);}
+.c4 .cnabi{color:#67E8F9;} .c4 .cbadge{background:rgba(103,232,249,0.15);color:#67E8F9;border:1px solid rgba(103,232,249,0.3);}
+
+.c5 .cscene{background:linear-gradient(135deg,#1A0500,#3A1000,#5A1800);}
+.c5 .cinfo{background:linear-gradient(180deg,#180500,#0C0300);}
+.c5 .cnabi{color:#FCA5A5;} .c5 .cbadge{background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);}
+
+.c6 .cscene{background:linear-gradient(135deg,#001A0A,#003A18,#006030);}
+.c6 .cinfo{background:linear-gradient(180deg,#001808,#000C04);}
+.c6 .cnabi{color:#6EE7B7;} .c6 .cbadge{background:rgba(110,231,183,0.15);color:#6EE7B7;border:1px solid rgba(110,231,183,0.3);}
+
+.c7 .cscene{background:linear-gradient(135deg,#0A0A1A,#1A1A3E,#2A2A6A);}
+.c7 .cinfo{background:linear-gradient(180deg,#0A0A20,#050510);}
+.c7 .cnabi{color:#A5B4FC;} .c7 .cbadge{background:rgba(165,180,252,0.15);color:#A5B4FC;border:1px solid rgba(165,180,252,0.3);}
+
+/* BOOK SCREEN */
+.bscreen{background:#060D24;align-items:center;padding:0 0 40px;}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;position:sticky;top:0;z-index:10;background:rgba(6,13,36,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.backbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:7px 14px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;background:rgba(255,255,255,0.12);}
+.tbtitle{font-family:'Baloo 2',cursive;font-size:14px;color:#FFD700;font-weight:800;}
+.tbcount{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;}
+.pwrap{width:100%;max-width:520px;padding:8px 16px 0;margin:0 auto;}
+.ptrack{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.pfill{height:100%;border-radius:10px;transition:width .5s;}
+.plabel{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;}
+.dotsrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px 16px 4px;max-width:520px;width:100%;}
+.dot{width:8px;height:8px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;transition:all .3s;flex-shrink:0;}
+.bwrap{width:100%;max-width:520px;padding:10px 16px 0;}
+.page{display:none;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:pin .4s ease;}
+.page.active{display:block;}
+@keyframes pin{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+.pscene{height:220px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+.pcontent{padding:16px 18px 4px;}
+.pbadge{display:inline-block;font-size:10px;font-weight:800;padding:3px 11px;border-radius:20px;margin-bottom:7px;color:white;}
+.ptitle{font-family:'Baloo 2',cursive;font-size:20px;line-height:1.25;margin-bottom:9px;}
+.pstory{font-size:13.5px;line-height:1.85;font-weight:600;}
+.ptip{border-radius:12px;padding:10px 12px;margin:11px 0 4px;font-size:12px;font-weight:700;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 16px;}
+.pnbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:9px 18px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.pnbtn:active{transform:scale(.96);}
+.pinfo{font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.35);}
+.ch{position:absolute;bottom:12px;animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<div class="screen active" id="home">
+  <span class="hmoon">🌙</span>
+  <div class="htitle">Kisah Para Nabi</div>
+  <div class="hsub">Buku Cerita Islami — Jilid 2</div>
+  <p class="hdesc">Lanjutan kisah para Nabi pilihan Allah! 🤲✨</p>
+  <div class="jilid-nav">
+    <button class="jbtn" onclick="window.location.href='index.html'">🏠 Beranda</a></button>
+    <button class="jbtn" onclick="window.location.href='kisah-para-nabi-final.html'">📖 Jilid 1</button>
+    <button class="jbtn active">📖 Jilid 2</button>
+    <button class="jbtn" onclick="window.location.href='nabi-jilid-3.html'">📖 Jilid 3</button>
+  </div>
+  <div class="grid" id="homeGrid"></div>
+  <div style="margin-top:22px;text-align:center;color:rgba(255,255,255,0.3);font-size:11px;font-weight:700;letter-spacing:1px">
+    🌙 8 Kisah · Jilid 2 · Dibuat dengan ❤️<br>
+    <span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span>
+  </div>
+</div>
+
+<div class="screen bscreen" id="bscreen">
+  <div class="topbar">
+    <button class="backbtn" onclick="goHome()">← Beranda</button>
+    <div class="tbtitle" id="tbtitle">Kisah Nabi</div>
+    <div class="tbcount" id="tbcount"></div>
+  </div>
+  <div class="pwrap">
+    <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="plabel"><span id="pltext">Cover</span><span id="plpct">0%</span></div>
+  </div>
+  <div class="dotsrow" id="dotsrow"></div>
+  <div class="bwrap" id="bwrap"></div>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('sf');
+  for(var i=0;i<80;i++){
+    var s=document.createElement('div');s.className='sd';
+    var sz=(Math.random()*2+0.5).toFixed(1);
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100).toFixed(1)+'%;left:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--o:'+(0.4+Math.random()*0.5).toFixed(2)+';--dl:'+(Math.random()*4).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+
+var BOOKS = [
+{
+  title:'Nabi Ismail as.', emoji:'🐑', accent:'#FBBF24',
+  prog:'linear-gradient(90deg,#FBBF24,#D97706)',
+  desc:'Putra Nabi Ibrahim yang sangat sabar dan taat. Rela dikorbankan demi perintah Allah!',
+  badge:'🐑 8 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0A00,#3D1A00,#7A3500)',cbg:'linear-gradient(180deg,#1A0800,#0D0400)',ctc:'#FBBF24',sbg:'linear-gradient(135deg,#FBBF24,#D97706)',sub:'8 Halaman',desc:'Yuk kenali Nabi Ismail, putra Nabi Ibrahim yang sangat sabar dan taat kepada Allah! 🐑'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A1500)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#B45309',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#B45309,#7A3B00',
+     badge:'🌟 Hal 1/8',title:'Siapa Nabi Ismail? 🌟',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FBBF24)">🧑</span>',
+     story:'Nabi Ismail adalah putra Nabi Ibrahim dari istrinya yang bernama [Hajar]. 💛\n\nBeliau lahir ketika Ibrahim sudah sangat tua dan sudah lama mendambakan seorang anak.\n\nIsmail tumbuh menjadi anak yang [sangat sabar, kuat, dan taat] kepada Allah dan orang tuanya. 🤲\n\nAllah pun mengangkat Ismail sebagai [Nabi dan Rasul] untuk kaumnya!',
+     tipicon:'💛',tiptext:'Ismail mengajarkan kita untuk selalu sabar dan taat kepada orang tua dan Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0500,#2A1200)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'💧 Hal 2/8',title:'Bayi Ismail di Padang Pasir 💧',
+     scene:'<span class="fl" style="top:10px;left:15%;font-size:32px;--fd:3.5s">🌵</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:35%;font-size:65px;filter:drop-shadow(0 0 16px gold)">👩</span><span class="fl" style="bottom:65px;right:25%;font-size:40px;--fd:3.5s">👶</span>',
+     story:'Ketika masih bayi, Ibrahim meninggalkan Ismail dan ibunya Hajar di [lembah tandus Makkah] atas perintah Allah. 🏜️\n\nBekal habis, Ismail kehausan dan menangis...\n\nIbunya berlari-lari antara [Safa dan Marwa] tujuh kali mencari air.\n\nTiba-tiba... [air Zamzam memancar] dari bawah kaki Ismail! 💧\n\nInilah asal mula sa\'i dalam ibadah haji! 🌟',
+     tipicon:'💧',tiptext:'Dari kesabaran Hajar dan Ismail, lahirlah Sumur Zamzam yang kita minum saat haji! Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0800,#601500)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#C2410C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#C2410C,#7C2D12',
+     badge:'🐑 Hal 3/8',title:'Ujian Pengorbanan! 🐑',
+     scene:'<span class="fl" style="bottom:46px;left:8%;font-size:48px;--fd:2.5s">🔥</span><span class="fl" style="bottom:28px;right:8%;font-size:42px;--fd:2.8s;--fdl:0.3s">🔥</span><span class="ch" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="fl" style="bottom:48px;left:44%;font-size:32px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">🧑</span>',
+     story:'Allah memberikan ujian terbesar kepada Ibrahim:\n\n[Sembelih putramu Ismail!] 😱\n\nIbrahim menceritakannya kepada Ismail...\n\nIsmail berkata dengan luar biasa sabarnya:\n[Wahai Ayah! Laksanakanlah perintah Allah. Insya Allah aku akan bersabar!] 💛\n\nSubhanallah! Ismail yang masih muda begitu taat kepada Allah! 🤲',
+     tipicon:'💛',tiptext:'Ismail tidak takut meski dihadapkan ujian terberat. Ia percaya kepada Allah sepenuhnya! 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'✨ Hal 4/8',title:'Diganti Domba oleh Allah! ✨',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="fl" style="bottom:62px;right:10%;font-size:52px;--fd:3.5s">🐑</span><span class="ch" style="left:20%;font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">✨</span>',
+     story:'Tepat saat Ibrahim bersiap...\n\nAllah berseru: [Wahai Ibrahim! Kamu telah membenarkan mimpi itu!] ✨\n\nAllah menggantikan Ismail dengan [seekor domba besar] yang turun dari langit! 🐑\n\nIsmail pun selamat! Ini adalah ujian keimanan, bukan perintah sesungguhnya!\n\nDari sinilah lahirnya ibadah [Qurban setiap Idul Adha!] 🌟',
+     tipicon:'🌟',tiptext:'Setiap Idul Adha, kita mengingat keimanan Ismail yang luar biasa! Subhanallah! 🐑'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1A1A6E',
+     badge:'🕌 Hal 5/8',title:'Membangun Kabah Bersama Ayah 🕌',
+     scene:'<span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:55px;--fd:3.5s">🕌</span><span class="ch" style="left:18%;font-size:65px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="ch" style="right:18%;font-size:60px;filter:drop-shadow(0 0 14px gold)">🧑</span>',
+     story:'Ketika Ismail sudah besar, Allah memerintahkan Ibrahim dan Ismail untuk [membangun Kabah]! 🕌\n\nAyah dan anak bekerja bersama-sama dengan penuh cinta...\n\nIbrahim meletakkan batu, Ismail mengangkat batu...\n\nSambil bekerja mereka berdoa: [Ya Tuhan kami, terimalah amalan kami!] 🤲\n\nKabah itulah [kiblat seluruh umat Islam] hingga hari ini! 🌍',
+     tipicon:'🕌',tiptext:'Setiap kali sholat menghadap kiblat, kita menghadap Kabah yang dibangun Ibrahim dan Ismail! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A2000)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#B45309',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#B45309,#7A3B00',
+     badge:'🌍 Hal 6/8',title:'Ismail dan Bahasa Arab 🌍',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FBBF24)">🧑</span>',
+     story:'Ismail tumbuh besar di tanah Makkah bersama kaum [Jurhum] — suku Arab.\n\nBeliau belajar bahasa Arab dari mereka dan menjadi [sangat fasih berbahasa Arab!] 🌟\n\nIsmail kemudian menikah dengan wanita dari suku Jurhum.\n\nDari keturunan Ismail inilah lahir bangsa Arab dan kelak [Nabi Muhammad SAW] — nabi terakhir dan pemimpin seluruh nabi! 🤲',
+     tipicon:'🌍',tiptext:'Nabi Muhammad SAW adalah keturunan Nabi Ismail! Betapa mulianya silsilah ini. 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🤲 Hal 7/8',title:'Sifat Mulia Nabi Ismail 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;right:12%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #FBBF24)">😊</span>',
+     story:'Al-Quran memuji Nabi Ismail dengan sifat-sifat mulia:\n\n🌟 [Sabar] — ia menerima ujian tanpa mengeluh\n✅ [Benar janjinya] — ia tidak pernah mengingkari janji\n📣 [Menyuruh keluarganya sholat dan zakat]\n💛 [Diridhai Allah] — Allah sangat mencintainya\n\nSubhanallah! Ismail adalah teladan luar biasa! 🤲',
+     tipicon:'💛',tiptext:'Menepati janji dan sabar adalah sifat mulia. Mari kita tiru sifat Nabi Ismail! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3D1A00)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#B45309',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#B45309,#7A3B00',
+     badge:'📖 Hal 8/8',title:'Pelajaran dari Nabi Ismail 🐑',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FBBF24)">🐑</span>',
+     story:'Dari kisah Nabi Ismail, kita belajar! 📚\n\n🐑 [Taat kepada orang tua] — Ismail tidak pernah membantah ayahnya\n💧 [Sabar dalam kesulitan] — ia tetap kuat meski diuji berat\n🕌 [Bekerja keras untuk Allah] — membangun Kabah dengan ikhlas\n✅ [Tepati janji] — selalu jujur dan amanah\n\nSemoga kita bisa meniru Nabi Ismail! 🤲',
+     tipicon:'🐑',tiptext:'Ismail adalah contoh anak yang sempurna — taat, sabar, dan ikhlas. Mari kita tiru! 🌟'}
+  ]
+},
+{
+  title:'Nabi Ishaq as.', emoji:'🌿', accent:'#86EFAC',
+  prog:'linear-gradient(90deg,#86EFAC,#16A34A)',
+  desc:'Putra kedua Nabi Ibrahim. Nabi yang penuh berkah dan menjadi leluhur banyak nabi!',
+  badge:'🌿 6 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#0A1A00,#1A3500,#2A5A00)',cbg:'linear-gradient(180deg,#0A1500,#050A00)',ctc:'#86EFAC',sbg:'linear-gradient(135deg,#86EFAC,#16A34A)',sub:'6 Halaman',desc:'Yuk kenali Nabi Ishaq, putra kedua Nabi Ibrahim yang lahir sebagai mukjizat Allah! 🌿'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌿 Hal 1/6',title:'Kelahiran yang Ajaib! 😲',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px gold)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">👶</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px #86EFAC)">👵</span>',
+     story:'Ibrahim dan istrinya Sarah sudah sangat tua...\n\nTiba-tiba datanglah para Malaikat membawa kabar gembira:\n[Kami memberi kabar gembira kepadamu dengan kelahiran seorang anak yang bernama Ishaq!] 😇\n\nSarah terkejut: [Bagaimana aku bisa punya anak sedangkan aku sudah sangat tua?!]\n\nMalaikat menjawab: [Demikianlah Allah melakukan apa yang Dia kehendaki!] ✨',
+     tipicon:'✨',tiptext:'Tidak ada yang mustahil bagi Allah! Ishaq lahir dari ibu yang sudah tua sebagai mukjizat. Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#047857',hl:'#A7F3D0,#064E3B',tip:'#D1FAE5,#065F46,#34D399',bl:'#047857,#064E3B',
+     badge:'🌱 Hal 2/6',title:'Ishaq Pewaris Kenabian 🌱',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px gold)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px #86EFAC)">🧑</span>',
+     story:'Setelah Ismail, Allah mengaruniakan Ishaq kepada Ibrahim. 🌟\n\nIshaq tumbuh menjadi anak yang [sangat saleh dan berakhlak mulia].\n\nAllah berfirman: [Kami berikan kepadanya Ishaq dan Yaqub, dan masing-masing Kami jadikan orang yang saleh!]\n\nIshaq kemudian melanjutkan [dakwah tauhid] yang diajarkan ayahnya Ibrahim. 🤲',
+     tipicon:'🌿',tiptext:'Ishaq mewarisi kebaikan ayahnya Ibrahim. Kita juga harus mewarisi kebaikan dari orang tua kita! 🌟'},
+    {bg:'linear-gradient(180deg,#050A20,#152060)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#5B21B6',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#5B21B6,#3B1F6E',
+     badge:'👨‍👩‍👧‍👦 Hal 3/6',title:'Ishaq dan Dua Putranya 👨‍👩‍👧‍👦',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #86EFAC)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💕</span><span class="ch" style="right:15%;font-size:58px;filter:drop-shadow(0 0 14px gold)">👦</span>',
+     story:'Ishaq menikah dengan Rifqa dan dikaruniai dua putra kembar:\n\n[Yaqub dan Isu] — dua putra yang berbeda sifatnya.\n\nYaqub adalah anak yang [saleh, lembut, dan taat] — kelak ia menjadi Nabi!\n\nSementara Isu memiliki sifat yang berbeda.\n\nIshaq pun mendoakan keberkahan untuk [Yaqub] yang mewarisi sifat-sifat mulia. 🤲',
+     tipicon:'💚',tiptext:'Doa orang tua untuk anaknya sangat kuat! Mintalah selalu doa dari ayah dan ibumu ya! 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 4/6',title:'Berkah dari Allah 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #86EFAC)">🧔</span>',
+     story:'Allah memberikan [berkah yang melimpah] kepada Ishaq dan keturunannya! 🌟\n\nDari Ishaq lahir Nabi Yaqub.\nDari Yaqub lahir Nabi Yusuf dan 11 saudara lainnya.\nDari keturunan ini lahir banyak nabi-nabi besar!\n\nAllah berfirman: [Dan Kami berikan kepada mereka rahmat Kami dan Kami jadikan bagi mereka lisan kebenaran yang tinggi.] ✨',
+     tipicon:'💛',tiptext:'Dari keturunan Ishaq lahir banyak nabi! Itulah berkah orang yang taat kepada Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'📖 Hal 5/6',title:'Ishaq Wafat dalam Kemuliaan 🌿',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌱</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#86EFAC,rgba(134,239,172,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #86EFAC)">👴</span>',
+     story:'Nabi Ishaq wafat pada usia yang sangat panjang — [180 tahun]! 🌿\n\nBeliau dimakamkan bersama ayahnya Ibrahim di tanah [Kanaan] yang diberkahi Allah.\n\nIsmail dan Yaqub pun ikut menguburkannya dengan penuh hormat.\n\nNama Ishaq terus dikenang karena [kebaikan dan ketaatannya] kepada Allah selama hidupnya. 🤲',
+     tipicon:'🌿',tiptext:'Hidup yang panjang diisi dengan ketaatan adalah hidupnya Ishaq. Semoga kita juga! 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#2A3500)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 6/6',title:'Pelajaran dari Nabi Ishaq 🌿',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #86EFAC)">🌿</span>',
+     story:'Dari kisah Nabi Ishaq, kita belajar! 📚\n\n✨ [Tidak ada yang mustahil bagi Allah] — Ishaq lahir dari ibu yang sudah tua\n🌱 [Wariskan kebaikan] — Ishaq meneruskan dakwah Ibrahim\n💕 [Doakan anak-anak kita] — doa orang tua sangat mustajab\n🌿 [Hidup dalam keberkahan] — Ishaq hidup mulia hingga akhir hayat',
+     tipicon:'🌿',tiptext:'Ishaq mengajarkan bahwa kebaikan harus diwariskan dari generasi ke generasi! 🌟'}
+  ]
+},
+{
+  title:'Nabi Yaqub as.', emoji:'⭐', accent:'#FDE68A',
+  prog:'linear-gradient(90deg,#FDE68A,#D97706)',
+  desc:'Nabi yang juga dikenal dengan nama Israel. Ayah dari Nabi Yusuf yang sangat sabar!',
+  badge:'⭐ 8 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A1A00,#3A3500,#5A5000)',cbg:'linear-gradient(180deg,#1A1800,#0D0C00)',ctc:'#FDE68A',sbg:'linear-gradient(135deg,#FDE68A,#D97706)',sub:'8 Halaman',desc:'Yuk kenali Nabi Yaqub, cucu Nabi Ibrahim! Beliau dikenal juga sebagai Israel dan ayah dari Nabi Yusuf. ⭐'},
+    {bg:'linear-gradient(180deg,#1A1A00,#3A3000)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'⭐ Hal 1/8',title:'Siapa Nabi Yaqub? ⭐',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FDE68A)">🧔</span>',
+     story:'Nabi Yaqub adalah putra Nabi Ishaq dan cucu Nabi Ibrahim. 🌳\n\nAllah juga memberinya nama lain: [Israel] — yang berarti Hamba Allah.\n\nYaqub adalah seorang yang [sangat sabar, bijaksana, dan taat] kepada Allah. 🤲\n\nBeliau melanjutkan jejak ayah dan kakeknya dalam [menyebarkan tauhid] — mengajak manusia menyembah Allah semata!',
+     tipicon:'⭐',tiptext:'Yaqub mewarisi kemuliaan Ibrahim dan Ishaq. Kebaikan itu bisa diwariskan! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0500,#2A1500)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#C2410C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#C2410C,#7C2D12',
+     badge:'👦 Hal 2/8',title:'Yaqub dan 12 Putranya 👨‍👩‍👧‍👦',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:68px;filter:drop-shadow(0 0 18px #FDE68A)">🧔</span><span class="ch" style="left:5%;font-size:42px;--fdl:0.2s">🧑</span><span class="ch" style="left:18%;font-size:40px;--fdl:0.4s">🧑</span><span class="ch" style="right:5%;font-size:42px;--fdl:0.6s">🧑</span><span class="ch" style="right:18%;font-size:40px;--fdl:0.8s">🧑</span>',
+     story:'Yaqub dikaruniai Allah [12 putra]! 👨‍👩‍👧‍👦\n\nNama-nama putranya antara lain:\nRuben, Simeon, Lewi, Yehuda, Zaburun, Isakhar, Dan, Gad, Asyer, Naftali, Yusuf, dan Benyamin.\n\nDari ke-12 putra inilah lahir [Bani Israel] — bangsa yang Allah pilih untuk menerima banyak nabi dan risalah! 🌟',
+     tipicon:'👨‍👩‍👧‍👦',tiptext:'Dari 12 putra Yaqub lahirlah bangsa yang besar! Itulah berkah dari orang yang taat kepada Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#3A1A3E)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#7B2FBE',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#7B2FBE,#4A0A7A',
+     badge:'💔 Hal 3/8',title:'Kepergian Yusuf 😢',
+     scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="top:14px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">⛈️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FDE68A)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💔</span><span class="ch" style="right:22%;font-size:62px;filter:drop-shadow(0 0 14px gold)">👦</span>',
+     story:'Putra Yaqub yang paling disayang adalah [Yusuf].\n\nNamun saudara-saudara Yusuf iri dan membuang Yusuf ke dalam sumur... 😔\n\nMereka membohongi Yaqub: [Yusuf dimakan serigala!]\n\nYaqub sangat sedih... tapi ia tidak marah dan tidak putus asa.\n\nIa berkata: [Aku hanya mengadukan kesedihan dan kesusahanku kepada Allah.] 🤲',
+     tipicon:'💜',tiptext:'Yaqub tidak marah dan tidak putus asa saat kehilangan Yusuf. Ia bersabar dan berdoa kepada Allah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A1A00,#3A3000)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#B8860B',hl:'#FFF0A0,#4A3A00',tip:'#FFFFF0,#6B5800,#DAA520',bl:'#B8860B,#7A5800',
+     badge:'😢 Hal 4/8',title:'Yaqub Menunggu dengan Sabar ⏳',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:30px;--fd:4s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FDE68A)">🙏</span>',
+     story:'Bertahun-tahun Yaqub menunggu kabar Yusuf... 😢\n\nAir matanya terus mengalir hingga matanya [memutih karena kesedihan].\n\nTapi Yaqub tidak pernah berhenti berdoa dan tidak pernah putus asa dari rahmat Allah!\n\nIa berkata: [Aku tidak akan berputus asa dari rahmat Allah. Sesungguhnya hanya orang kafir yang berputus asa dari rahmat Allah.] 🌟',
+     tipicon:'💛',tiptext:'Jangan pernah putus asa dari rahmat Allah! Yaqub menunggu bertahun-tahun tapi tidak menyerah. 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🎉 Hal 5/8',title:'Reuni yang Mengharukan! 🎉',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:32px;--fd:2.5s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">👑</span>',
+     story:'Setelah bertahun-tahun berpisah...\n\nYaqub akhirnya [bertemu kembali dengan Yusuf] di Mesir! 🎉\n\nYusuf kini menjadi pembesar Mesir yang sangat berkuasa!\n\nSaat baju Yusuf didekatkan ke wajah Yaqub, [matanya yang putih menjadi sembuh!] ✨\n\nYaqub memeluk Yusuf dengan penuh air mata kebahagiaan! ❤️',
+     tipicon:'❤️',tiptext:'Kesabaran Yaqub berbuah manis! Selalu bersabar dan berdoa, Allah pasti akan kabulkan. 🌟'},
+    {bg:'linear-gradient(180deg,#1A1A00,#3A3500)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'🕌 Hal 6/8',title:'Wasiat Yaqub kepada Putranya 🕌',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌱</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE68A,rgba(253,230,138,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span>',
+     story:'Menjelang wafatnya, Yaqub mengumpulkan semua putranya.\n\nIa bertanya: [Apa yang akan kalian sembah setelah aku tiada?]\n\nPutra-putranya menjawab bersama-sama: [Kami akan menyembah Tuhanmu dan Tuhan nenek moyangmu, Ibrahim, Ismail, dan Ishaq. Tuhan Yang Maha Esa. Dan kami berserah diri kepada-Nya!] 🤲\n\nYaqub pun wafat dengan [senyum bahagia]. ✨',
+     tipicon:'🕌',tiptext:'Yaqub meninggal dengan tenang karena putra-putranya berjanji untuk taat kepada Allah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A1A00,#2A2A00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 7/8',title:'Pelajaran dari Nabi Yaqub ⭐',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FDE68A)">⭐</span>',
+     story:'Dari kisah Nabi Yaqub, kita belajar! 📚\n\n⭐ [Jangan putus asa] — Yaqub menunggu puluhan tahun tapi tidak menyerah\n💕 [Cinta keluarga yang kuat] — kasih sayang Yaqub kepada Yusuf sangat besar\n🙏 [Hanya mengadu kepada Allah] — bukan mengeluh kepada manusia\n🕌 [Wasiatkan iman] — pesan terakhir Yaqub adalah tentang tauhid',
+     tipicon:'⭐',tiptext:'Yaqub mengajarkan bahwa kesabaran dan doa adalah senjata terkuat seorang mukmin! 🌟'}
+  ]
+},
+{
+  title:'Nabi Yusuf as.', emoji:'👑', accent:'#F0ABFC',
+  prog:'linear-gradient(90deg,#F0ABFC,#9333EA)',
+  desc:'Nabi yang sangat tampan dan memiliki kisah paling indah dalam Al-Quran!',
+  badge:'👑 10 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0A1A,#3A1A3E,#5A1A5A)',cbg:'linear-gradient(180deg,#1A0818,#0D0410)',ctc:'#F0ABFC',sbg:'linear-gradient(135deg,#F0ABFC,#9333EA)',sub:'10 Halaman',desc:'Yuk kenali Nabi Yusuf! Allah sendiri menyebut kisahnya sebagai kisah yang paling indah dalam Al-Quran. 👑'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#3A1A3E)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#7B2FBE',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#7B2FBE,#4A0A7A',
+     badge:'👑 Hal 1/10',title:'Nabi yang Paling Tampan! 😍',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:40px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(240,171,252,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #F0ABFC)">👑</span>',
+     story:'Nabi Yusuf adalah putra Nabi Yaqub — cucu Nabi Ishaq — cicit Nabi Ibrahim! 🌳\n\nAllah menganugerahkan kepada Yusuf [ketampanan yang luar biasa] — separuh dari seluruh ketampanan manusia di dunia!\n\nKisah Yusuf disebut Allah sebagai [Ahsanul Qashash] — kisah yang paling indah di dalam Al-Quran! 📖\n\nIa juga dianugerahi [kecerdasan, kebijaksanaan, dan kenabian]. 🤲',
+     tipicon:'💜',tiptext:'Yusuf membuktikan bahwa kecantikan hati lebih penting dari kecantikan wajah. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0520,#200A50)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#5B21B6',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#5B21B6,#3B1F6E',
+     badge:'🌙 Hal 2/10',title:'Mimpi yang Luar Biasa! 🌙',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:32px;--fd:3.8s">🌙</span><span class="fl" style="top:10px;left:35%;font-size:36px;--fd:4s;--fdl:0.5s">⭐</span><span class="fl" style="top:12px;right:14%;font-size:30px;--fd:3.5s;--fdl:1s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #F0ABFC)">😴</span>',
+     story:'Suatu malam, Yusuf bermimpi yang sangat menakjubkan!\n\nIa melihat [11 bintang, matahari, dan bulan bersujud kepadanya!] 🌙⭐☀️\n\nYusuf menceritakannya kepada ayahnya, Yaqub.\n\nYaqub berkata: [Jangan ceritakan mimpimu kepada saudara-saudaramu! Nanti mereka akan berbuat jahat kepadamu.]\n\nYaqub tahu ini adalah [tanda kenabian] yang Allah berikan kepada Yusuf! 🤲',
+     tipicon:'🌙',tiptext:'Mimpi para nabi adalah wahyu dari Allah. Dan mimpi Yusuf terbukti menjadi kenyataan! Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A0A0A)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'😢 Hal 3/10',title:'Dibuang ke Dalam Sumur 😢',
+     scene:'<span class="fl" style="top:12px;left:20%;font-size:24px;--fd:3.5s">🌑</span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:50px;--fd:3.8s">🪣</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #F0ABFC)">😢</span>',
+     story:'Saudara-saudara Yusuf sangat iri kepada Yusuf yang sangat disayangi ayah mereka...\n\nMereka berencana jahat dan [melempar Yusuf ke dalam sumur yang gelap!] 😢\n\nKemudian mereka pulang ke rumah sambil menangis pura-pura:\n[Yusuf dimakan serigala!]\n\nDi dalam sumur yang gelap, Yusuf tidak putus asa...\nAllah berkata: [Kami wahyukan kepadanya bahwa engkau akan memberitahu mereka tentang perbuatan ini!] ✨',
+     tipicon:'❤️',tiptext:'Meski dikhianati saudara sendiri, Yusuf tetap sabar dan percaya kepada Allah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#3A1A3E)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#7B2FBE',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#7B2FBE,#4A0A7A',
+     badge:'🏛️ Hal 4/10',title:'Yusuf di Mesir 🏛️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:12%;font-size:42px;--fd:3.5s">🏛️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #F0ABFC)">🧑</span>',
+     story:'Yusuf ditemukan oleh pedagang yang lewat dan dibawa ke [Mesir].\n\nIa dijual sebagai budak kepada pembesar Mesir yang disebut [Al-Aziz].\n\nAl-Aziz memperlakukan Yusuf dengan baik.\n\nYusuf bekerja dengan [jujur, rajin, dan amanah].\n\nAllah memberikan kepada Yusuf [ilmu dan kebijaksanaan] yang luar biasa. 🤲',
+     tipicon:'💜',tiptext:'Meski jadi budak, Yusuf tetap jujur dan bekerja keras. Allah tidak akan menyia-nyiakan orang yang baik! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0520,#1A0A40)',cbg:'#FDF8FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#5B21B6',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#5B21B6,#3B1F6E',
+     badge:'🛡️ Hal 5/10',title:'Yusuf yang Menjaga Diri 🛡️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">🌙</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #F0ABFC)">🛡️</span>',
+     story:'Istri Al-Aziz mencoba menggoda Yusuf karena ketampanannya...\n\nTapi Yusuf dengan tegas menolak!\n\nIa berkata: [Aku berlindung kepada Allah! Sesungguhnya Dia adalah Tuhanku yang telah memuliakanku!] 🛡️\n\nYusuf memilih [dipenjara daripada berbuat dosa]!\n\nIa berkata: [Penjara lebih aku sukai daripada memenuhi ajakan mereka.] 🤲\n\nAllah sangat mencintai Yusuf yang menjaga dirinya dari dosa! ✨',
+     tipicon:'🛡️',tiptext:'Yusuf rela dipenjara daripada berbuat dosa. Menjaga diri dari dosa adalah kemuliaan! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A2A00)',cbg:'#FFFBF0',tc:'#6B3500',sc:'#5A3000',bc:'#D4700A',hl:'#FFE9B0,#6B3500',tip:'#FFF4D0,#7D4A00,#FFC55A',bl:'#D4700A,#8B4000',
+     badge:'🌾 Hal 6/10',title:'Yusuf Menafsirkan Mimpi Raja 🌾',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:60px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">🌾</span><span class="fl" style="bottom:55px;right:8%;font-size:36px;--fd:3.5s;--fdl:0.5s">🐄</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #F0ABFC)">🧑</span>',
+     story:'Di dalam penjara, Yusuf dikenal karena [kemampuannya menafsirkan mimpi].\n\nRaja Mesir bermimpi: [7 sapi gemuk dimakan 7 sapi kurus, dan 7 bulir gandum hijau dimakan 7 bulir gandum kering!]\n\nYusuf menafsirkan: [7 tahun panen melimpah, lalu 7 tahun paceklik besar!]\n\nRaja takjub dan langsung [membebaskan Yusuf dari penjara!] 🌟',
+     tipicon:'🌾',tiptext:'Ilmu dan kejujuran Yusuf membuatnya dibebaskan dari penjara. Ilmu adalah cahaya! 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'👑 Hal 7/10',title:'Yusuf Menjadi Pembesar Mesir! 👑',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(240,171,252,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #F0ABFC)">👑</span>',
+     story:'Raja Mesir sangat terkesan dengan Yusuf!\n\nIa berkata: [Sesungguhnya kamu mulai hari ini menjadi orang yang berkedudukan tinggi lagi dipercaya di sisi kami!]\n\nYusuf pun meminta: [Jadikanlah aku bendaharawan negara!]\n\nYusuf mengatur [persiapan pangan selama 7 tahun] agar rakyat Mesir tidak kelaparan saat paceklik. 🌟',
+     tipicon:'👑',tiptext:'Dari budak hingga pembesar negara! Allah memuliakan orang yang sabar dan amanah. Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#3A1A3E)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#7B2FBE',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#7B2FBE,#4A0A7A',
+     badge:'❤️ Hal 8/10',title:'Bertemu Saudara-Saudaranya ❤️',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="ch" style="left:20%;font-size:68px;filter:drop-shadow(0 0 18px #F0ABFC)">👑</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:15%;font-size:55px;--fdl:0.3s">🧑</span>',
+     story:'Saat paceklik melanda, saudara-saudara Yusuf datang ke Mesir untuk membeli makanan...\n\nMereka menghadap Yusuf tapi [tidak mengenalinya]!\n\nYusuf mengenali mereka, tapi ia [tidak langsung marah].\n\nIa menguji mereka beberapa kali untuk melihat apakah hati mereka sudah berubah...\n\nDan ternyata saudara-saudaranya sudah menyesal! 😢',
+     tipicon:'❤️',tiptext:'Yusuf tidak langsung marah meski pernah disakiti saudaranya. Ia pemaaf yang luar biasa! 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🤗 Hal 9/10',title:'Yusuf Memaafkan Saudaranya! 🤗',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="ch" style="left:20%;font-size:68px;filter:drop-shadow(0 0 18px #F0ABFC)">👑</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.5s">❤️</span><span class="ch" style="right:18%;font-size:60px;--fdl:0.3s">🧑</span>',
+     story:'Yusuf pun mengungkapkan jati dirinya:\n\n[Akulah Yusuf! Dan ini saudaraku Benyamin!] 😲\n\nSaudara-saudaranya terkejut dan malu...\n\nTapi Yusuf berkata dengan penuh kasih:\n[Pada hari ini tidak ada cercaan terhadap kalian! Allah telah mengampuni kalian. Dialah Tuhan Yang Maha Penyayang!] ❤️\n\nBetapa mulianya hati Yusuf! 🤲',
+     tipicon:'❤️',tiptext:'Yusuf memaafkan saudara-saudaranya yang pernah menzaliminya. Pemaaf adalah sifat yang paling mulia! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A1A,#2A1A2E)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 10/10',title:'Pelajaran dari Nabi Yusuf 👑',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(240,171,252,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #F0ABFC)">👑</span>',
+     story:'Dari kisah Nabi Yusuf, kita belajar! 📚\n\n👑 [Sabar dalam ujian] — Yusuf sabar dari sumur, penjara, hingga jadi raja\n🛡️ [Jaga diri dari dosa] — lebih baik dipenjara daripada berbuat maksiat\n❤️ [Pemaaf] — memaafkan saudara yang menzaliminya\n🌟 [Percaya rencana Allah] — semua penderitaan berakhir dengan kebaikan',
+     tipicon:'👑',tiptext:'Kisah Yusuf mengajarkan bahwa kesabaran dan kejujuran selalu berbuah kemuliaan! 🌟'}
+  ]
+},
+{
+  title:'Nabi Ayyub as.', emoji:'💪', accent:'#67E8F9',
+  prog:'linear-gradient(90deg,#67E8F9,#0891B2)',
+  desc:'Nabi yang paling sabar! Diuji dengan penyakit bertahun-tahun tapi tidak pernah mengeluh.',
+  badge:'💪 7 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#001A1A,#003535,#005A5A)',cbg:'linear-gradient(180deg,#001518,#000A0D)',ctc:'#67E8F9',sbg:'linear-gradient(135deg,#67E8F9,#0891B2)',sub:'7 Halaman',desc:'Yuk kenali Nabi Ayyub, nabi yang paling sabar! Diuji dengan penyakit dan kehilangan selama bertahun-tahun. 💪'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#0C4A5A',sc:'#083848',bc:'#0891B2',hl:'#A5F3FC,#0C4A5A',tip:'#CFFAFE,#155E75,#22D3EE',bl:'#0891B2,#0C4A5A',
+     badge:'💪 Hal 1/7',title:'Siapa Nabi Ayyub? 💪',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #67E8F9)">💪</span>',
+     story:'Nabi Ayyub adalah nabi dari keturunan Nabi Ishaq. 🌳\n\nBeliau adalah seorang yang [sangat kaya, sehat, memiliki banyak anak, dan sangat taat] kepada Allah.\n\nOrang-orang sangat mencintai Ayyub karena [kedermawanan dan kebaikan hatinya].\n\nAyyub selalu bersyukur kepada Allah atas semua nikmat yang diberikan. 🤲',
+     tipicon:'💪',tiptext:'Ayyub kaya raya tapi tetap taat dan bersyukur. Kekayaan yang disyukuri adalah berkah! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A00,#1A1A00)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'😔 Hal 2/7',title:'Ujian Datang Bertubi-tubi 😔',
+     scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="top:14px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">⛈️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #67E8F9)">😔</span>',
+     story:'Kemudian Allah menguji Ayyub dengan ujian yang sangat berat...\n\nHarta bendanya habis. 💸\nAnak-anaknya meninggal dunia. 😢\nTubuhnya tertimpa [penyakit kulit yang sangat parah] selama bertahun-tahun! 🤒\n\nOrang-orang mulai menjauhinya...\n\nTapi Ayyub tidak mengeluh! Ia tetap [bersabar dan bersyukur] kepada Allah. 🤲',
+     tipicon:'💛',tiptext:'Saat diuji dengan kehilangan segalanya, Ayyub tidak pernah menyalahkan Allah. Luar biasa! 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#0C4A5A',sc:'#083848',bc:'#0891B2',hl:'#A5F3FC,#0C4A5A',tip:'#CFFAFE,#155E75,#22D3EE',bl:'#0891B2,#0C4A5A',
+     badge:'⏳ Hal 3/7',title:'18 Tahun Bersabar! ⏳',
+     scene:'<span class="fl" style="top:10px;left:35%;font-size:36px;--fd:3.5s;--fdl:0.5s">⏳</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #67E8F9)">🙏</span>',
+     story:'Ayyub menderita sakit selama [18 tahun!] ⏳\n\nBayangkan... 18 tahun sakit tanpa henti!\n\nTapi Ayyub tidak pernah mengeluh kepada siapapun.\n\nSetiap kali orang bertanya, ia berkata: [Segala puji bagi Allah dalam keadaan apapun.]\n\nKesabaran Ayyub menjadi [teladan terbesar bagi seluruh umat manusia]. 🌟',
+     tipicon:'⏳',tiptext:'18 tahun sakit tapi tidak mengeluh! Ayyub adalah juara kesabaran sepanjang masa. Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🤲 Hal 4/7',title:'Doa Ayyub kepada Allah 🤲',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#87CEEB,#67E8F9,transparent);opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #67E8F9)">🤲</span>',
+     story:'Akhirnya setelah bertahun-tahun, Ayyub berdoa kepada Allah:\n\n[Ya Tuhanku, sesungguhnya aku ditimpa penyakit dan Engkau adalah Tuhan Yang Maha Penyayang dari semua yang penyayang!] 🤲\n\nItulah doa Ayyub — [bukan mengeluh, tapi mengadu dengan rendah hati kepada Allah].\n\nDan Allah pun mendengar doa Ayyub! ✨',
+     tipicon:'🤲',tiptext:'Doa Ayyub begitu indah dan rendah hati. Kita juga harus berdoa dengan hati yang tulus kepada Allah! 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#0C4A5A',sc:'#083848',bc:'#0891B2',hl:'#A5F3FC,#0C4A5A',tip:'#CFFAFE,#155E75,#22D3EE',bl:'#0891B2,#0C4A5A',
+     badge:'✨ Hal 5/7',title:'Allah Sembuhkan Ayyub! ✨',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="fl" style="top:5px;left:40%;font-size:38px;--fd:3s">💧</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #67E8F9)">😊</span>',
+     story:'Allah berfirman kepada Ayyub:\n[Hantamkanlah kakimu ke tanah! Inilah air yang sejuk untuk mandi dan untuk minum!] 💧\n\nAyyub pun melakukannya...\n\nDan seketika [penyakitnya sembuh total!] ✨\n\nAllah juga mengembalikan semua yang hilang dari Ayyub — bahkan [dilipatgandakan dua kali lipat!]\n\nItulah balasan Allah untuk orang yang sabar! 🌟',
+     tipicon:'✨',tiptext:'Setelah 18 tahun bersabar, Allah sembuhkan Ayyub dan kembalikan semua yang hilang. Sabar itu berbuah! 🌟'},
+    {bg:'linear-gradient(180deg,#0A1A00,#1A3500)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 6/7',title:'Nama Ayyub Diabadikan di Al-Quran 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(103,232,249,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #67E8F9)">💪</span>',
+     story:'Allah mengabadikan kisah Ayyub di dalam Al-Quran sebagai [teladan kesabaran terbesar]. 📖\n\nAllah berfirman: [Sesungguhnya Kami dapati dia (Ayyub) adalah orang yang sabar. Dialah sebaik-baik hamba. Sesungguhnya dia amat taat kepada Tuhannya.]\n\nNama Ayyub diabadikan sebagai [simbol kesabaran] bagi seluruh umat manusia! 🌟',
+     tipicon:'💪',tiptext:'Kesabaran Ayyub diabadikan Allah dalam Al-Quran. Semoga kita bisa meniru kesabarannya! 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#002A2A)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#0F766E',hl:'#CCFBF1,#134E4A',tip:'#F0FDFA,#115E59,#5EEAD4',bl:'#0F766E,#134E4A',
+     badge:'📖 Hal 7/7',title:'Pelajaran dari Nabi Ayyub 💪',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(103,232,249,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #67E8F9)">💪</span>',
+     story:'Dari kisah Nabi Ayyub, kita belajar! 📚\n\n💪 [Sabar itu tidak ada batasnya] — Ayyub sabar selama 18 tahun\n🙏 [Jangan mengeluh kepada manusia] — aduklah hanya kepada Allah\n✨ [Ujian pasti ada akhirnya] — kesulitan selalu berakhir dengan kemudahan\n🌟 [Allah tidak pernah lupa] — doa Ayyub akhirnya dikabulkan',
+     tipicon:'💪',tiptext:'Kisah Ayyub adalah pelajaran terbesar tentang kesabaran. Semoga kita bisa sabar seperti Ayyub! 🌟'}
+  ]
+},
+{
+  title:'Nabi Syuaib as.', emoji:'🌾', accent:'#FCA5A5',
+  prog:'linear-gradient(90deg,#FCA5A5,#DC2626)',
+  desc:'Nabi yang diutus kepada kaum Madyan. Mengajarkan kejujuran dalam berdagang!',
+  badge:'🌾 7 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#1A0500,#3A1000,#5A1800)',cbg:'linear-gradient(180deg,#180500,#0C0300)',ctc:'#FCA5A5',sbg:'linear-gradient(135deg,#FCA5A5,#DC2626)',sub:'7 Halaman',desc:'Yuk kenali Nabi Syuaib, yang diutus kepada kaum Madyan! Beliau mengajarkan kejujuran dalam berdagang. 🌾'},
+    {bg:'linear-gradient(180deg,#1A0500,#3A1000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+     badge:'🌾 Hal 1/7',title:'Nabi Syuaib dan Kaum Madyan 🌾',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">🧔</span>',
+     story:'Nabi Syuaib diutus kepada [kaum Madyan] — bangsa yang tinggal di dekat Teluk Aqabah. 🌍\n\nKaum Madyan adalah bangsa pedagang yang [sangat kaya]. 💰\n\nTapi mereka punya kebiasaan buruk: [curang dalam berdagang!]\n\nMereka mengurangi timbangan dan ukuran saat berjualan.\n\nNabi Syuaib diutus Allah untuk [meluruskan kebiasaan buruk ini]. 🤲',
+     tipicon:'🌾',tiptext:'Curang dalam berdagang adalah dosa besar! Syuaib mengajarkan kita untuk selalu jujur. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0500,#2A1000)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#C2410C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#C2410C,#7C2D12',
+     badge:'⚖️ Hal 2/7',title:'Jujurlah dalam Berdagang! ⚖️',
+     scene:'<span class="fl" style="bottom:60px;left:8%;font-size:42px;--fd:3.2s;--fdl:0.2s">⚖️</span><span class="fl" style="bottom:55px;right:8%;font-size:38px;--fd:3.5s;--fdl:0.5s">🪙</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #FCA5A5)">📣</span>',
+     story:'Nabi Syuaib berseru dengan tegas:\n\n[Wahai kaumku! Penuhilah takaran dan timbangan dengan adil! Jangan kurangi sedikit pun!] ⚖️\n\n[Dan janganlah kalian membuat kerusakan di muka bumi setelah Allah memperbaikinya!]\n\nSyuaib menjelaskan bahwa [berlaku curang akan mendatangkan azab Allah]. ⚠️\n\nIa sendiri adalah pedagang yang [paling jujur] di antara mereka. 🌟',
+     tipicon:'⚖️',tiptext:'Jujur dalam berdagang adalah perintah Allah! Kalau kamu jualan, pastikan selalu jujur ya! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'😤 Hal 3/7',title:'Kaum Madyan Menolak 😤',
+     scene:'<span class="ch" style="left:15%;font-size:58px;filter:grayscale(0.3)">😤</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 16px #FCA5A5)">🧔</span><span class="ch" style="right:15%;font-size:58px;filter:grayscale(0.3)">😤</span>',
+     story:'Kaum Madyan menolak dakwah Nabi Syuaib!\n\nMereka berkata dengan sombong:\n[Wahai Syuaib! Kami tidak banyak mengerti apa yang kamu katakan!]\n[Kamu hanyalah orang yang lemah di antara kami!]\n\nMereka bahkan mengancam akan [mengusir Syuaib dan pengikutnya]!\n\nTapi Syuaib tetap sabar dan terus berdakwah. 💪',
+     tipicon:'💪',tiptext:'Nabi Syuaib tidak gentar meski diancam. Kebenaran harus disampaikan meski sulit! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0800,#2A2000)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+     badge:'🤲 Hal 4/7',title:'Doa Nabi Syuaib 🤲',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#87CEEB,#FCA5A5,transparent);opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FCA5A5)">🙏</span>',
+     story:'Nabi Syuaib berdoa kepada Allah dengan penuh harap:\n\n[Ya Tuhan kami, berikanlah keputusan antara kami dan kaum kami dengan kebenaran. Engkaulah Pemberi keputusan yang terbaik!] 🤲\n\nSyuaib percaya bahwa [Allah pasti akan memberikan keadilan].\n\nDan Allah pun mendengar doa hamba-Nya yang tulus! ✨',
+     tipicon:'🤲',tiptext:'Saat menghadapi kezaliman, berdoalah kepada Allah! Ia adalah hakim yang paling adil. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#501000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'⚡ Hal 5/7',title:'Azab Menimpa Kaum Madyan! ⚡',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.8s">⚡</span><span class="fl" style="top:10px;right:14%;font-size:34px;--fd:3s;--fdl:0.3s">🌩️</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.5s;--fdl:0.5s">💥</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.8) brightness(0.4)">😱</span>',
+     story:'Allah menurunkan azab kepada kaum Madyan!\n\nMereka tertimpa [panas yang sangat terik] selama beberapa hari...\n\nKemudian datanglah [awan gelap] yang mereka kira membawa hujan...\n\nTapi awan itu membawa [petir dan api yang dahsyat!] ⚡\n\nSeluruh kaum Madyan binasa dalam sekejap.\n\nHanya Nabi Syuaib dan pengikutnya yang selamat! ✨',
+     tipicon:'⚠️',tiptext:'Azab Allah datang kepada kaum yang curang dan tidak mau bertobat. Selalu jujurlah! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#005A28)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌿 Hal 6/7',title:'Nabi Syuaib Selamat ✨',
+     scene:'<span class="fl" style="top:8px;left:14%;font-size:28px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#143000,#0A1800)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FCA5A5)">🧔</span><span class="ch" style="left:8%;font-size:44px;--fdl:0.3s">😊</span><span class="ch" style="right:8%;font-size:44px;--fdl:0.6s">😊</span>',
+     story:'Allah menyelamatkan Nabi Syuaib dan semua pengikutnya yang beriman! ✨\n\nNabi Syuaib berkata kepada kaumnya setelah azab:\n\n[Aku sungguh telah menyampaikan amanat Tuhanku kepada kalian dan aku telah menasihati kalian. Maka bagaimana aku akan bersedih atas kaum yang kafir!]\n\nNabi Syuaib pergi dengan [kepala tegak dan hati yang tenang]. 🌟',
+     tipicon:'🌿',tiptext:'Orang yang menyampaikan kebenaran tidak perlu takut! Allah pasti melindunginya. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#2A0A00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 7/7',title:'Pelajaran dari Nabi Syuaib 🌾',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FCA5A5)">🌾</span>',
+     story:'Dari kisah Nabi Syuaib, kita belajar! 📚\n\n⚖️ [Jujur dalam segala hal] — terutama dalam berdagang dan bekerja\n💪 [Berani menegakkan kebenaran] — meski diancam oleh orang banyak\n🙏 [Berdoa kepada Allah] — minta keadilan hanya dari-Nya\n🌾 [Kerugian akibat curang] — azab Allah lebih besar dari keuntungan dunia',
+     tipicon:'🌾',tiptext:'Syuaib mengajarkan bahwa kejujuran adalah pondasi hidup yang baik. Selalu jujur ya! 🌟'}
+  ]
+},
+{
+  title:'Nabi Musa as.', emoji:'🌊', accent:'#6EE7B7',
+  prog:'linear-gradient(90deg,#6EE7B7,#059669)',
+  desc:'Nabi dengan mukjizat terbanyak! Membelah laut Merah dan menerima Taurat dari Allah.',
+  badge:'🌊 12 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#001A0A,#003A18,#006030)',cbg:'linear-gradient(180deg,#001808,#000C04)',ctc:'#6EE7B7',sbg:'linear-gradient(135deg,#6EE7B7,#059669)',sub:'12 Halaman',desc:'Yuk kenali Nabi Musa, nabi dengan mukjizat terbanyak! Beliau membelah laut dan berbicara langsung dengan Allah. 🌊'},
+    {bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌊 Hal 1/12',title:'Kelahiran Musa yang Ajaib 🌊',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌊</span><span class="fl" style="bottom:60px;left:50%;transform:translateX(-50%);font-size:50px;--fd:3.5s">🧺</span><span style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,rgba(0,80,40,0.8))"></span>',
+     story:'Firaun — raja Mesir yang zalim — memerintahkan [semua bayi laki-laki Bani Israel dibunuh!] 😱\n\nTapi Allah mewahyukan kepada ibu Musa:\n[Susuilah dia, dan bila kamu khawatir, hanyutkan dia ke sungai Nil!] 🌊\n\nIbu Musa pun meletakkan bayi Musa di dalam peti dan [menghanyutkannya ke sungai Nil]...\n\nPeti itu mengalir dan ditemukan oleh [keluarga Firaun sendiri!] 😲',
+     tipicon:'🌊',tiptext:'Allah melindungi Musa sejak bayi dengan cara yang sangat menakjubkan! Tidak ada yang bisa menghalangi rencana Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A1500)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#B45309',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#B45309,#7A3B00',
+     badge:'👶 Hal 2/12',title:'Musa Diasuh di Istana Firaun 👶',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:12%;font-size:42px;--fd:3.5s">🏛️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #6EE7B7)">👶</span>',
+     story:'Istri Firaun melihat bayi Musa dan langsung jatuh cinta!\n\nIa berkata kepada Firaun: [Ia adalah penyejuk mata hati bagiku dan bagimu. Jangan kalian bunuh!]\n\nBayi Musa menolak disusui oleh siapapun di istana...\n\nAkhirnya saudari Musa datang menawarkan: [Maukah aku tunjukkan keluarga yang bisa menyusuinya?]\n\nMusa pun dikembalikan kepada [ibunya sendiri] untuk disusui! ❤️',
+     tipicon:'❤️',tiptext:'Allah mengembalikan Musa kepada ibunya dengan cara yang sangat indah. Rencana Allah selalu sempurna! 🌟'},
+    {bg:'linear-gradient(180deg,#200500,#600A00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'✊ Hal 3/12',title:'Musa Membela yang Lemah ✊',
+     scene:'<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #6EE7B7)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">✊</span><span class="ch" style="right:22%;font-size:62px;filter:grayscale(0.5)">😤</span>',
+     story:'Musa tumbuh besar di istana Firaun dengan gagah dan kuat.\n\nSuatu hari ia melihat seorang laki-laki dari Bani Israel [dipukuli] oleh orang Mesir!\n\nMusa membelanya dan tanpa sengaja [orang Mesir itu meninggal].\n\nMusa sangat menyesal dan berdoa: [Tuhanku, sesungguhnya aku telah menzalimi diriku sendiri! Ampunilah aku!] 🤲\n\nAllah mengampuninya. ✨',
+     tipicon:'💪',tiptext:'Musa berani membela yang lemah, tapi ia juga segera bertobat ketika berbuat salah. 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🔥 Hal 4/12',title:'Api yang Tidak Membakar! 🔥',
+     scene:'<span class="fl" style="bottom:55px;left:15%;font-size:50px;--fd:2.5s">🔥</span><span class="fl" style="bottom:40px;left:28%;font-size:38px;--fd:2.8s;--fdl:0.3s">🔥</span><div style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#143000,#0A1800)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 22px #6EE7B7)">🧔</span>',
+     story:'Musa pergi ke Mesir setelah beberapa tahun...\n\nDi tengah perjalanan di padang pasir, ia melihat [nyala api yang aneh di bukit Thur]! 🔥\n\nMusa mendekatinya...\n\nTiba-tiba Allah memanggil: [Wahai Musa! Sesungguhnya Aku adalah Allah, Tuhan semesta alam!]\n\nMusa terpana... [ini adalah wahyu pertamanya!] ✨\n\nAllah berkata: [Lemparkan tongkatmu!] — dan tongkat itu berubah menjadi ular! 🐍',
+     tipicon:'🔥',tiptext:'Di bukit Thur, Musa berbicara langsung dengan Allah! Ia adalah Kalimullah — yang diajak bicara Allah. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A2000)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#C2410C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#C2410C,#7C2D12',
+     badge:'👑 Hal 5/12',title:'Musa Menghadap Firaun 👑',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:12%;font-size:42px;--fd:3.5s">🏛️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #6EE7B7)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💬</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">👑</span>',
+     story:'Allah memerintahkan Musa untuk menghadap Firaun:\n\n[Pergilah kepada Firaun! Sesungguhnya ia telah melampaui batas!]\n\nMusa dan saudaranya Harun menghadap Firaun dan berkata:\n[Lepaskanlah Bani Israel bersama kami!]\n\nFiraun dengan congkak berkata: [Siapakah Tuhanmu wahai Musa?]\n\nMusa menjawab: [Tuhan kami adalah yang memberi kepada tiap-tiap sesuatu bentuk dan petunjuk!] 🤲',
+     tipicon:'💪',tiptext:'Musa tidak takut menghadap raja yang paling zalim! Keberanian dari Allah tidak ada bandingannya. 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#0C4A5A',sc:'#083848',bc:'#0891B2',hl:'#A5F3FC,#0C4A5A',tip:'#CFFAFE,#155E75,#22D3EE',bl:'#0891B2,#0C4A5A',
+     badge:'🐍 Hal 6/12',title:'Tongkat Musa vs Tukang Sihir! 🐍',
+     scene:'<span class="fl" style="bottom:60px;left:10%;font-size:42px;--fd:3.2s;--fdl:0.2s">🐍</span><span class="fl" style="bottom:55px;right:10%;font-size:40px;--fd:3.5s;--fdl:0.5s">🐍</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 22px #6EE7B7)">🧔</span>',
+     story:'Firaun mengumpulkan [ribuan tukang sihir terbaik] untuk melawan Musa!\n\nPara tukang sihir melemparkan tongkat-tongkat mereka — berubah menjadi ular-ular!\n\nMusa melemparkan tongkatnya — berubah menjadi [ular besar yang menelan semua ular mereka!] 😲\n\nPara tukang sihir pun langsung [bersujud dan beriman kepada Allah!]\n\nMereka berkata: [Kami beriman kepada Tuhan Musa dan Harun!] 🤲',
+     tipicon:'🌟',tiptext:'Kebenaran selalu mengalahkan kebohongan! Mukjizat Musa mengalahkan sihir terkuat sekalipun. 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#601000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'😱 Hal 7/12',title:'10 Azab untuk Firaun! 😱',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.8s">🐸</span><span class="fl" style="top:10px;right:14%;font-size:34px;--fd:3s;--fdl:0.3s">🩸</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.5s;--fdl:0.5s">🦟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.8) brightness(0.5)">👑</span>',
+     story:'Karena Firaun masih menolak, Allah menurunkan [10 azab] kepada Mesir:\n\n🩸 Air berubah menjadi darah\n🐸 Katak memenuhi seluruh Mesir\n🦟 Nyamuk dan kutu menyerang\n🪰 Lalat berterbangan di mana-mana\n🐄 Penyakit menyerang ternak\n\nDan masih banyak lagi! Setiap kali azab datang, Firaun berjanji akan melepaskan Bani Israel... tapi [selalu mengingkari janjinya!] 😤',
+     tipicon:'⚠️',tiptext:'Firaun selalu ingkar janji setelah azab berlalu. Jangan pernah menjadi orang yang ingkar janji! 🌟'},
+    {bg:'linear-gradient(180deg,#001A1A,#003535)',cbg:'#F0FFFE',tc:'#0C4A5A',sc:'#083848',bc:'#0891B2',hl:'#A5F3FC,#0C4A5A',tip:'#CFFAFE,#155E75,#22D3EE',bl:'#0891B2,#0C4A5A',
+     badge:'🌊 Hal 8/12',title:'Laut Merah Terbelah! 🌊',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:34px;--fd:3s">🌊</span><span class="fl" style="top:12px;right:15%;font-size:30px;--fd:3.5s;--fdl:0.5s">🌊</span><span style="position:absolute;bottom:0;left:0;right:0;height:95px;background:linear-gradient(transparent,rgba(0,80,80,0.9))"></span><span class="fl" style="bottom:60px;left:50%;transform:translateX(-50%);font-size:55px;--fd:3s">🧔</span><span class="fl" style="bottom:18px;left:10%;font-size:26px;--fd:2.5s;--fdl:0.2s">🌊</span><span class="fl" style="bottom:13px;right:10%;font-size:26px;--fd:2.8s;--fdl:0.5s">🌊</span>',
+     story:'Akhirnya Bani Israel berhasil pergi dari Mesir!\n\nTapi Firaun dan pasukannya mengejar mereka hingga ke tepi Laut Merah...\n\nBani Israel panik: [Kita pasti tertangkap!]\n\nMusa berkata dengan tenang: [Sekali-kali tidak! Sesungguhnya Tuhanku bersamaku dan Dia akan memberi petunjuk kepadaku!] 💪\n\nMusa memukulkan tongkatnya ke laut — dan [laut pun terbelah menjadi 12 jalan!] 😲 Subhanallah!',
+     tipicon:'🌊',tiptext:'Laut Merah terbelah karena perintah Allah! Tidak ada yang mustahil bagi Allah. Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0500,#601000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+     badge:'👑 Hal 9/12',title:'Tenggelamnya Firaun 👑',
+     scene:'<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:3s">🌊</span><span class="fl" style="top:10px;right:15%;font-size:32px;--fd:3.5s;--fdl:0.5s">🌊</span><span style="position:absolute;bottom:0;left:0;right:0;height:95px;background:linear-gradient(transparent,rgba(0,40,80,0.9))"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.8) brightness(0.4)">👑</span>',
+     story:'Firaun dan pasukannya mengikuti Bani Israel masuk ke dalam jalan di laut...\n\nKetika Bani Israel sudah selamat di seberang, Allah memerintahkan laut untuk menutup kembali!\n\n[Firaun dan seluruh pasukannya tenggelam!] 🌊\n\nSebelum tenggelam, Firaun berteriak: [Aku beriman bahwa tidak ada tuhan selain Allah!]\n\nTapi Allah berkata: [Sekarang baru kamu beriman, padahal sebelumnya kamu selalu membangkang!] 😢',
+     tipicon:'⚠️',tiptext:'Taubat saat menjelang mati tidak diterima. Bertobatlah selagi masih ada kesempatan! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F8F4FF',tc:'#3B1F6E',sc:'#2D1850',bc:'#5B21B6',hl:'#DDD0FF,#3B1F6E',tip:'#EDE4FF,#4A2880,#A78BFA',bl:'#5B21B6,#3B1F6E',
+     badge:'📜 Hal 10/12',title:'Menerima Kitab Taurat ⭐',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #6EE7B7)">🧔</span>',
+     story:'Musa pergi ke bukit Thur selama [40 hari] untuk bermunajat kepada Allah.\n\nDi sana Allah memberikan kepada Musa [Kitab Taurat] — pedoman hidup untuk Bani Israel.\n\nAllah juga berbicara langsung kepada Musa — itulah mengapa Musa disebut [Kalimullah] — yang diajak bicara langsung oleh Allah! ✨\n\nMusa turun dari bukit dengan wajah yang bercahaya. 🌟',
+     tipicon:'📜',tiptext:'Musa adalah satu-satunya nabi yang berbicara langsung dengan Allah tanpa perantara. Betapa mulianya! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 11/12',title:'Mukjizat-Mukjizat Nabi Musa 🌟',
+     scene:'<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #6EE7B7)">🧔</span>',
+     story:'Nabi Musa dianugerahi Allah mukjizat yang sangat banyak! 🌟\n\n🐍 Tongkat berubah menjadi ular\n✋ Tangan memancarkan cahaya\n🌊 Laut Merah terbelah\n💧 Air memancar dari batu\n🍞 Manna dan salwa turun dari langit\n☁️ Awan menaungi Bani Israel\n📜 Menerima Kitab Taurat\n\nSubhanallah! Musa adalah salah satu Rasul Ulul Azmi — nabi dengan keteguhan yang sangat luar biasa! 🤲',
+     tipicon:'🌟',tiptext:'Mukjizat Musa adalah bukti nyata kekuasaan Allah. Allah bisa melakukan apa saja! Subhanallah! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#002A18)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 12/12',title:'Pelajaran dari Nabi Musa 🌊',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #6EE7B7)">🌊</span>',
+     story:'Dari kisah Nabi Musa, kita belajar! 📚\n\n🌊 [Tidak ada yang mustahil bagi Allah] — laut pun bisa terbelah!\n💪 [Berani melawan kezaliman] — Musa tidak takut kepada Firaun\n🤲 [Selalu berdoa kepada Allah] — dalam setiap kesulitan\n📜 [Pegang teguh kitab Allah] — Taurat adalah petunjuk hidup\n⚠️ [Jangan terlambat bertobat] — seperti Firaun yang terlambat',
+     tipicon:'🌊',tiptext:'Musa adalah nabi terbesar Bani Israel. Kisahnya mengajarkan bahwa keberanian dan iman selalu menang! 🌟'}
+  ]
+},
+{
+  title:'Nabi Harun as.', emoji:'🌿', accent:'#A5B4FC',
+  prog:'linear-gradient(90deg,#A5B4FC,#4F46E5)',
+  desc:'Saudara Nabi Musa yang setia. Pembantu dan pendamping dalam misi dakwah yang mulia!',
+  badge:'🌿 6 Halaman',
+  pages:[
+    {cover:1,bg:'linear-gradient(180deg,#0A0A1A,#1A1A3E,#2A2A6A)',cbg:'linear-gradient(180deg,#0A0A20,#050510)',ctc:'#A5B4FC',sbg:'linear-gradient(135deg,#A5B4FC,#4F46E5)',sub:'6 Halaman',desc:'Yuk kenali Nabi Harun, saudara setia Nabi Musa! Beliau adalah pendamping dan pembantu dalam dakwah yang luar biasa. 🌿'},
+    {bg:'linear-gradient(180deg,#0A0A1A,#1A1A3E)',cbg:'#F8F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'🌿 Hal 1/6',title:'Siapa Nabi Harun? 🌿',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #A5B4FC)">🌿</span>',
+     story:'Nabi Harun adalah [kakak kandung Nabi Musa]. 👨‍👦\n\nHarun dikenal sebagai orang yang sangat [fasih berbicara dan berlidah lancar] — kemampuan yang sangat dibutuhkan dalam berdakwah.\n\nKetika Allah memerintahkan Musa untuk menghadap Firaun, Musa berdoa:\n[Ya Tuhanku! Utuslah Harun bersamaku sebagai pembantuku!]\n\nAllah pun mengangkat [Harun sebagai nabi dan rasul] bersama Musa. 🤲',
+     tipicon:'💙',tiptext:'Harun adalah sahabat terbaik sekaligus saudara kandung Musa. Itulah persaudaraan yang paling indah! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'📣 Hal 2/6',title:'Harun si Juru Bicara Musa 📣',
+     scene:'<span class="fl" style="top:10px;left:40%;font-size:34px;--fd:3.8s">✨</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #6EE7B7)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">💬</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 15px #A5B4FC)">🌿</span>',
+     story:'Musa berkata kepada Allah:\n[Harun lebih fasih lidahnya daripadaku. Utuslah dia bersamaku sebagai pembantu!]\n\nHarun pun menjadi [juru bicara utama] saat menghadap Firaun dan kaum-kaumnya.\n\nMusa yang menerima wahyu dan [Harun yang menyampaikannya] kepada orang banyak dengan fasih dan meyakinkan.\n\nBetapa indahnya persaudaraan dan kerja sama keduanya! 🤲',
+     tipicon:'📣',tiptext:'Musa dan Harun saling melengkapi. Kita semua punya kelebihan yang berbeda — gunakan untuk kebaikan! 🌟'},
+    {bg:'linear-gradient(180deg,#1A0A00,#3A0A0A)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+     badge:'😔 Hal 3/6',title:'Harun Menjaga Bani Israel 😔',
+     scene:'<span class="fl" style="top:10px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">🐂</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #A5B4FC)">🌿</span>',
+     story:'Ketika Musa pergi ke Bukit Thur selama 40 hari, Harun ditinggalkan untuk [menjaga Bani Israel].\n\nNamun seorang yang bernama [Samiri] menipu Bani Israel dengan membuat [patung anak sapi dari emas] dan menyuruh mereka menyembahnya! 🐂\n\nHarun melarang keras: [Wahai kaumku! Kalian hanya diuji dengan ini!]\n\nTapi Bani Israel tidak mau mendengar Harun. 😔',
+     tipicon:'💜',tiptext:'Harun sudah berusaha mencegah kemungkaran, tapi kadang manusia tidak mau mendengar kebenaran. 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A1A,#1A1A3E)',cbg:'#F8F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+     badge:'💙 Hal 4/6',title:'Kesetiaan Harun kepada Musa 💙',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #6EE7B7)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 15px #A5B4FC)">🌿</span>',
+     story:'Ketika Musa kembali dan marah melihat Bani Israel menyembah anak sapi...\n\nHarun berkata dengan lembut kepada Musa:\n[Wahai putra ibuku! Janganlah kamu pegang jenggotku dan kepalaku! Sesungguhnya aku khawatir kamu akan berkata bahwa aku memecah belah Bani Israel!]\n\nMusa pun mengerti bahwa [Harun sudah berusaha dengan sebaik-baiknya]. 🤲\n\nPersaudaraan mereka tetap kuat! ❤️',
+     tipicon:'❤️',tiptext:'Harun selalu setia kepada Musa dan selalu berusaha yang terbaik. Itulah saudara yang sejati! 🌟'},
+    {bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+     badge:'🌟 Hal 5/6',title:'Harun Wafat dalam Kemuliaan 🌟',
+     scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌱</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#A5B4FC,rgba(165,180,252,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #A5B4FC)">🌿</span>',
+     story:'Harun wafat lebih dahulu dari Musa di atas gunung [Hor].\n\nMusa sangat bersedih kehilangan saudara sekaligus pendampingnya selama berdakwah.\n\nKisah Harun diabadikan Allah dalam Al-Quran sebagai teladan:\n[Dan Kami telah menganugerahkan kepada mereka dari rahmat Kami dan Kami jadikan bagi mereka lisan kebenaran yang tinggi.] ✨\n\nNama Harun selalu disebut bersama nama Musa! 🌟',
+     tipicon:'🌿',tiptext:'Harun selalu dikenang bersama Musa. Jadilah orang yang membawa kebaikan bagi orang-orang di sekitarmu! 🌟'},
+    {bg:'linear-gradient(180deg,#0A0A1A,#1A1A2E)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+     badge:'📖 Hal 6/6',title:'Pelajaran dari Nabi Harun 🌿',
+     scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #A5B4FC)">🌿</span>',
+     story:'Dari kisah Nabi Harun, kita belajar! 📚\n\n🌿 [Saling mendukung sesama saudara] — Harun selalu mendukung Musa\n📣 [Gunakan bakatmu untuk kebaikan] — Harun gunakan kepandaian berbicara untuk dakwah\n💙 [Tetap setia meski sulit] — Harun tetap setia meski Bani Israel tidak mendengarnya\n❤️ [Persaudaraan itu mulia] — Musa dan Harun adalah contoh saudara terbaik',
+     tipicon:'🌿',tiptext:'Harun mengajarkan bahwa menjadi pendukung kebaikan orang lain juga merupakan kemuliaan! 🌟'}
+  ]
+}
+];
+
+var cur={book:null,page:0,total:0,visited:{}};
+
+(function(){
+  var grid=document.getElementById('homeGrid');
+  BOOKS.forEach(function(b,i){
+    var div=document.createElement('div');
+    div.className='bcard c'+i;
+    div.innerHTML='<div class="cscene">'+b.emoji+'</div><div class="cinfo"><div class="cnabi">'+b.title+'</div><div class="cdesc">'+b.desc+'</div><span class="cbadge">'+b.badge+'</span></div>';
+    div.onclick=(function(idx){return function(){openBook(idx);};})(i);
+    grid.appendChild(div);
+  });
+})();
+
+function renderStory(text,hlbg,hlc){
+  return text.replace(/\[([^\]]+)\]/g,'<span style="background:'+hlbg+';color:'+hlc+';padding:1px 7px;border-radius:8px;font-weight:800;display:inline">$1</span>').replace(/\n/g,'<br>');
+}
+
+function buildPages(book){
+  var html='';
+  var pages=book.pages;
+  var total=pages.length-1;
+  pages.forEach(function(p,i){
+    if(p.cover){
+      html+='<div class="page active" data-page="0"><div class="pscene" style="background:'+p.bg+';display:flex;align-items:center;justify-content:center;flex-direction:column;"><span style="font-size:80px;filter:drop-shadow(0 0 22px '+book.accent+');animation:fl 3.5s ease-in-out infinite">'+book.emoji+'</span></div><div style="background:'+p.cbg+';padding:18px;text-align:center;"><div style="font-family:Baloo 2,cursive;font-size:22px;color:'+p.ctc+';line-height:1.3;margin-bottom:4px">'+book.title+'<br><span style="font-size:14px;opacity:0.7">'+p.sub+'</span></div><p style="font-size:13px;line-height:1.8;font-weight:600;color:'+p.ctc+';opacity:0.82;margin:10px 0 16px">'+p.desc+'</p><button onclick="goToPage(1)" style="font-family:Baloo 2,cursive;font-size:16px;padding:11px 28px;border:none;border-radius:50px;cursor:pointer;background:'+p.sbg+';color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.3)">🌟 Mulai Cerita 🌟</button></div></div>';
+    } else {
+      var hl=(p.hl||'#eee,#000').split(',');
+      var tip=(p.tip||'#f5f5f5,#333,#ccc').split(',');
+      var bl=(p.bl||'#444,#222').split(',');
+      var isLast=(i===total);
+      var prevBtn='<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i-1)+')">← Kembali</button>';
+      var nextBtn=isLast?'<button class="pnbtn" style="background:linear-gradient(135deg,#FFD700,#D4A017);color:#5A3E00" onclick="goHome()">🏠 Beranda</button>':'<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i+1)+')">Lanjut →</button>';
+      html+='<div class="page" data-page="'+i+'"><div class="pscene" style="background:'+p.bg+'">'+p.scene+'</div><div class="pcontent" style="background:'+p.cbg+'"><span class="pbadge" style="background:'+p.bc+'">'+p.badge+'</span><div class="ptitle" style="color:'+p.tc+'">'+p.title+'</div><p class="pstory" style="color:'+p.sc+'">'+renderStory(p.story,hl[0],hl[1])+'</p><div class="ptip" style="background:'+tip[0]+';color:'+tip[1]+';border:2px dashed '+tip[2]+'"><span style="font-size:19px;flex-shrink:0">'+p.tipicon+'</span><span>'+p.tiptext+'</span></div></div><div class="pnav" style="background:'+p.cbg+'">'+prevBtn+'<div class="pinfo">'+i+'/'+total+'</div>'+nextBtn+'</div></div>';
+    }
+  });
+  return html;
+}
+
+function openBook(idx){
+  var book=BOOKS[idx];
+  cur.book=book;cur.page=0;cur.total=book.pages.length-1;cur.visited={};
+  document.getElementById('bwrap').innerHTML=buildPages(book);
+  document.getElementById('tbtitle').textContent=book.title;
+  document.getElementById('pfill').style.background=book.prog;
+  var dr=document.getElementById('dotsrow');dr.innerHTML='';
+  for(var i=0;i<book.pages.length;i++){
+    var d=document.createElement('div');d.className='dot';
+    (function(n){d.onclick=function(){goToPage(n);};})(i);
+    dr.appendChild(d);
+  }
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('bscreen').classList.add('active');
+  goToPage(0);
+}
+
+function goHome(){
+  document.getElementById('bscreen').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToPage(n){
+  var pages=document.querySelectorAll('#bwrap .page');
+  for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+  var t=document.querySelector('#bwrap .page[data-page="'+n+'"]');
+  if(t)t.classList.add('active');
+  cur.page=n;cur.visited[n]=true;
+  var dots=document.querySelectorAll('#dotsrow .dot');
+  for(var i=0;i<dots.length;i++){
+    var a=(i===n),v=!!cur.visited[i];
+    dots[i].style.background=a?cur.book.accent:(v?'rgba(255,255,255,0.15)':'');
+    dots[i].style.borderColor=a?cur.book.accent:(v?'rgba(255,255,255,0.35)':'rgba(255,255,255,0.2)');
+    dots[i].style.transform=a?'scale(1.5)':'';
+    dots[i].style.boxShadow=a?('0 0 8px '+cur.book.accent):'';
+  }
+  var pct=n===0?0:Math.round(n/cur.total*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pltext').textContent=n===0?'Cover':('Halaman '+n+' dari '+cur.total);
+  document.getElementById('plpct').textContent=pct+'%';
+  document.getElementById('tbcount').textContent=n===0?'':(n+'/'+cur.total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<script src="premium_features.js"></script>
+</body>
+</html>

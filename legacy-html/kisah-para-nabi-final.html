@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Para Nabi 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+
+/* STARFIELD */
+.starfield{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite var(--dl);}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(0.7);}50%{opacity:var(--o);transform:scale(1.3);}}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* HOME */
+#home{background:linear-gradient(180deg,#020818 0%,#060D24 40%,#0A1A3A 100%);align-items:center;padding:24px 16px 50px;}
+.home-moon{font-size:56px;animation:moonFloat 4s ease-in-out infinite;margin-bottom:4px;display:block;}
+@keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg);}50%{transform:translateY(-14px) rotate(5deg);}}
+.home-title{font-family:'Baloo 2',cursive;font-size:clamp(26px,6.5vw,46px);color:#FFD700;text-align:center;text-shadow:0 0 30px rgba(255,215,0,0.4),3px 3px 0 rgba(0,0,0,0.4);line-height:1.2;margin-bottom:4px;}
+.home-sub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.home-desc{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;line-height:1.8;font-weight:600;max-width:360px;margin-bottom:28px;}
+.books-grid{width:100%;max-width:480px;display:flex;flex-direction:column;gap:14px;}
+.jilid-nav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center;}
+.jbtn{font-family:'Baloo 2',cursive;font-size:12px;padding:7px 16px;border:2px solid rgba(255,255,255,0.2);border-radius:50px;cursor:pointer;color:rgba(255,255,255,0.6);background:transparent;font-weight:700;transition:all .2s;text-decoration:none;display:inline-block;}
+.jbtn.active{background:#FFD700;color:#000;border-color:#FFD700;}
+.jbtn:hover{border-color:rgba(255,255,255,0.5);color:white;}
+.book-card{border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,0.4);transition:transform 0.25s,box-shadow 0.25s;border:1px solid rgba(255,255,255,0.08);}
+.book-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 16px 48px rgba(0,0,0,0.5);}
+.book-card:active{transform:scale(0.98);}
+.card-scene{height:120px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.card-info{padding:14px 18px 16px;}
+.card-nabi{font-family:'Baloo 2',cursive;font-size:19px;font-weight:800;margin-bottom:2px;}
+.card-desc-text{font-size:12px;font-weight:600;opacity:0.72;line-height:1.5;}
+.card-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:3px 11px;border-radius:20px;margin-top:7px;letter-spacing:0.5px;color:white;}
+
+/* Card themes */
+.card-adam .card-scene{background:linear-gradient(135deg,#050A20,#0D1B4B,#1A0A3E);}
+.card-adam .card-info{background:linear-gradient(180deg,#1A1035,#0D0820);}
+.card-adam .card-nabi{color:#FFD700;} .card-adam .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-adam .card-badge{background:rgba(255,215,0,0.15);color:#FFD700;border:1px solid rgba(255,215,0,0.3);}
+
+.card-idris .card-scene{background:linear-gradient(135deg,#0A0520,#1A1050,#0D2040);}
+.card-idris .card-info{background:linear-gradient(180deg,#0F0A28,#080518);}
+.card-idris .card-nabi{color:#A78BFA;} .card-idris .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-idris .card-badge{background:rgba(167,139,250,0.15);color:#A78BFA;border:1px solid rgba(167,139,250,0.3);}
+
+.card-nuh .card-scene{background:linear-gradient(135deg,#020C1E,#051830,#0A3868);}
+.card-nuh .card-info{background:linear-gradient(180deg,#071525,#040E1A);}
+.card-nuh .card-nabi{color:#38BDF8;} .card-nuh .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-nuh .card-badge{background:rgba(56,189,248,0.15);color:#38BDF8;border:1px solid rgba(56,189,248,0.3);}
+
+.card-hud .card-scene{background:linear-gradient(135deg,#1A0A00,#3A1500,#6B2800);}
+.card-hud .card-info{background:linear-gradient(180deg,#1A0A00,#0D0500);}
+.card-hud .card-nabi{color:#FB923C;} .card-hud .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-hud .card-badge{background:rgba(251,146,60,0.15);color:#FB923C;border:1px solid rgba(251,146,60,0.3);}
+
+.card-shaleh .card-scene{background:linear-gradient(135deg,#001A0A,#003518,#006B30);}
+.card-shaleh .card-info{background:linear-gradient(180deg,#001A0A,#000D05);}
+.card-shaleh .card-nabi{color:#4ADE80;} .card-shaleh .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-shaleh .card-badge{background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.3);}
+
+/* BOOK SCREEN */
+.book-screen{background:#060D24;align-items:center;padding:0 0 40px;}
+.book-topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;position:sticky;top:0;z-index:10;background:rgba(6,13,36,0.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.back-btn{font-family:'Baloo 2',cursive;font-size:13px;padding:7px 14px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;background:rgba(255,255,255,0.1);transition:all 0.2s;}
+.back-btn:hover{background:rgba(255,255,255,0.18);}
+.topbar-title{font-family:'Baloo 2',cursive;font-size:15px;color:#FFD700;font-weight:800;}
+.topbar-count{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;}
+.prog-wrap{width:100%;max-width:520px;padding:8px 16px 0;margin:0 auto;}
+.prog-track{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:10px;transition:width 0.5s ease;}
+.prog-label{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;}
+.dots-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 16px 4px;max-width:520px;width:100%;}
+.dot{width:9px;height:9px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;transition:all 0.3s;flex-shrink:0;}
+.dot.visited{border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.15);}
+.dot.active{transform:scale(1.5);box-shadow:0 0 8px currentColor;}
+.book-wrap{width:100%;max-width:520px;padding:10px 16px 0;}
+
+/* PAGE CARD */
+.page{display:none;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.07);animation:pageIn 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:scale(0.94) translateY(14px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.scene{height:240px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+.content{padding:18px 20px 4px;}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 12px;border-radius:20px;margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;color:white;}
+.ptitle{font-family:'Baloo 2',cursive;font-size:21px;line-height:1.25;margin-bottom:10px;}
+.story{font-size:13.5px;line-height:1.85;font-weight:600;}
+.hl{display:inline;padding:1px 8px;border-radius:9px;font-weight:800;}
+.tipbox{border-radius:13px;padding:10px 13px;margin:12px 0 4px;font-size:12.5px;font-weight:700;display:flex;align-items:flex-start;gap:9px;line-height:1.6;}
+.tipicon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 18px;}
+.nbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:9px 18px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;transition:all 0.18s;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.nbtn:hover{transform:translateY(-2px);}
+.nbtn:active{transform:scale(0.96);}
+.pinfo{font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.35);}
+.char{position:absolute;bottom:14px;animation:flanim 3s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));}
+.fl{position:absolute;animation:flanim var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+@keyframes flanim{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
+
+/* COVER */
+.cover-scene-div{height:210px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.cover-body{padding:20px;text-align:center;}
+.cover-h{font-family:'Baloo 2',cursive;font-size:24px;line-height:1.3;margin:8px 0 3px;}
+.cover-s{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:800;opacity:0.55;margin-bottom:12px;}
+.cover-p{font-size:13px;line-height:1.8;font-weight:600;margin-bottom:18px;opacity:0.8;}
+.startbtn{font-family:'Baloo 2',cursive;font-size:17px;padding:11px 32px;border:none;border-radius:50px;cursor:pointer;font-weight:700;transition:transform 0.2s;animation:pulsebtn 2s ease-in-out infinite;}
+.startbtn:hover{transform:scale(1.05);}
+@keyframes pulsebtn{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,0.3);}50%{box-shadow:0 10px 30px rgba(0,0,0,0.5);}}
+
+/* ====== ADAM THEMES ====== */
+.adam-cs{background:linear-gradient(180deg,#020818,#0D1B4B,#1A0A3E);}
+.adam-cb{background:linear-gradient(180deg,#1A1035,#0D0820);}
+.adam-cb .cover-h{color:#FFD700;} .adam-cb .cover-p{color:rgba(255,255,255,0.7);} .adam-cb .cover-s{color:rgba(255,215,0,0.5);}
+.adam-sb{background:linear-gradient(135deg,#FFD700,#FF8C42);color:white;}
+.a1 .scene{background:linear-gradient(180deg,#020818,#0A1628,#0D2040);}
+.a1 .content,.a1 .nav{background:linear-gradient(180deg,#F8F4FF,#EEE8FF);}
+.a1 .ptitle{color:#3B1F6E;} .a1 .story{color:#3B2A5A;} .a1 .badge{background:#6A3CB5;}
+.a1 .hl{background:#DDD0FF;color:#3B1F6E;} .a1 .tipbox{background:#EDE4FF;color:#4A2880;border:2px dashed #A07EDC;}
+.a2 .scene{background:linear-gradient(180deg,#1A0A00,#4A1800,#C87000);}
+.a2 .content,.a2 .nav{background:linear-gradient(180deg,#FFFBF0,#FFF5DC);}
+.a2 .ptitle{color:#6B3500;} .a2 .story{color:#5A3000;} .a2 .badge{background:#D4700A;}
+.a2 .hl{background:#FFE9B0;color:#6B3500;} .a2 .tipbox{background:#FFF4D0;color:#7D4A00;border:2px dashed #FFC55A;}
+.a3 .scene{background:linear-gradient(180deg,#0A0000,#2A0500,#980000);}
+.a3 .content,.a3 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.a3 .ptitle{color:#8B1A1A;} .a3 .story{color:#6B1515;} .a3 .badge{background:#C0392B;}
+.a3 .hl{background:#FFD0D0;color:#8B1A1A;} .a3 .tipbox{background:#FFF0F0;color:#8B1A1A;border:2px dashed #F1948A;}
+.a4 .scene{background:linear-gradient(180deg,#0A2A1A,#0E4A2A,#2ECC71);}
+.a4 .content,.a4 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.a4 .ptitle{color:#0A4A25;} .a4 .story{color:#0D3D20;} .a4 .badge{background:#1E8449;}
+.a4 .hl{background:#C3F2D8;color:#0A4A25;} .a4 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.a5 .scene{background:linear-gradient(180deg,#0A0520,#1A0A40,#5A1A7A);}
+.a5 .content,.a5 .nav{background:linear-gradient(180deg,#FDF8FF,#F5EAFF);}
+.a5 .ptitle{color:#4A0A7A;} .a5 .story{color:#3D0A65;} .a5 .badge{background:#7B2FBE;}
+.a5 .hl{background:#E8D0FF;color:#4A0A7A;} .a5 .tipbox{background:#F0E0FF;color:#5A0A8A;border:2px dashed #C39BD3;}
+.a6 .scene{background:linear-gradient(180deg,#030A18,#0A1E3A,#1A4A7A);}
+.a6 .content,.a6 .nav{background:linear-gradient(180deg,#F0F8FF,#E4F2FF);}
+.a6 .ptitle{color:#0A2A5A;} .a6 .story{color:#0D2448;} .a6 .badge{background:#1565C0;}
+.a6 .hl{background:#BBDEFB;color:#0A2A5A;} .a6 .tipbox{background:#E3F2FD;color:#0D47A1;border:2px dashed #64B5F6;}
+.a7 .scene{background:linear-gradient(180deg,#020510,#050C28,#102060);}
+.a7 .content,.a7 .nav{background:linear-gradient(180deg,#F8FEFF,#E8FAFF);}
+.a7 .ptitle{color:#0A3A50;} .a7 .story{color:#0D3040;} .a7 .badge{background:#00838F;}
+.a7 .hl{background:#B2EBF2;color:#00363A;} .a7 .tipbox{background:#E0F7FA;color:#006064;border:2px dashed #4DD0E1;}
+.a8 .scene{background:linear-gradient(180deg,#87CEEB,#6AB4D8,#8B5E3C);}
+.a8 .content,.a8 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.a8 .ptitle{color:#5C2E00;} .a8 .story{color:#4A2500;} .a8 .badge{background:#A0522D;}
+.a8 .hl{background:#FFD9B5;color:#5C2E00;} .a8 .tipbox{background:#FFF0E0;color:#6B3A00;border:2px dashed #DDA060;}
+.a9 .scene{background:linear-gradient(180deg,#040210,#0C0830,#2A189A);}
+.a9 .content,.a9 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.a9 .ptitle{color:#5A4A00;} .a9 .story{color:#4A3A00;} .a9 .badge{background:#B8860B;}
+.a9 .hl{background:#FFF0A0;color:#5A4A00;} .a9 .tipbox{background:#FFFFF0;color:#6B5800;border:2px dashed #DAA520;}
+.a10 .scene{background:linear-gradient(180deg,#050A20,#0A1840,#1E3880);}
+.a10 .content,.a10 .nav{background:linear-gradient(180deg,#F8FFF8,#EDFFF0);}
+.a10 .ptitle{color:#0A3A15;} .a10 .story{color:#0D3010;} .a10 .badge{background:#2E7D32;}
+.a10 .hl{background:#C8F5CC;color:#0A3A15;} .a10 .tipbox{background:#E8F5E9;color:#1B5E20;border:2px dashed #81C784;}
+.a11 .scene{background:linear-gradient(180deg,#0A0000,#1A0505,#3A0A0A);}
+.a11 .content,.a11 .nav{background:linear-gradient(180deg,#FFF8F8,#FFEAEA);}
+.a11 .ptitle{color:#5A0A0A;} .a11 .story{color:#4A0808;} .a11 .badge{background:#8B0000;}
+.a11 .hl{background:#FFD0D0;color:#5A0A0A;} .a11 .tipbox{background:#FFECEC;color:#6B1010;border:2px dashed #E57373;}
+.a12 .scene{background:linear-gradient(180deg,#0A0820,#1A1840,#1A3A1A);}
+.a12 .content,.a12 .nav{background:linear-gradient(180deg,#FDFFF8,#F5FFE8);}
+.a12 .ptitle{color:#1A3A0A;} .a12 .story{color:#183008;} .a12 .badge{background:#558B2F;}
+.a12 .hl{background:#DCEDC8;color:#1A3A0A;} .a12 .tipbox{background:#F1F8E9;color:#33691E;border:2px dashed #AED581;}
+
+/* ====== IDRIS THEMES ====== */
+.idris-cs{background:linear-gradient(180deg,#040215,#0A0530,#200A70);}
+.idris-cb{background:linear-gradient(180deg,#120A30,#080320);}
+.idris-cb .cover-h{color:#A78BFA;} .idris-cb .cover-p{color:rgba(255,255,255,0.7);} .idris-cb .cover-s{color:rgba(167,139,250,0.5);}
+.idris-sb{background:linear-gradient(135deg,#A78BFA,#7C3AED);color:white;}
+.i1 .scene{background:linear-gradient(180deg,#040215,#0A0530,#150A50);}
+.i1 .content,.i1 .nav{background:linear-gradient(180deg,#F8F4FF,#EDE8FF);}
+.i1 .ptitle{color:#3B1F6E;} .i1 .story{color:#2D1850;} .i1 .badge{background:#5B21B6;}
+.i1 .hl{background:#DDD0FF;color:#3B1F6E;} .i1 .tipbox{background:#EDE4FF;color:#4A2880;border:2px dashed #A78BFA;}
+.i2 .scene{background:linear-gradient(180deg,#030A20,#060F35,#0A1850);}
+.i2 .content,.i2 .nav{background:linear-gradient(180deg,#F0F4FF,#E4ECFF);}
+.i2 .ptitle{color:#1E1E6E;} .i2 .story{color:#181860;} .i2 .badge{background:#3730A3;}
+.i2 .hl{background:#C7D2FE;color:#1E1E6E;} .i2 .tipbox{background:#E0E7FF;color:#1E40AF;border:2px dashed #818CF8;}
+.i3 .scene{background:linear-gradient(180deg,#0A0520,#1A0A40,#2A1060);}
+.i3 .content,.i3 .nav{background:linear-gradient(180deg,#FDF8FF,#F2EAFF);}
+.i3 .ptitle{color:#4A0A7A;} .i3 .story{color:#3D0A65;} .i3 .badge{background:#7B2FBE;}
+.i3 .hl{background:#E8D0FF;color:#4A0A7A;} .i3 .tipbox{background:#F0E0FF;color:#5A0A8A;border:2px dashed #C39BD3;}
+.i4 .scene{background:linear-gradient(180deg,#020508,#050A18,#0A1428);}
+.i4 .content,.i4 .nav{background:linear-gradient(180deg,#FFFFF8,#FFFBEC);}
+.i4 .ptitle{color:#4A3A00;} .i4 .story{color:#3A2E00;} .i4 .badge{background:#B45309;}
+.i4 .hl{background:#FEF3C7;color:#4A3A00;} .i4 .tipbox{background:#FFFBEB;color:#6B4A00;border:2px dashed #FCD34D;}
+.i5 .scene{background:linear-gradient(180deg,#03050F,#050A20,#081530);}
+.i5 .content,.i5 .nav{background:linear-gradient(180deg,#F0FFF4,#E0FFF0);}
+.i5 .ptitle{color:#064E3B;} .i5 .story{color:#054030;} .i5 .badge{background:#065F46;}
+.i5 .hl{background:#A7F3D0;color:#064E3B;} .i5 .tipbox{background:#D1FAE5;color:#065F46;border:2px dashed #34D399;}
+.i6 .scene{background:linear-gradient(180deg,#020412,#040818,#080F28);}
+.i6 .content,.i6 .nav{background:linear-gradient(180deg,#FFF0F8,#FFE4F0);}
+.i6 .ptitle{color:#6B1A4A;} .i6 .story{color:#5A1540;} .i6 .badge{background:#9D174D;}
+.i6 .hl{background:#FBCFE8;color:#6B1A4A;} .i6 .tipbox{background:#FCE7F3;color:#831843;border:2px dashed #F9A8D4;}
+.i7 .scene{background:linear-gradient(180deg,#020310,#040618,#060D28);}
+.i7 .content,.i7 .nav{background:linear-gradient(180deg,#F8FEFF,#E0FBFF);}
+.i7 .ptitle{color:#0C4A5A;} .i7 .story{color:#083848;} .i7 .badge{background:#0E7490;}
+.i7 .hl{background:#A5F3FC;color:#0C4A5A;} .i7 .tipbox{background:#CFFAFE;color:#155E75;border:2px dashed #22D3EE;}
+.i8 .scene{background:linear-gradient(180deg,#040215,#080430,#0C0845);}
+.i8 .content,.i8 .nav{background:linear-gradient(180deg,#F8F4FF,#F0E8FF);}
+.i8 .ptitle{color:#3B1F6E;} .i8 .story{color:#2D1858;} .i8 .badge{background:#6D28D9;}
+.i8 .hl{background:#DDD0FF;color:#3B1F6E;} .i8 .tipbox{background:#EDE4FF;color:#4C1D95;border:2px dashed #8B5CF6;}
+
+/* ====== NUH THEMES ====== */
+.nuh-cs{background:linear-gradient(180deg,#020C1E,#051830,#0A3868);}
+.nuh-cb{background:linear-gradient(180deg,#071525,#040E1A);}
+.nuh-cb .cover-h{color:#38BDF8;} .nuh-cb .cover-p{color:rgba(255,255,255,0.7);} .nuh-cb .cover-s{color:rgba(56,189,248,0.5);}
+.nuh-sb{background:linear-gradient(135deg,#38BDF8,#0284C7);color:white;}
+.n1 .scene{background:linear-gradient(180deg,#020C1E,#051830,#082A50);}
+.n1 .content,.n1 .nav{background:linear-gradient(180deg,#F0F8FF,#E4F2FF);}
+.n1 .ptitle{color:#0A2A5A;} .n1 .story{color:#0D2448;} .n1 .badge{background:#1565C0;}
+.n1 .hl{background:#BBDEFB;color:#0A2A5A;} .n1 .tipbox{background:#E3F2FD;color:#0D47A1;border:2px dashed #64B5F6;}
+.n2 .scene{background:linear-gradient(180deg,#040E20,#071828,#0A2438);}
+.n2 .content,.n2 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.n2 .ptitle{color:#4A3A00;} .n2 .story{color:#3A2E00;} .n2 .badge{background:#B45309;}
+.n2 .hl{background:#FEF3C7;color:#4A3A00;} .n2 .tipbox{background:#FFFBEB;color:#6B4A00;border:2px dashed #FCD34D;}
+.n3 .scene{background:linear-gradient(180deg,#0A0800,#201800,#382A00);}
+.n3 .content,.n3 .nav{background:linear-gradient(180deg,#FFF8F0,#FFEEDD);}
+.n3 .ptitle{color:#5C2E00;} .n3 .story{color:#4A2500;} .n3 .badge{background:#A0522D;}
+.n3 .hl{background:#FFD9B5;color:#5C2E00;} .n3 .tipbox{background:#FFF0E0;color:#6B3A00;border:2px dashed #DDA060;}
+.n4 .scene{background:linear-gradient(180deg,#030A18,#061528,#0A2038);}
+.n4 .content,.n4 .nav{background:linear-gradient(180deg,#F8FFF8,#EDFFF0);}
+.n4 .ptitle{color:#0A3A15;} .n4 .story{color:#0D3010;} .n4 .badge{background:#1B5E20;}
+.n4 .hl{background:#C8F5CC;color:#0A3A15;} .n4 .tipbox{background:#E8F5E9;color:#1B5E20;border:2px dashed #81C784;}
+.n5 .scene{background:linear-gradient(180deg,#020810,#040E20,#061530);}
+.n5 .content,.n5 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.n5 .ptitle{color:#8B1A1A;} .n5 .story{color:#6B1515;} .n5 .badge{background:#C0392B;}
+.n5 .hl{background:#FFD0D0;color:#8B1A1A;} .n5 .tipbox{background:#FFF0F0;color:#8B1A1A;border:2px dashed #F1948A;}
+.n6 .scene{background:linear-gradient(180deg,#040E1E,#081C38,#0C2A50);}
+.n6 .content,.n6 .nav{background:linear-gradient(180deg,#F0F8FF,#E0F0FF);}
+.n6 .ptitle{color:#0A2A5A;} .n6 .story{color:#0D2448;} .n6 .badge{background:#1E40AF;}
+.n6 .hl{background:#BFDBFE;color:#0A2A5A;} .n6 .tipbox{background:#DBEAFE;color:#1E3A8A;border:2px dashed #93C5FD;}
+.n7 .scene{background:linear-gradient(180deg,#040810,#081020,#0C1830);}
+.n7 .content,.n7 .nav{background:linear-gradient(180deg,#F8FEFF,#E0F8FF);}
+.n7 .ptitle{color:#0C4A5A;} .n7 .story{color:#083848;} .n7 .badge{background:#0E7490;}
+.n7 .hl{background:#A5F3FC;color:#0C4A5A;} .n7 .tipbox{background:#CFFAFE;color:#155E75;border:2px dashed #22D3EE;}
+.n8 .scene{background:linear-gradient(180deg,#030810,#060F20,#0A1630);}
+.n8 .content,.n8 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.n8 .ptitle{color:#0A4A25;} .n8 .story{color:#0D3D20;} .n8 .badge{background:#1E8449;}
+.n8 .hl{background:#C3F2D8;color:#0A4A25;} .n8 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.n9 .scene{background:linear-gradient(180deg,#020A18,#041428,#082040);}
+.n9 .content,.n9 .nav{background:linear-gradient(180deg,#FFF8F0,#FFEEDD);}
+.n9 .ptitle{color:#5C2E00;} .n9 .story{color:#4A2500;} .n9 .badge{background:#92400E;}
+.n9 .hl{background:#FFD9B5;color:#5C2E00;} .n9 .tipbox{background:#FFF0E0;color:#78350F;border:2px dashed #FCA5A5;}
+.n10 .scene{background:linear-gradient(180deg,#040810,#081020,#0C1A30);}
+.n10 .content,.n10 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.n10 .ptitle{color:#7F1D1D;} .n10 .story{color:#6B1515;} .n10 .badge{background:#991B1B;}
+.n10 .hl{background:#FED7D7;color:#7F1D1D;} .n10 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.n11 .scene{background:linear-gradient(180deg,#030C20,#061838,#0A2450);}
+.n11 .content,.n11 .nav{background:linear-gradient(180deg,#F0F8FF,#E4F2FF);}
+.n11 .ptitle{color:#0A2A5A;} .n11 .story{color:#0D2448;} .n11 .badge{background:#1565C0;}
+.n11 .hl{background:#BBDEFB;color:#0A2A5A;} .n11 .tipbox{background:#E3F2FD;color:#0D47A1;border:2px dashed #64B5F6;}
+.n12 .scene{background:linear-gradient(180deg,#020A18,#051428,#082240);}
+.n12 .content,.n12 .nav{background:linear-gradient(180deg,#F0FFF8,#DCFFF0);}
+.n12 .ptitle{color:#064E3B;} .n12 .story{color:#054030;} .n12 .badge{background:#047857;}
+.n12 .hl{background:#A7F3D0;color:#064E3B;} .n12 .tipbox{background:#D1FAE5;color:#065F46;border:2px dashed #34D399;}
+.n13 .scene{background:linear-gradient(180deg,#031020,#062040,#093060);}
+.n13 .content,.n13 .nav{background:linear-gradient(180deg,#FDFFF8,#F5FFE8);}
+.n13 .ptitle{color:#1A3A0A;} .n13 .story{color:#183008;} .n13 .badge{background:#3F6212;}
+.n13 .hl{background:#DCEDC8;color:#1A3A0A;} .n13 .tipbox{background:#F1F8E9;color:#33691E;border:2px dashed #AED581;}
+.n14 .scene{background:linear-gradient(180deg,#020C1E,#051830,#0A2A48);}
+.n14 .content,.n14 .nav{background:linear-gradient(180deg,#F8FEFF,#E0F8FF);}
+.n14 .ptitle{color:#0C4A5A;} .n14 .story{color:#083848;} .n14 .badge{background:#0369A1;}
+.n14 .hl{background:#BAE6FD;color:#0C4A5A;} .n14 .tipbox{background:#E0F2FE;color:#075985;border:2px dashed #38BDF8;}
+
+/* ====== HUD THEMES ====== */
+.hud-cs{background:linear-gradient(180deg,#1A0A00,#3A1500,#6B2800,#9B3A00);}
+.hud-cb{background:linear-gradient(180deg,#1A0A00,#0D0500);}
+.hud-cb .cover-h{color:#FB923C;} .hud-cb .cover-p{color:rgba(255,255,255,0.7);} .hud-cb .cover-s{color:rgba(251,146,60,0.5);}
+.hud-sb{background:linear-gradient(135deg,#FB923C,#EA580C);color:white;}
+.h1 .scene{background:linear-gradient(180deg,#1A0800,#350F00,#5A1800);}
+.h1 .content,.h1 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.h1 .ptitle{color:#5C2200;} .h1 .story{color:#4A1800;} .h1 .badge{background:#C2410C;}
+.h1 .hl{background:#FFD9B5;color:#5C2200;} .h1 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FB923C;}
+.h2 .scene{background:linear-gradient(180deg,#080400,#181000,#2A1C00);}
+.h2 .content,.h2 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.h2 .ptitle{color:#4A3A00;} .h2 .story{color:#3A2E00;} .h2 .badge{background:#92400E;}
+.h2 .hl{background:#FEF3C7;color:#4A3A00;} .h2 .tipbox{background:#FFFBEB;color:#78350F;border:2px dashed #FCD34D;}
+.h3 .scene{background:linear-gradient(180deg,#200500,#400800,#700E00);}
+.h3 .content,.h3 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.h3 .ptitle{color:#7F1D1D;} .h3 .story{color:#6B1515;} .h3 .badge{background:#991B1B;}
+.h3 .hl{background:#FED7D7;color:#7F1D1D;} .h3 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.h4 .scene{background:linear-gradient(180deg,#0F0800,#201200,#352000);}
+.h4 .content,.h4 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.h4 .ptitle{color:#5C2200;} .h4 .story{color:#4A1800;} .h4 .badge{background:#B45309;}
+.h4 .hl{background:#FFD9B5;color:#5C2200;} .h4 .tipbox{background:#FFF0E0;color:#78350F;border:2px dashed #FB923C;}
+.h5 .scene{background:linear-gradient(180deg,#050F00,#0A1E00,#143000);}
+.h5 .content,.h5 .nav{background:linear-gradient(180deg,#F8FFF8,#EDFFF0);}
+.h5 .ptitle{color:#0A3A15;} .h5 .story{color:#0D3010;} .h5 .badge{background:#166534;}
+.h5 .hl{background:#C8F5CC;color:#0A3A15;} .h5 .tipbox{background:#E8F5E9;color:#14532D;border:2px dashed #86EFAC;}
+.h6 .scene{background:linear-gradient(180deg,#100500,#250A00,#3D1000);}
+.h6 .content,.h6 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.h6 .ptitle{color:#5C2200;} .h6 .story{color:#4A1800;} .h6 .badge{background:#C2410C;}
+.h6 .hl{background:#FFD9B5;color:#5C2200;} .h6 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FDBA74;}
+.h7 .scene{background:linear-gradient(180deg,#050A00,#0A1400,#152200);}
+.h7 .content,.h7 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.h7 .ptitle{color:#4A3A00;} .h7 .story{color:#3A2E00;} .h7 .badge{background:#854D0E;}
+.h7 .hl{background:#FEF3C7;color:#4A3A00;} .h7 .tipbox{background:#FFFBEB;color:#713F12;border:2px dashed #FDE68A;}
+.h8 .scene{background:linear-gradient(180deg,#1A0500,#380A00,#601000);}
+.h8 .content,.h8 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.h8 .ptitle{color:#7F1D1D;} .h8 .story{color:#6B1515;} .h8 .badge{background:#B91C1C;}
+.h8 .hl{background:#FED7D7;color:#7F1D1D;} .h8 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.h9 .scene{background:linear-gradient(180deg,#0A0500,#180D00,#2A1800);}
+.h9 .content,.h9 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.h9 .ptitle{color:#5C2200;} .h9 .story{color:#4A1800;} .h9 .badge{background:#9A3412;}
+.h9 .hl{background:#FFD9B5;color:#5C2200;} .h9 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FB923C;}
+.h10 .scene{background:linear-gradient(180deg,#050A00,#0F1800,#1A2800);}
+.h10 .content,.h10 .nav{background:linear-gradient(180deg,#FDFFF8,#F5FFE8);}
+.h10 .ptitle{color:#1A3A0A;} .h10 .story{color:#183008;} .h10 .badge{background:#3F6212;}
+.h10 .hl{background:#DCEDC8;color:#1A3A0A;} .h10 .tipbox{background:#F1F8E9;color:#33691E;border:2px dashed #AED581;}
+
+/* ====== SHALEH THEMES ====== */
+.shaleh-cs{background:linear-gradient(180deg,#001A0A,#003518,#006B30,#009A45);}
+.shaleh-cb{background:linear-gradient(180deg,#001A0A,#000D05);}
+.shaleh-cb .cover-h{color:#4ADE80;} .shaleh-cb .cover-p{color:rgba(255,255,255,0.7);} .shaleh-cb .cover-s{color:rgba(74,222,128,0.5);}
+.shaleh-sb{background:linear-gradient(135deg,#4ADE80,#16A34A);color:white;}
+.s1 .scene{background:linear-gradient(180deg,#001A08,#003515,#006B2A);}
+.s1 .content,.s1 .nav{background:linear-gradient(180deg,#F8FFF8,#EDFFF0);}
+.s1 .ptitle{color:#0A3A15;} .s1 .story{color:#0D3010;} .s1 .badge{background:#166534;}
+.s1 .hl{background:#C8F5CC;color:#0A3A15;} .s1 .tipbox{background:#E8F5E9;color:#14532D;border:2px dashed #86EFAC;}
+.s2 .scene{background:linear-gradient(180deg,#080400,#181000,#2A1C00);}
+.s2 .content,.s2 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.s2 .ptitle{color:#4A3A00;} .s2 .story{color:#3A2E00;} .s2 .badge{background:#92400E;}
+.s2 .hl{background:#FEF3C7;color:#4A3A00;} .s2 .tipbox{background:#FFFBEB;color:#78350F;border:2px dashed #FCD34D;}
+.s3 .scene{background:linear-gradient(180deg,#001508,#002E10,#00521E);}
+.s3 .content,.s3 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.s3 .ptitle{color:#0A4A25;} .s3 .story{color:#0D3D20;} .s3 .badge{background:#1E8449;}
+.s3 .hl{background:#C3F2D8;color:#0A4A25;} .s3 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.s4 .scene{background:linear-gradient(180deg,#1A1000,#351F00,#5A3500);}
+.s4 .content,.s4 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.s4 .ptitle{color:#5C2200;} .s4 .story{color:#4A1800;} .s4 .badge{background:#92400E;}
+.s4 .hl{background:#FFD9B5;color:#5C2200;} .s4 .tipbox{background:#FFF0E0;color:#78350F;border:2px dashed #FCA5A5;}
+.s5 .scene{background:linear-gradient(180deg,#00100A,#002018,#003828);}
+.s5 .content,.s5 .nav{background:linear-gradient(180deg,#F0FFF8,#DCFFF0);}
+.s5 .ptitle{color:#064E3B;} .s5 .story{color:#054030;} .s5 .badge{background:#047857;}
+.s5 .hl{background:#A7F3D0;color:#064E3B;} .s5 .tipbox{background:#D1FAE5;color:#065F46;border:2px dashed #34D399;}
+.s6 .scene{background:linear-gradient(180deg,#0F0800,#201200,#352000);}
+.s6 .content,.s6 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.s6 .ptitle{color:#5C2200;} .s6 .story{color:#4A1800;} .s6 .badge{background:#C2410C;}
+.s6 .hl{background:#FFD9B5;color:#5C2200;} .s6 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FB923C;}
+.s7 .scene{background:linear-gradient(180deg,#180A00,#300F00,#501800);}
+.s7 .content,.s7 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.s7 .ptitle{color:#7F1D1D;} .s7 .story{color:#6B1515;} .s7 .badge{background:#991B1B;}
+.s7 .hl{background:#FED7D7;color:#7F1D1D;} .s7 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.s8 .scene{background:linear-gradient(180deg,#050A00,#0A1500,#152400);}
+.s8 .content,.s8 .nav{background:linear-gradient(180deg,#FDFFF8,#F5FFE8);}
+.s8 .ptitle{color:#1A3A0A;} .s8 .story{color:#183008;} .s8 .badge{background:#3F6212;}
+.s8 .hl{background:#DCEDC8;color:#1A3A0A;} .s8 .tipbox{background:#F1F8E9;color:#33691E;border:2px dashed #AED581;}
+.s9 .scene{background:linear-gradient(180deg,#0A0500,#180D00,#2A1800);}
+.s9 .content,.s9 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.s9 .ptitle{color:#4A3A00;} .s9 .story{color:#3A2E00;} .s9 .badge{background:#854D0E;}
+.s9 .hl{background:#FEF3C7;color:#4A3A00;} .s9 .tipbox{background:#FFFBEB;color:#713F12;border:2px dashed #FDE68A;}
+.s10 .scene{background:linear-gradient(180deg,#1A0500,#380A00,#601000);}
+.s10 .content,.s10 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.s10 .ptitle{color:#7F1D1D;} .s10 .story{color:#6B1515;} .s10 .badge{background:#B91C1C;}
+.s10 .hl{background:#FED7D7;color:#7F1D1D;} .s10 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.s11 .scene{background:linear-gradient(180deg,#100800,#220F00,#381800);}
+.s11 .content,.s11 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.s11 .ptitle{color:#5C2200;} .s11 .story{color:#4A1800;} .s11 .badge{background:#9A3412;}
+.s11 .hl{background:#FFD9B5;color:#5C2200;} .s11 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FDBA74;}
+.s12 .scene{background:linear-gradient(180deg,#00180A,#003015,#005A28);}
+.s12 .content,.s12 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.s12 .ptitle{color:#0A4A25;} .s12 .story{color:#0D3D20;} .s12 .badge{background:#1E8449;}
+.s12 .hl{background:#C3F2D8;color:#0A4A25;} .s12 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+
+/* Progress colors */
+.adam-prog{background:linear-gradient(90deg,#FFD700,#FF8C42);}
+.idris-prog{background:linear-gradient(90deg,#A78BFA,#7C3AED);}
+.nuh-prog{background:linear-gradient(90deg,#38BDF8,#0284C7);}
+.hud-prog{background:linear-gradient(90deg,#FB923C,#EA580C);}
+.shaleh-prog{background:linear-gradient(90deg,#4ADE80,#16A34A);}
+.ibrahim-prog{background:linear-gradient(90deg,#FBBF24,#D97706);}
+.luth-prog{background:linear-gradient(90deg,#818CF8,#4F46E5);}
+
+/* ====== IBRAHIM THEMES ====== */
+.card-ibrahim .card-scene{background:linear-gradient(135deg,#1A0A00,#3D1A00,#7A3500);}
+.card-ibrahim .card-info{background:linear-gradient(180deg,#1A0800,#0D0400);}
+.card-ibrahim .card-nabi{color:#FBBF24;} .card-ibrahim .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-ibrahim .card-badge{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3);}
+.ibrahim-cs{background:linear-gradient(180deg,#1A0A00,#3D1A00,#7A3500);}
+.ibrahim-cb{background:linear-gradient(180deg,#1A0800,#0D0400);}
+.ibrahim-cb .cover-h{color:#FBBF24;} .ibrahim-cb .cover-p{color:rgba(255,255,255,0.7);} .ibrahim-cb .cover-s{color:rgba(251,191,36,0.5);}
+.ibrahim-sb{background:linear-gradient(135deg,#FBBF24,#D97706);color:white;}
+.ib1 .scene{background:linear-gradient(180deg,#1A0A00,#3A1500);}
+.ib1 .content,.ib1 .nav{background:linear-gradient(180deg,#FFF8F0,#FFEEDD);}
+.ib1 .ptitle{color:#5C2200;} .ib1 .story{color:#4A1800;} .ib1 .badge{background:#B45309;}
+.ib1 .hl{background:#FEF3C7;color:#5C2200;} .ib1 .tipbox{background:#FFFBEB;color:#78350F;border:2px dashed #FCD34D;}
+.ib2 .scene{background:linear-gradient(180deg,#0A0500,#2A1200);}
+.ib2 .content,.ib2 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.ib2 .ptitle{color:#4A3A00;} .ib2 .story{color:#3A2E00;} .ib2 .badge{background:#92400E;}
+.ib2 .hl{background:#FEF3C7;color:#4A3A00;} .ib2 .tipbox{background:#FFFBEB;color:#78350F;border:2px dashed #FCD34D;}
+.ib3 .scene{background:linear-gradient(180deg,#200500,#600A00);}
+.ib3 .content,.ib3 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.ib3 .ptitle{color:#7F1D1D;} .ib3 .story{color:#6B1515;} .ib3 .badge{background:#991B1B;}
+.ib3 .hl{background:#FED7D7;color:#7F1D1D;} .ib3 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.ib4 .scene{background:linear-gradient(180deg,#1A0800,#601500);}
+.ib4 .content,.ib4 .nav{background:linear-gradient(180deg,#FFF8F2,#FFEEDD);}
+.ib4 .ptitle{color:#5C2200;} .ib4 .story{color:#4A1800;} .ib4 .badge{background:#C2410C;}
+.ib4 .hl{background:#FFD9B5;color:#5C2200;} .ib4 .tipbox{background:#FFF0E0;color:#7C2D12;border:2px dashed #FB923C;}
+.ib5 .scene{background:linear-gradient(180deg,#003818,#007030);}
+.ib5 .content,.ib5 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.ib5 .ptitle{color:#0A4A25;} .ib5 .story{color:#0D3D20;} .ib5 .badge{background:#1E8449;}
+.ib5 .hl{background:#C3F2D8;color:#0A4A25;} .ib5 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.ib6 .scene{background:linear-gradient(180deg,#050A20,#152060);}
+.ib6 .content,.ib6 .nav{background:linear-gradient(180deg,#F8F4FF,#EDE8FF);}
+.ib6 .ptitle{color:#3B1F6E;} .ib6 .story{color:#2D1850;} .ib6 .badge{background:#5B21B6;}
+.ib6 .hl{background:#DDD0FF;color:#3B1F6E;} .ib6 .tipbox{background:#EDE4FF;color:#4A2880;border:2px dashed #A78BFA;}
+.ib7 .scene{background:linear-gradient(180deg,#002A1A,#005535);}
+.ib7 .content,.ib7 .nav{background:linear-gradient(180deg,#F0FFF8,#DCFFF0);}
+.ib7 .ptitle{color:#064E3B;} .ib7 .story{color:#054030;} .ib7 .badge{background:#047857;}
+.ib7 .hl{background:#A7F3D0;color:#064E3B;} .ib7 .tipbox{background:#D1FAE5;color:#065F46;border:2px dashed #34D399;}
+.ib8 .scene{background:linear-gradient(180deg,#1A0500,#500D00);}
+.ib8 .content,.ib8 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.ib8 .ptitle{color:#7F1D1D;} .ib8 .story{color:#6B1515;} .ib8 .badge{background:#991B1B;}
+.ib8 .hl{background:#FED7D7;color:#7F1D1D;} .ib8 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.ib9 .scene{background:linear-gradient(180deg,#003818,#007030);}
+.ib9 .content,.ib9 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.ib9 .ptitle{color:#0A4A25;} .ib9 .story{color:#0D3D20;} .ib9 .badge{background:#1E8449;}
+.ib9 .hl{background:#C3F2D8;color:#0A4A25;} .ib9 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.ib10 .scene{background:linear-gradient(180deg,#0A0820,#1A2060);}
+.ib10 .content,.ib10 .nav{background:linear-gradient(180deg,#F0F4FF,#E4ECFF);}
+.ib10 .ptitle{color:#1E1E6E;} .ib10 .story{color:#181860;} .ib10 .badge{background:#3730A3;}
+.ib10 .hl{background:#C7D2FE;color:#1E1E6E;} .ib10 .tipbox{background:#E0E7FF;color:#1E40AF;border:2px dashed #818CF8;}
+
+/* ====== LUTH THEMES ====== */
+.card-luth .card-scene{background:linear-gradient(135deg,#0A0A1A,#1A1A3E,#2A2A6A);}
+.card-luth .card-info{background:linear-gradient(180deg,#0A0A20,#050510);}
+.card-luth .card-nabi{color:#818CF8;} .card-luth .card-desc-text{color:rgba(255,255,255,0.7);}
+.card-luth .card-badge{background:rgba(129,140,248,0.15);color:#818CF8;border:1px solid rgba(129,140,248,0.3);}
+.luth-cs{background:linear-gradient(180deg,#0A0A1A,#1A1A3E,#2A2A6A);}
+.luth-cb{background:linear-gradient(180deg,#0A0A20,#050510);}
+.luth-cb .cover-h{color:#818CF8;} .luth-cb .cover-p{color:rgba(255,255,255,0.7);} .luth-cb .cover-s{color:rgba(129,140,248,0.5);}
+.luth-sb{background:linear-gradient(135deg,#818CF8,#4F46E5);color:white;}
+.l1 .scene{background:linear-gradient(180deg,#0A0A1A,#1A1A3E);}
+.l1 .content,.l1 .nav{background:linear-gradient(180deg,#F8F4FF,#EDE8FF);}
+.l1 .ptitle{color:#1E1E6E;} .l1 .story{color:#181860;} .l1 .badge{background:#3730A3;}
+.l1 .hl{background:#C7D2FE;color:#1E1E6E;} .l1 .tipbox{background:#E0E7FF;color:#1E40AF;border:2px dashed #818CF8;}
+.l2 .scene{background:linear-gradient(180deg,#100A00,#301800);}
+.l2 .content,.l2 .nav{background:linear-gradient(180deg,#FFFFF0,#FFFBDC);}
+.l2 .ptitle{color:#4A3A00;} .l2 .story{color:#3A2E00;} .l2 .badge{background:#92400E;}
+.l2 .hl{background:#FEF3C7;color:#4A3A00;} .l2 .tipbox{background:#FFFBEB;color:#78350F;border:2px dashed #FCD34D;}
+.l3 .scene{background:linear-gradient(180deg,#0A0520,#200A50);}
+.l3 .content,.l3 .nav{background:linear-gradient(180deg,#FDF8FF,#F2EAFF);}
+.l3 .ptitle{color:#4A0A7A;} .l3 .story{color:#3D0A65;} .l3 .badge{background:#7B2FBE;}
+.l3 .hl{background:#E8D0FF;color:#4A0A7A;} .l3 .tipbox{background:#F0E0FF;color:#5A0A8A;border:2px dashed #C39BD3;}
+.l4 .scene{background:linear-gradient(180deg,#0A1A00,#1A3A00);}
+.l4 .content,.l4 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.l4 .ptitle{color:#0A4A25;} .l4 .story{color:#0D3D20;} .l4 .badge{background:#1E8449;}
+.l4 .hl{background:#C3F2D8;color:#0A4A25;} .l4 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+.l5 .scene{background:linear-gradient(180deg,#1A0000,#4A0000);}
+.l5 .content,.l5 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.l5 .ptitle{color:#7F1D1D;} .l5 .story{color:#6B1515;} .l5 .badge{background:#991B1B;}
+.l5 .hl{background:#FED7D7;color:#7F1D1D;} .l5 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.l6 .scene{background:linear-gradient(180deg,#0A0820,#1A1840);}
+.l6 .content,.l6 .nav{background:linear-gradient(180deg,#F8F4FF,#EDE8FF);}
+.l6 .ptitle{color:#1A1A6E;} .l6 .story{color:#141460;} .l6 .badge{background:#3730A3;}
+.l6 .hl{background:#C7D2FE;color:#1A1A6E;} .l6 .tipbox{background:#E0E7FF;color:#1E40AF;border:2px dashed #818CF8;}
+.l7 .scene{background:linear-gradient(180deg,#1A0500,#501000);}
+.l7 .content,.l7 .nav{background:linear-gradient(180deg,#FFF5F5,#FFEBEB);}
+.l7 .ptitle{color:#7F1D1D;} .l7 .story{color:#6B1515;} .l7 .badge{background:#B91C1C;}
+.l7 .hl{background:#FED7D7;color:#7F1D1D;} .l7 .tipbox{background:#FEE2E2;color:#7F1D1D;border:2px dashed #FCA5A5;}
+.l8 .scene{background:linear-gradient(180deg,#001A0A,#005A28);}
+.l8 .content,.l8 .nav{background:linear-gradient(180deg,#F0FFF8,#E4FAF0);}
+.l8 .ptitle{color:#0A4A25;} .l8 .story{color:#0D3D20;} .l8 .badge{background:#1E8449;}
+.l8 .hl{background:#C3F2D8;color:#0A4A25;} .l8 .tipbox{background:#DFFBEE;color:#0E5E30;border:2px dashed #6FCF97;}
+
+.footer{position:relative;z-index:2;text-align:center;margin-top:22px;color:rgba(255,255,255,0.35);font-size:11px;font-weight:700;letter-spacing:1px;line-height:1.8;}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="starfield" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<!-- HOME -->
+<div class="screen active" id="home">
+  <span class="home-moon">🌙</span>
+  <div class="home-title">Kisah Para Nabi</div>
+  <div class="home-sub">📖 Buku Cerita Islami untuk Si Kecil</div>
+  <p class="home-desc">Yuk kenali para Nabi pilihan Allah! Setiap kisah penuh pelajaran indah. 🤲✨</p>
+
+  <!-- Navigasi Jilid -->
+  <div style="width:100%;max-width:480px;margin-bottom:20px;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">📚 Jelajahi Semua Jilid</div>
+    <div class="jilid-nav">
+      <a class="jbtn" href="index.html">🏠 Beranda</a>
+      <a class="jbtn active">📖 Jilid 1</a>
+      <a class="jbtn" href="nabi-jilid-2.html">📖 Jilid 2</a>
+      <a class="jbtn" href="nabi-jilid-3.html">📖 Jilid 3</a>
+    </div>
+  </div>
+
+  <div class="books-grid">
+
+    <div class="book-card card-adam" onclick="openBook('adam')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:14%;font-size:24px;--fd:3s">🌙</span>
+        <span class="fl" style="top:10px;right:16%;font-size:20px;--fd:3.5s;--fdl:0.5s">⭐</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px gold);animation:flanim 3s ease-in-out infinite">🧑</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Adam as. 🌍</div>
+        <div class="card-desc-text">Manusia pertama ciptaan Allah. Bapak semua umat manusia di bumi.</div>
+        <span class="card-badge">✨ 12 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-idris" onclick="openBook('idris')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:22px;--fd:3.5s">⭐</span>
+        <span class="fl" style="top:10px;right:14%;font-size:18px;--fd:4s;--fdl:0.5s">🌟</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #A78BFA);animation:flanim 3.5s ease-in-out infinite">✍️</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Idris as. ✍️</div>
+        <div class="card-desc-text">Nabi yang jujur & diangkat ke langit. Penemu tulisan pertama di dunia!</div>
+        <span class="card-badge">🌟 8 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-nuh" onclick="openBook('nuh')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:24px;--fd:3.8s">🌊</span>
+        <span class="fl" style="top:10px;right:12%;font-size:20px;--fd:3.5s;--fdl:0.5s">⛵</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #38BDF8);animation:flanim 4s ease-in-out infinite">🚢</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Nuh as. 🌊</div>
+        <div class="card-desc-text">Rasul pertama yang diutus Allah. Membangun bahtera besar mengarungi banjir dahsyat.</div>
+        <span class="card-badge">🌊 14 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-hud" onclick="openBook('hud')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:22px;--fd:3.5s">🌬️</span>
+        <span class="fl" style="top:10px;right:14%;font-size:20px;--fd:4s;--fdl:0.5s">🏜️</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #FB923C);animation:flanim 3.2s ease-in-out infinite">🧔</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Hud as. 🌬️</div>
+        <div class="card-desc-text">Diutus kepada kaum 'Ad yang sombong. Angin dahsyat membinasakan mereka!</div>
+        <span class="card-badge">🌬️ 10 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-shaleh" onclick="openBook('shaleh')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:22px;--fd:3.8s">🐪</span>
+        <span class="fl" style="top:10px;right:12%;font-size:20px;--fd:3.5s;--fdl:0.5s">⛰️</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #4ADE80);animation:flanim 3.8s ease-in-out infinite">🦌</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Shaleh as. 🐪</div>
+        <div class="card-desc-text">Nabi dengan mukjizat unta ajaib. Diutus kepada kaum Tsamud yang keras hati.</div>
+        <span class="card-badge">🐪 12 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-ibrahim" onclick="openBook('ibrahim')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:22px;--fd:3.5s">🔥</span>
+        <span class="fl" style="top:10px;right:12%;font-size:20px;--fd:4s;--fdl:0.5s">🕌</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #FBBF24);animation:flanim 3.5s ease-in-out infinite">👴</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Ibrahim as. 🔥</div>
+        <div class="card-desc-text">Bapak para Nabi! Tidak takut api, membangun Kabah, dan sangat taat kepada Allah.</div>
+        <span class="card-badge">🌟 10 Halaman</span>
+      </div>
+    </div>
+
+    <div class="book-card card-luth" onclick="openBook('luth')">
+      <div class="card-scene">
+        <span class="fl" style="top:8px;left:12%;font-size:22px;--fd:3.8s">🏙️</span>
+        <span class="fl" style="top:10px;right:12%;font-size:20px;--fd:3.5s;--fdl:0.5s">💥</span>
+        <span style="font-size:78px;filter:drop-shadow(0 0 18px #818CF8);animation:flanim 4s ease-in-out infinite">🧔</span>
+      </div>
+      <div class="card-info">
+        <div class="card-nabi">Nabi Luth as. 🏙️</div>
+        <div class="card-desc-text">Keponakan Nabi Ibrahim. Diselamatkan Allah saat kota kaum yang jahat dihancurkan.</div>
+        <span class="card-badge">💫 8 Halaman</span>
+      </div>
+    </div>
+
+  </div>
+  <!-- Navigasi Jilid -->
+  <div style="width:100%;max-width:480px;margin-top:24px;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px">📚 Jelajahi Semua Jilid</div>
+    <div class="jilid-nav">
+      <a class="jbtn" href="index.html">🏠 Beranda</a>
+      <a class="jbtn active">📖 Jilid 1</a>
+      <a class="jbtn" href="nabi-jilid-2.html">📖 Jilid 2</a>
+      <a class="jbtn" href="nabi-jilid-3.html">📖 Jilid 3</a>
+    </div>
+  </div>
+  <div class="footer" style="margin-top:16px">🌙 Kisah Para Nabi — 25 Nabi · 3 Jilid · 213 Halaman 🌙<br><span style="font-size:10px">Dibuat dengan ❤️ untuk buah hati tercinta</span><br><span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span></div>
+</div>
+
+<!-- BOOK SCREEN -->
+<div class="screen book-screen" id="bookScreen">
+  <div class="book-topbar">
+    <button class="back-btn" onclick="goHome()">← Beranda</button>
+    <div class="topbar-title" id="topbarTitle">Kisah Nabi</div>
+    <div class="topbar-count" id="topbarCount"></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="prog-label"><span id="progText">Cover</span><span id="progPct">0%</span></div>
+  </div>
+  <div class="dots-row" id="dotsRow"></div>
+  <div class="book-wrap" id="bookWrap"></div>
+</div>
+
+<script>
+// Starfield
+(function(){
+  const c=document.getElementById('sf');
+  for(let i=0;i<100;i++){
+    const s=document.createElement('div');s.className='sd';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*3}s;--o:${0.4+Math.random()*0.6};--dl:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+})();
+
+// ============ BOOK DATA ============
+const B = {
+adam:{title:'Nabi Adam as.',color:'adam',accent:'#FFD700',pages:[
+{cover:1,cs:'adam-cs',cb:'adam-cb',sb:'adam-sb',em:'🧑',title:'Kisah Nabi Adam as.\nBapak Semua Manusia',sub:'12 Halaman · Edisi Lengkap',desc:'Yuk kenali manusia pertama yang Allah ciptakan! Namanya Nabi Adam, dan kita semua adalah keturunannya. ❤️'},
+{cls:'a1',badge:'🌙 Hal 1/12',title:'Rencana Besar Allah 🌌',sc:`<span class="fl" style="top:8px;left:12%;font-size:36px;--fd:3s">🌙</span><span class="fl" style="top:14px;right:14%;font-size:28px;--fd:4s;--fdl:1s">✨</span><span class="char" style="left:14%;font-size:55px">👼</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:68px;filter:drop-shadow(0 0 16px #FFD700)">😇</span><span class="char" style="right:14%;font-size:55px">👼</span>`,st:`Di langit penuh bintang, Allah berbicara kepada <span class="hl">para Malaikat</span>. 😇<br><br><em>"Aku akan menciptakan manusia sebagai pemimpin di bumi!"</em> 🌍<br><br>Malaikat pun bertanya dengan penasaran...<br><br>Allah menjawab penuh kasih: <span class="hl">💛 "Aku tahu apa yang tidak kalian tahu."</span><br><br>Dari Adam kelak akan lahir para Nabi dan orang-orang sholeh! 🤲`,tip:'💜',tiptext:'Allah selalu punya rencana indah. Walaupun kita tidak tahu, Allah pasti tahu yang terbaik! 🌟',bl:'#6A3CB5',br:'#3B1F6E'},
+{cls:'a2',badge:'🌟 Hal 2/12',title:'4 Kemuliaan Adam 🏆',sc:`<span class="fl" style="top:12px;left:50%;transform:translateX(-50%);font-size:42px;--fd:4s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s;--fdl:0.2s">🦁</span><span class="fl" style="bottom:48px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🌳</span><span class="fl" style="bottom:82px;left:22%;font-size:24px;--fd:4s;--fdl:0.8s">⛰️</span><span class="fl" style="bottom:82px;right:22%;font-size:24px;--fd:3.8s;--fdl:0.3s">🐦</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 14px orange)">🧑</span>`,st:`Allah memberikan Adam <span class="hl">4 kemuliaan istimewa</span>! 🎖️<br><br>1️⃣ Diciptakan langsung dengan <strong>Tangan Allah</strong> 🤲<br>2️⃣ Ditiupkan <strong>ruh</strong> langsung oleh Allah ✨<br>3️⃣ Para Malaikat <strong>bersujud</strong> menghormatinya 😇<br>4️⃣ Diajarkan <span class="hl">nama-nama semua benda</span>! 📚<br><br>Adam bisa menjawab semua pertanyaan. Subhanallah! 🎉`,tip:'🧡',tiptext:'Kamu juga punya akal pintar pemberian Allah! Rajin belajar ya! 📖',bl:'#D4700A',br:'#8B4000'},
+{cls:'a3',badge:'🔥 Hal 3/12',title:'Iblis yang Sombong 😤',sc:`<span class="fl" style="bottom:46px;left:8%;font-size:48px;--fd:2.5s">🔥</span><span class="fl" style="bottom:28px;left:22%;font-size:34px;--fd:2.8s;--fdl:0.3s">🔥</span><span class="fl" style="bottom:52px;right:8%;font-size:40px;--fd:2.6s;--fdl:0.2s">🔥</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px gold)">🧑</span><span class="char" style="right:6%;font-size:60px;filter:grayscale(1) brightness(0.4)">😈</span>`,st:`Allah menyuruh semua Malaikat dan Iblis untuk <span class="hl">menghormati Adam</span>. 🙏<br><br>Para Malaikat patuh. Tapi Iblis menolak!<br><br><em>"Aku dari <strong>api</strong>, Adam hanya dari <strong>tanah</strong>!"</em> 😤<br><br>Iblis <span class="hl">diusir dari surga</span> dan terkutuk. 😔<br><br>Lalu ia bersumpah akan <span class="hl">menyesatkan anak cucu Adam</span> sampai kiamat! ⚠️`,tip:'❤️',tiptext:'Sombong itu buruk! Kita harus rendah hati dan selalu ingat Allah. 🤲',bl:'#C0392B',br:'#7B0000'},
+{cls:'a4',badge:'🌸 Hal 4/12',title:'Adam & Hawa di Surga 💕',sc:`<span class="fl" style="top:8px;left:20%;font-size:38px;--fd:4s">🌈</span><span class="fl" style="top:10px;right:12%;font-size:34px;--fd:3.8s;--fdl:0.5s">☀️</span><span style="position:absolute;bottom:0;left:4%;font-size:50px">🌴</span><span style="position:absolute;bottom:0;right:4%;font-size:50px">🌴</span><span style="position:absolute;bottom:4px;left:16%;font-size:28px">🌸</span><span style="position:absolute;bottom:4px;right:16%;font-size:28px">🌺</span><span class="char" style="left:28%;font-size:65px;--fdl:0.3s">👩</span><span class="char" style="right:28%;font-size:65px">🧑</span>`,st:`Adam merasa kesepian di surga... 🥺<br><br>Maka Allah menciptakan <span class="hl">Hawa dari tulang rusuk Adam</span>. 💕<br><br>Mereka tinggal di surga yang sangat indah! 🌈<br>Tidak lapar 🍽️, tidak haus 💧, tidak kepanasan ☀️...<br><br>Bebas makan apapun! Kecuali... <span class="hl">🍎 satu pohon yang dilarang Allah.</span>`,tip:'💚',tiptext:'Allah menciptakan pasangan agar kita tidak kesepian. Keluarga adalah nikmat terbesar! ❤️',bl:'#1E8449',br:'#0A4A25'},
+{cls:'a5',badge:'🍎 Hal 5/12',title:'Tipu Daya Iblis 😈',sc:`<span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:55px;--fd:3.8s">🍎</span><span style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:60px">🌲</span><span class="char" style="left:10%;font-size:60px;--fd:3s">👩</span><span class="char" style="right:10%;font-size:60px;--fd:3.2s;--fdl:0.3s">🧑</span><span class="fl" style="top:25px;left:40%;font-size:26px;--fd:2.8s;--fdl:0.8s">😈</span>`,st:`Iblis membisikkan tipu daya...<br><br><em>"Itu <span class="hl">pohon Khuldi</span>! Kalau makan, kalian jadi malaikat atau hidup selamanya!"</em> 🤥<br><br>Iblis bersumpah palsu agar mereka percaya! 😤<br><br>Adam dan Hawa tergoda... dan memakan buah itu. 😔<br>Mereka menutupi diri dengan <span class="hl">daun-daun surga</span>. 🍃`,tip:'💜',tiptext:'Kalau ada bisikan untuk melanggar aturan Allah, itu pasti Setan! Kita harus kuat! 🛡️',bl:'#7B2FBE',br:'#4A0A7A'},
+{cls:'a6',badge:'🙏 Hal 6/12',title:'Taubat yang Diterima 💙',sc:`<span class="fl" style="top:10px;left:25%;font-size:40px;--fd:3.5s">🌧️</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:3px;height:155px;background:linear-gradient(#87CEEB,#FFD700,transparent);opacity:0.6;border-radius:3px"></div><span class="fl" style="top:5px;left:50%;transform:translateX(-50%);font-size:32px;--fd:3s">✨</span><span class="char" style="left:30%;font-size:65px;--fdl:0.3s">🙏</span><span class="char" style="right:25%;font-size:46px;--fdl:0.5s">😢</span>`,st:`Adam dan Hawa sangat menyesal... mereka berdoa: 😢<br><br><span class="hl">💙 "Ya Allah, kami telah menzalimi diri kami sendiri... Ampunilah kami!"</span><br><br>Allah Maha Pengampun — Allah menerima taubat mereka! 🤲✨<br><br>Mereka diturunkan ke bumi pada <span class="hl">hari Jumat</span>. 🌍<br>Allah berjanji: siapa yang taat, akan kembali ke surga! 🌟`,tip:'💙',tiptext:'Kalau berbuat salah, jangan malu minta maaf ke Allah. Allah pasti mengampuni! 💕',bl:'#1565C0',br:'#0A2A5A'},
+{cls:'a7',badge:'💬 Hal 7/12',title:'Adam & Musa Berdebat 🌌',sc:`<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:3.8s">🌌</span><span class="char" style="left:18%;font-size:68px;filter:drop-shadow(0 0 14px cyan)">👴</span><span class="fl" style="bottom:26px;left:45%;font-size:26px;--fd:2.5s">💬</span><span class="char" style="right:18%;font-size:68px;filter:drop-shadow(0 0 14px #00BCD4)">🧔</span>`,st:`Nabi Musa bertanya kepada Adam:<br><em>"Mengapa kamu keluarkan kita dari surga?"</em> 🤔<br><br>Adam menjawab dengan tenang:<br><em>"Itu sudah menjadi <span class="hl">takdir Allah</span> yang tertulis di kitab-Nya jauh sebelum aku diciptakan!"</em><br><br>Semua sudah Allah rencanakan. 🤲<br><span class="hl">💙 Allah tidak pernah salah dalam merencana.</span>`,tip:'🌊',tiptext:'Takdir Allah itu indah! Kita hanya perlu berusaha, berdoa, dan percaya. 🌟',bl:'#00838F',br:'#004D55'},
+{cls:'a8',badge:'🌍 Hal 8/12',title:'Keragaman Manusia 🌈',sc:`<span class="fl" style="top:10px;left:30%;font-size:40px;--fd:4s">☁️</span><span style="position:absolute;bottom:0;left:0;right:0;height:72px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:76px;left:10%;font-size:28px;--fd:3.5s;--fdl:0.2s">🌍</span><span class="fl" style="bottom:76px;right:10%;font-size:28px;--fd:3.8s;--fdl:0.5s">🌏</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 14px orange)">🧑</span>`,st:`Adam diciptakan dengan tinggi <span class="hl">60 hasta</span>! 📏<br><br>Ia diciptakan dari tanah yang diambil dari <span class="hl">seluruh penjuru bumi</span>. 🌍<br><br>Itulah mengapa kita semua berbeda!<br>Ada yang berkulit putih ⚪, coklat 🤎, hitam ⚫...<br><br>Tapi kita semua <span class="hl">💛 berasal dari satu ayah: Adam!</span> ❤️`,tip:'🌺',tiptext:'Semua manusia bersaudara! Perbedaan kita adalah tanda keagungan Allah. 🤝',bl:'#A0522D',br:'#5C2E00'},
+{cls:'a9',badge:'🤝 Hal 9/12',title:'Perjanjian di Alam Ruh ✨',sc:`<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:35%;font-size:24px;--fd:3.5s;--fdl:0.4s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:90px;height:200px;background:radial-gradient(ellipse,rgba(255,215,0,0.22),transparent);pointer-events:none"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px gold)">👐</span><span class="fl" style="bottom:55px;left:12%;font-size:22px;--fd:3s;--fdl:0.2s">👤</span><span class="fl" style="bottom:50px;right:12%;font-size:22px;--fd:3.5s;--fdl:0.8s">👤</span>`,st:`Sebelum lahir ke dunia, Allah mengeluarkan semua keturunan Adam dari tulang punggungnya! 🌟<br><br>Allah bertanya:<br><span class="hl">✨ "Bukankah Aku ini Tuhanmu?"</span><br><br>Semua jiwa menjawab:<br><span class="hl">💛 "Betul! Engkau Tuhan kami!"</span><br><br>Kamu juga sudah berjanji kepada Allah! 🤲`,tip:'⭐',tiptext:'Kita sudah berjanji kepada Allah sejak sebelum lahir! Makanya kita harus taat. 💕',bl:'#B8860B',br:'#7A5800'},
+{cls:'a10',badge:'👑 Hal 10/12',title:'Adam & Nabi Daud 💛',sc:`<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:4s">🌙</span><span class="char" style="left:20%;font-size:72px;filter:drop-shadow(0 0 18px gold)">👴</span><span class="fl" style="bottom:45px;left:42%;font-size:30px;--fd:3s;--fdl:0.3s">💛</span><span class="char" style="right:20%;font-size:68px;filter:drop-shadow(0 0 14px #90EE90)">👑</span>`,st:`Allah memperlihatkan seluruh keturunan Adam kepadanya. 🌟<br><br>Adam melihat seseorang dengan <span class="hl">cahaya terang di antara matanya</span> — itu Nabi Daud! ✨<br><br>Ternyata umur Daud pendek...<br>Adam pun memberikan <span class="hl">40 tahun umurnya</span> untuk Daud! ❤️<br><br>Betapa mulianya hati Adam! 🤲`,tip:'💚',tiptext:'Adam sangat menyayangi keturunannya — termasuk kamu! 💕',bl:'#2E7D32',br:'#0A3A15'},
+{cls:'a11',badge:'⚠️ Hal 11/12',title:'Tragedi Pertama di Bumi 😢',sc:`<span class="fl" style="top:12px;left:20%;font-size:24px;--fd:3.5s">🌑</span><span style="position:absolute;bottom:0;left:0;right:0;height:62px;background:linear-gradient(#2A0808,#1A0505)"></span><span class="char" style="left:18%;font-size:62px">😢</span><span class="fl" style="bottom:50px;left:42%;font-size:28px;--fd:2.8s">💔</span><span class="char" style="right:18%;font-size:62px;filter:grayscale(0.5)">😤</span>`,st:`Di bumi, Adam memiliki banyak anak. 👨‍👩‍👧‍👦<br><br>Ada dua putra: <span class="hl">Qabil dan Habil</span>.<br><br>Habil baik hati dan kurbannya diterima Allah. 🙏<br>Tapi Qabil dengki dan marah... 😤<br><br>Qabil akhirnya <span class="hl">menyakiti Habil</span> — kejahatan pertama di bumi. 💔`,tip:'❤️',tiptext:'Dengki itu berbahaya. Kita harus bersyukur dan sayang sesama! 🤝',bl:'#8B0000',br:'#4A0000'},
+{cls:'a12',badge:'📜 Hal 12/12',title:'Wasiat & Kepergian Adam 🌿',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><span style="position:absolute;bottom:0;right:5%;font-size:32px">🌱</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FFD700,rgba(255,215,0,0.1));opacity:0.5;border-radius:3px"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px rgba(255,215,0,0.5))">👴</span><span class="char" style="left:8%;font-size:45px;--fdl:0.3s">🧑</span><span class="char" style="right:8%;font-size:45px;--fdl:0.6s">👩</span>`,st:`Sebelum wafat pada usia <span class="hl">1000 tahun</span>, Adam berwasiat kepada putranya Syits. 📜<br><br>Putranya, <span class="hl">Nabi Syits</span>, melanjutkan kepemimpinan sebagai nabi. 🌟<br><br>Adam pergi dengan damai... meninggalkan warisan terbesar:<br><span class="hl">💛 Seluruh umat manusia di muka bumi!</span> 🌍❤️`,tip:'🌿',tiptext:'Kamu adalah warisan terindah Nabi Adam! Jadilah manusia yang baik. 💕',bl:'#558B2F',br:'#1A3A0A'},
+]},
+
+idris:{title:'Nabi Idris as.',color:'idris',accent:'#A78BFA',pages:[
+{cover:1,cs:'idris-cs',cb:'idris-cb',sb:'idris-sb',em:'✍️',title:'Kisah Nabi Idris as.\nNabi yang Diangkat ke Langit',sub:'8 Halaman · Kisah Istimewa',desc:'Yuk kenali Nabi Idris, nabi yang sangat jujur dan dimuliakan Allah! Penemu tulisan pertama di dunia. ✍️✨'},
+{cls:'i1',badge:'🌟 Hal 1/8',title:'Siapa Nabi Idris? 👤',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:14px;left:38%;font-size:24px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="fl" style="top:10px;right:15%;font-size:26px;--fd:4.2s;--fdl:1s">✨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #A78BFA)">✍️</span>`,st:`Nama asli Nabi Idris adalah <span class="hl">Khanukh</span>. 📜<br><br>Beliau adalah keturunan dari Nabi Syits, putra Nabi Adam. 🌳<br><br>Dan tahukah kamu? Nabi Nuh adalah <span class="hl">cicit Nabi Idris!</span> 🌊<br><br>Silsilah: Nuh → Lamik → Mutawasylih → <span class="hl">Idris/Khanukh</span> 🌟<br><br>Nabi pertama dari keturunan Adam setelah Nabi Syits! 🤲`,tip:'💜',tiptext:'Nama boleh berbeda, tapi kebaikan hati yang paling penting! Nabi Idris sangat baik. 🌟',bl:'#5B21B6',br:'#3B1F6E'},
+{cls:'i2',badge:'⏳ Hal 2/8',title:'Bertemu Nabi Adam 🌙',sc:`<span class="fl" style="top:8px;left:15%;font-size:30px;--fd:3.8s">🌙</span><span class="char" style="left:22%;font-size:70px;filter:drop-shadow(0 0 14px gold)">👴</span><span class="fl" style="bottom:43px;left:44%;font-size:26px;--fd:2.8s">❤️</span><span class="char" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px #A78BFA)">✍️</span>`,st:`Subhanallah! Nabi Idris sempat hidup sezaman dengan Nabi Adam! 😲<br><br>Beliau bertemu dan bersama Nabi Adam selama <span class="hl">380 tahun</span>! 🌟<br><br>Bayangkan... bisa belajar langsung dari manusia pertama di bumi! 🧑<br><br>Tentu banyak sekali ilmu berharga yang beliau dapatkan. 📚<br><span class="hl">💙 Betapa istimewanya Nabi Idris!</span>`,tip:'💙',tiptext:'Belajarlah dari orang-orang yang baik dan berilmu. Itu anugerah yang luar biasa! 📖',bl:'#3730A3',br:'#1E1E6E'},
+{cls:'i3',badge:'📝 Hal 3/8',title:'Penemu Tulisan Pertama ✍️',sc:`<span class="fl" style="bottom:72px;left:10%;font-size:32px;--fd:3.2s;--fdl:0.2s">📜</span><span class="fl" style="bottom:62px;right:10%;font-size:28px;--fd:3.5s;--fdl:0.5s">🖊️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #A78BFA)">✍️</span>`,st:`Nabi Idris adalah <span class="hl">manusia pertama di dunia</span> yang bisa menulis dengan pena! ✍️<br><br>Sebelum beliau, tidak ada yang tahu cara menulis! 😲<br><br>Allah menganugerahkan kepadanya ilmu menulis yang luar biasa. 🖊️📜<br><br>Berkat Nabi Idris, ilmu bisa dicatat dan diwariskan kepada generasi berikutnya! 📚<br><span class="hl">💜 Menulis adalah anugerah terbesar Allah!</span>`,tip:'💜',tiptext:'Kamu sedang belajar menulis juga! Ikuti jejak Nabi Idris — rajin belajar ya! ✍️',bl:'#7B2FBE',br:'#4A0A7A'},
+{cls:'i4',badge:'⭐ Hal 4/8',title:'Nabi yang Sangat Mulia 🌟',sc:`<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:35%;font-size:26px;--fd:3.5s;--fdl:0.4s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:88px;height:200px;background:radial-gradient(ellipse,rgba(167,139,250,0.28),transparent);pointer-events:none"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #A78BFA)">😊</span>`,st:`Allah SWT memuji Nabi Idris langsung di dalam Al-Qur'an! 📖<br><br>Allah menyebutnya sebagai:<br>🌟 <span class="hl">Siddiq</span> — sangat jujur dan benar<br>🏅 <span class="hl">Nabi yang memiliki martabat tinggi</span> di sisi Allah<br><br>Subhanallah! Dipuji langsung oleh Allah adalah kehormatan luar biasa! ✨<br><br>Beliau juga dianugerahi kemampuan firasat melalui <span class="hl">garis-garis</span>. 🔭`,tip:'⭐',tiptext:'Jadilah orang yang jujur seperti Nabi Idris! Kejujuran adalah sifat yang paling Allah cintai. 💛',bl:'#B45309',br:'#7A3B00'},
+{cls:'i5',badge:'🚀 Hal 5/8',title:'Diangkat ke Langit! 🌌',sc:`<span class="fl" style="top:10px;left:35%;font-size:36px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:4px;height:195px;background:linear-gradient(transparent,rgba(167,139,250,0.8));opacity:0.7;border-radius:3px"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #A78BFA)">🧑</span><span class="fl" style="bottom:25px;left:44%;font-size:24px;--fd:2.5s">⬆️</span>`,st:`Ini kisah paling menakjubkan tentang Nabi Idris! 😲<br><br>Allah <span class="hl">mengangkat Nabi Idris ke langit dalam keadaan hidup!</span> 🚀<br><br>Tidak ada nabi lain yang mengalami hal ini selain Nabi Idris dan Nabi Isa! 🌟<br><br>Subhanallah... betapa Allah sangat mencintai hamba-Nya yang taat! ❤️<br><span class="hl">💚 "Dan Kami telah mengangkatnya ke tempat yang tinggi." (QS. Maryam: 57)</span>`,tip:'💚',tiptext:'Allah mengangkat derajat orang yang taat dan berilmu. Yuk terus belajar dan ibadah! 🌟',bl:'#065F46',br:'#033A2B'},
+{cls:'i6',badge:'😇 Hal 6/8',title:'Di Langit Keempat 🌌',sc:`<span class="fl" style="top:12px;left:38%;font-size:34px;--fd:3.5s;--fdl:0.5s">4️⃣</span><span class="char" style="left:25%;font-size:65px;filter:drop-shadow(0 0 14px pink)">😇</span><span class="fl" style="bottom:43px;left:44%;font-size:26px;--fd:2.8s">🤝</span><span class="char" style="right:25%;font-size:65px;filter:drop-shadow(0 0 14px #A78BFA)">✍️</span>`,st:`Saat Nabi Muhammad melakukan perjalanan Isra' Mi'raj, beliau bertemu Nabi Idris! 🌟<br><br>Nabi Idris berada di <span class="hl">langit keempat</span> — tempat yang sangat tinggi dan mulia! ☁️<br><br>Di situlah akhirnya Malaikat Maut mencabut nyawa Nabi Idris dengan lembut. 😇<br><br>Nabi Idris wafat di tempat paling dekat dengan Allah. <span class="hl">💫 Betapa indahnya!</span>`,tip:'🌸',tiptext:'Orang yang taat kepada Allah, Allah akan muliakan di dunia dan akhirat. Semoga kita juga! 🤲',bl:'#9D174D',br:'#6B1A4A'},
+{cls:'i7',badge:'🌈 Hal 7/8',title:'Warisan Nabi Idris 📚',sc:`<span class="fl" style="bottom:68px;left:8%;font-size:30px;--fd:3.2s;--fdl:0.2s">📜</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">✍️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px cyan)">📚</span>`,st:`Nabi Idris meninggalkan warisan luar biasa! 🌍<br><br>✍️ <span class="hl">Tulisan</span> — cara mencatat ilmu agar tidak hilang<br>📐 <span class="hl">Ilmu firasat</span> — memahami tanda-tanda alam<br>😊 <span class="hl">Kejujuran</span> — sifat paling mulia<br>🙏 <span class="hl">Ketaatan</span> — selalu dekat dengan Allah<br><br>Berkat beliau, manusia bisa <span class="hl">membaca dan menulis</span> hingga hari ini! 🌟`,tip:'🌊',tiptext:'Setiap kali kamu menulis, kamu meneruskan warisan Nabi Idris! Keren kan? ✍️💜',bl:'#0E7490',br:'#0C4A5A'},
+{cls:'i8',badge:'🏆 Hal 8/8',title:'Pelajaran dari Nabi Idris 💜',sc:`<span class="fl" style="top:5px;left:8%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:118px;height:200px;background:radial-gradient(ellipse,rgba(167,139,250,0.32),transparent)"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #A78BFA)">✍️</span>`,st:`Dari kisah Nabi Idris, kita belajar! 📚<br><br>🌟 <span class="hl">Jadilah jujur</span> — Allah sangat mencintai orang jujur<br>✍️ <span class="hl">Semangat belajar</span> — ilmu mengangkat derajat kita<br>🙏 <span class="hl">Taat kepada Allah</span> — itu kunci kemuliaan<br>💜 <span class="hl">Rendah hati</span> — meski berilmu, tetap merendah<br><br>Nabi Idris contoh terbaik hamba Allah yang mulia! 🤲✨`,tip:'💜',tiptext:'Kamu bisa jadi seperti Nabi Idris — jujur, rajin belajar, dan selalu taat kepada Allah! 🌟',bl:'#6D28D9',br:'#4C1D95'},
+]},
+
+nuh:{title:'Nabi Nuh as.',color:'nuh',accent:'#38BDF8',pages:[
+{cover:1,cs:'nuh-cs',cb:'nuh-cb',sb:'nuh-sb',em:'🚢',title:'Kisah Nabi Nuh as.\nRasul Pertama & Bahtera Besar',sub:'14 Halaman · Kisah Penuh Hikmah',desc:'Yuk kenali Nabi Nuh, Rasul pertama yang diutus Allah! Beliau berdakwah selama 950 tahun dengan penuh kesabaran. 🌊⛵'},
+{cls:'n1',badge:'🌊 Hal 1/14',title:'Silsilah Nabi Nuh 🌳',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #38BDF8)">🧔</span>`,st:`Nabi Nuh adalah putra <span class="hl">Lamik bin Mutawasylih</span>. 📜<br><br>Garis keturunannya bersambung hingga Nabi Idris, Nabi Syits, dan Nabi Adam! 🌳<br><br>Beliau dilahirkan sekitar <span class="hl">126 tahun setelah wafatnya Nabi Adam</span>. ⏳<br><br>Nabi Nuh adalah cucu buyut Nabi Idris dan keturunan langsung dari Nabi Adam! 🌟`,tip:'💙',tiptext:'Para Nabi saling terhubung dalam satu keluarga besar yang mulia! 🌟',bl:'#1565C0',br:'#0A2A5A'},
+{cls:'n2',badge:'☀️ Hal 2/14',title:'1000 Tahun Masa Damai ✨',sc:`<span class="fl" style="top:10px;left:50%;transform:translateX(-50%);font-size:45px;--fd:4s">☀️</span><span class="fl" style="bottom:68px;left:8%;font-size:34px;--fd:3.2s;--fdl:0.2s">🕌</span><span class="fl" style="bottom:63px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🤲</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 14px gold)">😊</span>`,st:`Setelah Nabi Adam wafat, selama <span class="hl">1000 tahun</span> manusia hidup dalam kedamaian! ✨<br><br>Semua orang masih memeluk <span class="hl">agama Islam</span> dan menyembah Allah. 🕌<br><br>Tidak ada perselisihan, tidak ada penyembahan berhala...<br><br>Sungguh masa yang sangat indah! 🌟`,tip:'💛',tiptext:'Bayangkan dunia damai karena semua taat kepada Allah. Yuk kita jaga kebaikan itu! 🌍',bl:'#B45309',br:'#7A3B00'},
+{cls:'n3',badge:'😔 Hal 3/14',title:'Awal Mula Kesesatan 🗿',sc:`<span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s;--fdl:0.2s">🗿</span><span class="fl" style="bottom:58px;right:8%;font-size:34px;--fd:3.5s;--fdl:0.5s">🗿</span><span class="fl" style="bottom:68px;left:44%;font-size:30px;--fd:3.8s;--fdl:0.8s">🗿</span><span class="fl" style="top:25px;left:40%;font-size:26px;--fd:2.8s;--fdl:0.8s">😈</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:62px;filter:grayscale(0.3)">😟</span>`,st:`Setan mulai bekerja... 😈<br><br>Setan membujuk manusia: <em>"Buatlah patung orang sholeh untuk mengenang mereka!"</em><br><br>Nama-namanya: <span class="hl">Wadd, Suwaa', Yaghuts, Ya'uq, dan Nasr</span>. 🗿<br><br>Awalnya hanya kenang-kenangan... tapi lama-lama generasi berikutnya mulai <span class="hl">menyembah patung itu!</span> 😔`,tip:'🔴',tiptext:'Hati-hati dengan hal-hal kecil yang bisa jadi dosa besar. Selalu tanya orang tua ya! 🤲',bl:'#A0522D',br:'#5C2E00'},
+{cls:'n4',badge:'📣 Hal 4/14',title:'Nuh Diutus Sebagai Rasul 🌟',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:165px;background:linear-gradient(#87CEEB,#38BDF8,transparent);opacity:0.7;border-radius:3px"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #38BDF8)">🧔</span>`,st:`Melihat manusia semakin tersesat, Allah mengutus <span class="hl">Nabi Nuh</span>! 🌟<br><br>Beliau adalah <span class="hl">Rasul pertama</span> yang Allah kirimkan untuk manusia! 📣<br><br>Tugasnya: mengajak manusia kembali menyembah Allah dan meninggalkan berhala. 🙏<br><br>Nabi Nuh berseru: <span class="hl">"Wahai kaumku! Sembahlah Allah, tiada tuhan selain-Nya!"</span> 🌊`,tip:'🌊',tiptext:'Rasul adalah utusan Allah yang membawa petunjuk. Kita harus mengikuti ajarannya! 🤲',bl:'#1B5E20',br:'#0A3A15'},
+{cls:'n5',badge:'💪 Hal 5/14',title:'Cara Dakwah Nabi Nuh 📣',sc:`<span class="fl" style="bottom:68px;left:8%;font-size:32px;--fd:3.2s;--fdl:0.2s">🌛</span><span class="fl" style="bottom:68px;right:8%;font-size:32px;--fd:3.5s;--fdl:0.5s">☀️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 16px #38BDF8)">📣</span>`,st:`Nabi Nuh berdakwah dengan segala cara! 💪<br><br>🌙 <span class="hl">Siang dan malam</span> tanpa henti<br>🤫 <span class="hl">Diam-diam</span> kepada individu<br>📣 <span class="hl">Terang-terangan</span> kepada umum<br>🍬 <span class="hl">Targhib</span> — kabar gembira surga<br>⚠️ <span class="hl">Tarhib</span> — peringatan azab<br><br>Beliau tidak pernah menyerah! 🌟`,tip:'💪',tiptext:'Nabi Nuh mengajarkan kita untuk tidak mudah menyerah dalam kebaikan. Terus semangat! 🌟',bl:'#C0392B',br:'#7B0000'},
+{cls:'n6',badge:'😤 Hal 6/14',title:'Kaum yang Menolak 😤',sc:`<span class="char" style="left:15%;font-size:58px;filter:grayscale(0.3)">😤</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 14px #38BDF8)">🧔</span><span class="char" style="right:15%;font-size:58px;filter:grayscale(0.3)">😤</span>`,st:`Para pemuka kaum menolak dakwah Nabi Nuh! 😤<br><br>Mereka berkata sombong:<br><em>"Kamu hanya manusia biasa seperti kami!"</em><br><em>"Yang mengikutimu cuma orang-orang hina!"</em> 😒<br><br>Tapi Nabi Nuh tetap sabar... <span class="hl">💙 Kemuliaan sejati bukan dari harta!</span>`,tip:'💙',tiptext:'Jangan meremehkan orang lain! Yang mulia di sisi Allah adalah yang paling bertaqwa. 🌟',bl:'#1E40AF',br:'#0A2A5A'},
+{cls:'n7',badge:'⏳ Hal 7/14',title:'950 Tahun Berdakwah! ⏳',sc:`<span class="fl" style="top:10px;left:35%;font-size:36px;--fd:3.5s;--fdl:0.5s">⏳</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px cyan)">🧔</span>`,st:`Ini yang paling mengagumkan! 😲<br><br>Nabi Nuh berdakwah selama <span class="hl">950 TAHUN!</span> ⏳<br><br>Bayangkan... 950 tahun! Tapi pengikutnya tetap sangat sedikit. 😔<br><br>Kaumnya bahkan menantang: <em>"Datangkan saja azab itu!"</em> 😤<br><br>Tapi Nabi Nuh tetap tabah. <span class="hl">💙 Subhanallah!</span>`,tip:'🌊',tiptext:'950 tahun! Nabi Nuh mengajarkan bahwa kesabaran tidak ada batasnya. Terus berdoa! 🤲',bl:'#0E7490',br:'#083848'},
+{cls:'n8',badge:'🤲 Hal 8/14',title:'Doa Nabi Nuh 🙏',sc:`<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#87CEEB,#38BDF8,transparent);opacity:0.6;border-radius:3px"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #38BDF8)">🙏</span>`,st:`Setelah 950 tahun, kaumnya semakin jahat... 😔<br><br>Akhirnya Nabi Nuh berdoa:<br><span class="hl">💙 "Ya Allah, jangan biarkan satu pun orang kafir tinggal di bumi!"</span><br><br>Allah mengabulkan doa tersebut! 🤲✨<br><br>Allah pun memerintahkan Nabi Nuh untuk <span class="hl">membangun sebuah bahtera besar!</span> ⛵`,tip:'💚',tiptext:'Berdoalah kepada Allah dengan sungguh-sungguh. Allah selalu mendengar! 🤲',bl:'#1E8449',br:'#0A4A25'},
+{cls:'n9',badge:'🔨 Hal 9/14',title:'Membangun Kapal Besar 🚢',sc:`<span class="fl" style="bottom:62px;left:8%;font-size:34px;--fd:3.2s;--fdl:0.2s">🪵</span><span class="fl" style="bottom:52px;right:8%;font-size:32px;--fd:3.5s;--fdl:0.5s">🔨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #38BDF8)">🚢</span>`,st:`Nabi Nuh membangun kapal di bawah <span class="hl">bimbingan langsung dari Allah</span>! 🤲<br><br>🌱 Menanam pohon selama <span class="hl">100 tahun</span><br>🔨 Membangun selama <span class="hl">40-100 tahun</span><br><br>Kapal dengan <span class="hl">3 tingkat</span>:<br>🐄 Bawah: hewan ternak & binatang buas<br>👥 Tengah: manusia<br>🐦 Atas: bangsa unggas`,tip:'🌊',tiptext:'Nabi Nuh bekerja keras mengikuti perintah Allah. Kita juga harus rajin bekerja! 💪',bl:'#92400E',br:'#5C2E00'},
+{cls:'n10',badge:'😂 Hal 10/14',title:'Diejek saat Membangun 😅',sc:`<span class="char" style="left:15%;font-size:56px;filter:grayscale(0.3)">😂</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 16px #38BDF8)">🚢</span><span class="char" style="right:15%;font-size:56px;filter:grayscale(0.3)">😂</span>`,st:`Membangun kapal di <span class="hl">tempat jauh dari laut</span>... 🏜️<br><br>Orang-orang kafir yang lewat selalu mengejek! 😂<br><br><em>"Hahahaha! Untuk apa kapal di daratan? Sudah gila kamu, Nuh!"</em><br><br>Tapi Nabi Nuh menjawab dengan tenang:<br><span class="hl">💙 "Kelak kalian yang akan merasakan azab yang menghinakan!"</span>`,tip:'🌟',tiptext:'Jangan takut diejek saat berbuat baik! Yang tahu kebenaran adalah Allah. Tetap percaya! 🤲',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'n11',badge:'🌊 Hal 11/14',title:'Banjir Dahsyat Datang! 🌧️',sc:`<span class="fl" style="top:8px;left:15%;font-size:34px;--fd:3s">🌧️</span><span class="fl" style="top:12px;right:15%;font-size:30px;--fd:3.5s;--fdl:0.5s">⛈️</span><span style="position:absolute;bottom:0;left:0;right:0;height:95px;background:linear-gradient(transparent,rgba(10,40,80,0.8))"></span><span class="fl" style="bottom:58px;left:50%;transform:translateX(-50%);font-size:58px;--fd:3s">🚢</span><span class="fl" style="bottom:18px;left:10%;font-size:26px;--fd:2.5s;--fdl:0.2s">🌊</span><span class="fl" style="bottom:13px;right:10%;font-size:26px;--fd:2.8s;--fdl:0.5s">🌊</span>`,st:`Tanda banjir datang dari <span class="hl">tannur — alat masak yang memancarkan air!</span> 😲<br><br>Langit menurunkan hujan deras! ⛈️<br>Bumi memancarkan mata air dari segala penjuru! 🌊<br><br>Air naik hingga <span class="hl">15-80 hasta di atas gunung tertinggi!</span> 😱<br><br>Nabi Nuh dan pengikutnya yang beriman — <span class="hl">sekitar 10-80 orang</span> — selamat berlayar! ⛵`,tip:'💙',tiptext:'Allah menyelamatkan orang-orang yang beriman. Selalu pegang erat iman kita! 🤲',bl:'#1565C0',br:'#0A2A5A'},
+{cls:'n12',badge:'😢 Hal 12/14',title:'Anak yang Membangkang 💔',sc:`<span class="fl" style="bottom:78px;right:15%;font-size:40px;--fd:3s;--fdl:0.3s">⛰️</span><span class="char" style="left:18%;font-size:65px;filter:drop-shadow(0 0 14px #38BDF8)">🧔</span><span class="fl" style="bottom:38px;left:42%;font-size:28px;--fd:2.5s">💔</span><span class="char" style="right:15%;font-size:60px;filter:grayscale(0.5)">🧑</span>`,st:`Nabi Nuh melihat anaknya (<span class="hl">Yam/Kan'an</span>) tidak naik kapal! 😢<br><br>Nabi Nuh berseru: <em>"Wahai anakku! Naiklah bersama kami!"</em> 🙏<br><br>Tapi anaknya berkata sombong: <em>"Aku akan berlindung di puncak gunung!"</em> 😤<br><br>Dan... ia pun <span class="hl">tenggelam di depan mata ayahnya sendiri</span>. 💔`,tip:'❤️',tiptext:'Ikutilah nasihat orang tua dan orang sholeh. Itu perlindungan terbaik! 🤲',bl:'#047857',br:'#064E3B'},
+{cls:'n13',badge:'⛵ Hal 13/14',title:'Berlabuh di Gunung Judi 🏔️',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌤️</span><span class="fl" style="top:16px;left:40%;font-size:24px;--fd:4.2s;--fdl:1s">🌈</span><span style="position:absolute;bottom:0;left:0;right:0;height:75px;background:linear-gradient(transparent,rgba(10,50,20,0.5))"></span><span class="fl" style="bottom:68px;left:50%;transform:translateX(-50%);font-size:55px;--fd:3s">⛵</span><span style="position:absolute;bottom:0;left:30%;font-size:52px">🏔️</span>`,st:`Setelah semua orang kafir binasa, Allah memerintahkan:<br><span class="hl">💙 "Wahai bumi! Telanlah airmu. Wahai langit! Berhentilah!"</span><br><br>Air pun surut... ☀️<br><br>Setelah berlayar selama <span class="hl">150 hari</span>, kapal berlabuh di <span class="hl">Gunung Judi</span>! 🏔️<br><br>Para penumpang yang beriman memulai kehidupan baru! 🌱`,tip:'🌈',tiptext:'Setelah kesulitan pasti ada kemudahan. Seperti setelah banjir datang pelangi! 🌈',bl:'#3F6212',br:'#1A3A0A'},
+{cls:'n14',badge:'📜 Hal 14/14',title:'Wasiat Nabi Nuh 🌊',sc:`<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:175px;background:linear-gradient(#38BDF8,rgba(56,189,248,0.1));opacity:0.6;border-radius:3px"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 20px #38BDF8)">🧔</span><span class="char" style="left:8%;font-size:44px;--fdl:0.3s">🧑</span><span class="char" style="right:8%;font-size:44px;--fdl:0.9s">🧑</span>`,st:`Sebelum wafat, Nabi Nuh berwasiat: 📜<br><br>🌟 <span class="hl">Amalkan Laa Ilaaha Illallah</span> setiap saat<br>💜 <span class="hl">Subhanallah wa bihamdihi</span><br>🚫 Jangan sekali-kali <span class="hl">berbuat syirik</span><br>😤 Jangan <span class="hl">sombong</span><br><br>Seluruh manusia kini berasal dari 3 anaknya:<br><span class="hl">🌍 Sam, Ham, dan Yafits</span>`,tip:'🌊',tiptext:'Kamu juga keturunan Nabi Nuh! Peganglah wasiatnya — selalu ingat Allah! 🤲',bl:'#0369A1',br:'#075985'},
+]},
+
+hud:{title:'Nabi Hud as.',color:'hud',accent:'#FB923C',pages:[
+{cover:1,cs:'hud-cs',cb:'hud-cb',sb:'hud-sb',em:'🧔',title:'Kisah Nabi Hud as.\nNabi untuk Kaum \'Ad',sub:'10 Halaman · Kisah Penuh Hikmah',desc:'Yuk kenali Nabi Hud, yang diutus kepada kaum \'Ad yang sangat kuat tapi sombong. Allah menurunkan angin dahsyat untuk mereka! 🌬️'},
+{cls:'h1',badge:'🌬️ Hal 1/10',title:'Silsilah & Kaum \'Ad 🏜️',sc:`<span class="fl" style="top:8px;left:14%;font-size:28px;--fd:3.5s">🌬️</span><span class="fl" style="top:12px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">🏜️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #FB923C)">🧔</span>`,st:`Nabi Hud adalah keturunan <span class="hl">Sam bin Nuh</span>. 📜<br><br>Beliau diutus kepada <span class="hl">kaum 'Ad</span> — bangsa Arab keturunan 'Ad bin Aush bin Sam bin Nuh. 🌍<br><br>Mereka tinggal di pegunungan <span class="hl">Yaman, antara Oman dan Hadramaut</span>. 🏜️<br><br>Kaum 'Ad terkenal membangun bangunan tinggi bertiang besar yang disebut <span class="hl">Iram</span>! 🏛️`,tip:'🧡',tiptext:'Nabi Hud adalah saudara sebangsa bagi kaum \'Ad. Allah mengutus orang yang dikenal oleh kaumnya! 🌟',bl:'#C2410C',br:'#7C2D12'},
+{cls:'h2',badge:'💪 Hal 2/10',title:'Kaum \'Ad yang Sombong 😤',sc:`<span class="fl" style="bottom:62px;left:8%;font-size:40px;--fd:3.2s;--fdl:0.2s">🏛️</span><span class="fl" style="bottom:58px;right:8%;font-size:38px;--fd:3.5s;--fdl:0.5s">🗿</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 16px #FB923C)">💪</span>`,st:`Allah menganugerahi kaum 'Ad <span class="hl">postur tubuh yang sangat kekar dan kuat!</span> 💪<br><br>Tapi kekuatan itu membuat mereka sombong...<br><em>"Siapa yang lebih kuat dari kami?!"</em> 😤<br><br>Mereka menyembah tiga berhala: <span class="hl">Shuda, Shamuda, dan Hira</span>. 🗿<br><br>Mereka adalah bangsa pertama yang menyembah berhala setelah banjir Nabi Nuh! ⚠️`,tip:'🔴',tiptext:'Kekuatan adalah titipan Allah yang tidak boleh disombongkan! Selalu bersyukur ya. 🤲',bl:'#92400E',br:'#5C2E00'},
+{cls:'h3',badge:'📣 Hal 3/10',title:'Dakwah Nabi Hud 🌟',sc:`<span class="fl" style="top:10px;left:40%;font-size:34px;--fd:3.8s">✨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FB923C)">📣</span>`,st:`Nabi Hud berdakwah kepada kaumnya dengan <span class="hl">tutur kata yang halus namun tegas</span>. 🌟<br><br>Beliau berkata: <em>"Wahai kaumku! Sembahlah Allah saja! Tinggalkan berhala-berhala itu!"</em><br><br>Nabi Hud mengingatkan tentang azab yang bisa datang jika mereka terus membangkang...<br><br>Tapi para pemuka kaum menolak dengan alasan <span class="hl">ingin menjaga tradisi nenek moyang</span>. 😒`,tip:'💛',tiptext:'Menjaga tradisi yang baik itu benar. Tapi jangan sampai tradisi menghalangi kita dari kebenaran! 🌟',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'h4',badge:'😤 Hal 4/10',title:'Kaum \'Ad Menolak 😤',sc:`<span class="char" style="left:15%;font-size:58px;filter:grayscale(0.3)">😤</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 16px #FB923C)">🧔</span><span class="char" style="right:15%;font-size:58px;filter:grayscale(0.3)">😤</span>`,st:`Kaum 'Ad menuduh Nabi Hud:<br><em>"Kamu berbohong!"</em> 😤<br><em>"Kamu kurang akal — pasti terkena kutukan berhala kami!"</em> 😤<br><br>Nabi Hud menjawab dengan sabar:<br><span class="hl">💙 "Aku bersaksi kepada Allah bahwa aku berlepas diri dari berhala-berhala itu!"</span><br><br>Mereka bahkan <span class="hl">menantang Nabi Hud untuk mendatangkan azab</span>!`,tip:'💪',tiptext:'Nabi Hud menghadapi ejekan dengan sabar. Kita juga harus sabar menghadapi kesulitan! 🌟',bl:'#B45309',br:'#7A3B00'},
+{cls:'h5',badge:'☁️ Hal 5/10',title:'Kekeringan & Tiga Awan ☁️',sc:`<span class="fl" style="top:10px;left:15%;font-size:32px;--fd:3.5s">⬜</span><span class="fl" style="top:8px;left:42%;font-size:36px;--fd:3.8s;--fdl:0.5s">🟥</span><span class="fl" style="top:12px;right:12%;font-size:40px;--fd:4s;--fdl:1s">⬛</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.5)">😰</span>`,st:`Allah menguji mereka dengan <span class="hl">kekeringan panjang</span>! 🏜️<br><br>Ladang kering, ternak mati, mereka kelaparan... 😰<br><br>Lalu muncul tiga awan: <span class="hl">putih, merah, dan hitam</span>. ☁️<br><br>Dengan gembira kaum 'Ad memilih <span class="hl">awan hitam</span> karena dikira akan membawa banyak hujan! 😊<br><br>Ternyata... itu bukan awan hujan! 😱`,tip:'🌟',tiptext:'Jangan terburu-buru memilih sesuatu. Berdoalah dulu agar Allah beri petunjuk yang benar! 🤲',bl:'#166534',br:'#14532D'},
+{cls:'h6',badge:'🌬️ Hal 6/10',title:'Angin Azab yang Dahsyat! 💨',sc:`<span class="fl" style="top:8px;left:10%;font-size:36px;--fd:2.5s">💨</span><span class="fl" style="top:12px;right:10%;font-size:38px;--fd:2.8s;--fdl:0.3s">💨</span><span class="fl" style="top:5px;left:38%;font-size:40px;--fd:2.3s;--fdl:0.5s">🌬️</span><span class="fl" style="bottom:48px;left:8%;font-size:34px;--fd:3s;--fdl:0.2s">🏛️</span><span class="fl" style="bottom:42px;right:8%;font-size:34px;--fd:3.2s;--fdl:0.5s">🏚️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 16px #FB923C)">🧔</span>`,st:`Awan hitam itu membawa <span class="hl">angin yang maha dahsyat dan sangat dingin!</span> 🌬️<br><br>Angin itu mengejar mereka hingga ke dalam gua dan istana! 😱<br><br>Selama <span class="hl">tujuh malam delapan hari</span> angin itu terus bertiup...<br><br>Kaum 'Ad mati bergelimpangan seperti <span class="hl">pohon kurma yang tumbang!</span> 🌴<br><br>Hanya Nabi Hud dan orang beriman yang selamat! ✨`,tip:'🔴',tiptext:'Azab Allah itu nyata! Janji Allah selalu terwujud. Makanya kita harus taat. 🤲',bl:'#C2410C',br:'#7C2D12'},
+{cls:'h7',badge:'🤲 Hal 7/10',title:'Nabi Hud & Orang Beriman 🌟',sc:`<span class="fl" style="top:8px;left:14%;font-size:28px;--fd:3.8s">✨</span><span class="fl" style="top:12px;right:14%;font-size:24px;--fd:4.2s;--fdl:0.5s">🌟</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 22px #FB923C)">🤲</span><span class="char" style="left:8%;font-size:44px;--fdl:0.3s">😊</span><span class="char" style="right:8%;font-size:44px;--fdl:0.6s">😊</span>`,st:`Saat angin azab bertiup dahsyat...<br><br>Nabi Hud dan para pengikut yang beriman berada di tempat yang aman! 🤲<br><br>Menurut riwayat, mereka <span class="hl">hanya merasakan angin segar dan nyaman</span> — tidak terkena azab sama sekali! ✨<br><br>Allah selalu melindungi hamba-hamba-Nya yang beriman dan taat. <span class="hl">💛 Subhanallah!</span>`,tip:'💛',tiptext:'Allah selalu melindungi orang yang beriman. Pegang erat iman kita ya! 🛡️',bl:'#854D0E',br:'#713F12'},
+{cls:'h8',badge:'⚠️ Hal 8/10',title:'Kebinasaan Total Kaum \'Ad 😔',sc:`<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">💨</span><span class="fl" style="top:14px;right:16%;font-size:26px;--fd:4s;--fdl:0.5s">🌬️</span><span style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#600800,#3A0500)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:70px;filter:grayscale(0.8) brightness(0.5)">😱</span>`,st:`Azab angin selama <span class="hl">tujuh malam delapan hari</span> itu membinasakan <span class="hl">seluruh kaum 'Ad</span>! 😔<br><br>Bangunan-bangunan megah mereka hancur lebur. 🏚️<br><br>Tidak ada yang tersisa kecuali bekas-bekas tempat tinggal mereka...<br><br><em>"Demikianlah Kami memberi balasan kepada kaum yang berdosa."</em><br><span class="hl">⚠️ (QS. Al-Ahqaf: 25)</span>`,tip:'💜',tiptext:'Kekuatan dan kekayaan tidak berguna jika tidak disertai ketaatan kepada Allah. 🌟',bl:'#B91C1C',br:'#7F1D1D'},
+{cls:'h9',badge:'🌿 Hal 9/10',title:'Hijrah ke Hadramaut 🌿',sc:`<span class="fl" style="top:10px;left:14%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="top:14px;right:16%;font-size:24px;--fd:4.2s;--fdl:0.5s">🌤️</span><span style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#143000,#0A1800)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FB923C)">🧔</span><span class="char" style="left:8%;font-size:44px;--fdl:0.3s">😊</span><span class="char" style="right:8%;font-size:44px;--fdl:0.6s">😊</span>`,st:`Setelah azab reda, Nabi Hud dan orang-orang beriman <span class="hl">pindah ke Hadramaut</span>! 🌿<br><br>Mereka memulai kehidupan baru yang damai dan penuh berkah. ☀️<br><br>Allah telah menyelamatkan mereka sesuai firman-Nya:<br><span class="hl">💚 "Kami selamatkan Hud dan orang-orang yang bersamanya dengan rahmat yang besar." (QS. Al-A'raf: 72)</span>`,tip:'💚',tiptext:'Bersama Allah, selalu ada jalan keluar! Allah tidak akan meninggalkan hamba-Nya yang beriman. 🌟',bl:'#9A3412',br:'#7C2D12'},
+{cls:'h10',badge:'📖 Hal 10/10',title:'Pelajaran dari Kisah Nabi Hud 🌬️',sc:`<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:10px;left:36%;font-size:36px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,146,60,0.28),transparent)"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FB923C)">🧔</span>`,st:`Dari kisah Nabi Hud, kita belajar! 📚<br><br>💪 <span class="hl">Jangan sombong</span> — kekuatan adalah titipan Allah<br>🙏 <span class="hl">Ikuti Rasul</span> — jangan tolak kebenaran karena tradisi<br>🌬️ <span class="hl">Azab Allah nyata</span> — setiap janji-Nya pasti terwujud<br>💚 <span class="hl">Iman itu perlindungan</span> — Allah selalu jaga orang beriman<br><br>Semoga kita selalu taat kepada Allah! 🤲✨`,tip:'🧡',tiptext:'Kisah Nabi Hud mengajarkan bahwa sombong dan menolak kebenaran hanya membawa bencana. 🌟',bl:'#3F6212',br:'#1A3A0A'},
+]},
+
+shaleh:{title:'Nabi Shaleh as.',color:'shaleh',accent:'#4ADE80',pages:[
+{cover:1,cs:'shaleh-cs',cb:'shaleh-cb',sb:'shaleh-sb',em:'🐪',title:'Kisah Nabi Shaleh as.\nMukjizat Unta dari Batu',sub:'12 Halaman · Kisah Luar Biasa',desc:'Yuk kenali Nabi Shaleh yang diutus kepada kaum Tsamud! Allah mengeluarkan unta ajaib dari sebuah batu besar. 🐪⛰️'},
+{cls:'s1',badge:'🐪 Hal 1/12',title:'Silsilah & Kaum Tsamud ⛰️',sc:`<span class="fl" style="top:8px;left:14%;font-size:28px;--fd:3.5s">⛰️</span><span class="fl" style="top:12px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">🌿</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #4ADE80)">🧔</span>`,st:`Nabi Shaleh diutus kepada <span class="hl">bangsa Tsamud</span>. 📜<br><br>Silsilahnya bersambung hingga: <span class="hl">Tsamud bin Atsir bin Iram bin Sam bin Nuh</span>. 🌳<br><br>Mereka tinggal di daerah <span class="hl">Al-Hijr</span> (antara Hijaz dan Tabuk — kini dikenal sebagai Madain Shaleh). 🏔️<br><br>Kaum Tsamud adalah kaum pengganti setelah bangsa 'Ad binasa! 🌍`,tip:'💚',tiptext:'Kaum Tsamud seharusnya belajar dari kehancuran kaum \'Ad. Kita harus belajar dari sejarah! 📖',bl:'#166534',br:'#14532D'},
+{cls:'s2',badge:'🏛️ Hal 2/12',title:'Kaum Tsamud yang Ahli 🔨',sc:`<span class="fl" style="bottom:60px;left:8%;font-size:42px;--fd:3.2s;--fdl:0.2s">🏔️</span><span class="fl" style="bottom:55px;right:8%;font-size:38px;--fd:3.5s;--fdl:0.5s">🏰</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #4ADE80)">🔨</span>`,st:`Kaum Tsamud adalah arsitek yang sangat mahir! 🔨<br><br>Mereka membangun <span class="hl">istana di dataran yang luas</span>. 🏰<br><br>Dan yang lebih menakjubkan — mereka <span class="hl">memahat gunung-gunung besar untuk dijadikan rumah!</span> 🏔️<br><br>Nabi Shaleh mengingatkan: <em>"Ingatlah kehancuran kaum 'Ad! Jangan ulangi kesombongan mereka!"</em> ⚠️`,tip:'💛',tiptext:'Kehebatan dan kepandaian harus digunakan untuk kebaikan, bukan kesombongan! 🌟',bl:'#92400E',br:'#5C2E00'},
+{cls:'s3',badge:'📣 Hal 3/12',title:'Dakwah Nabi Shaleh 🌟',sc:`<span class="fl" style="top:10px;left:40%;font-size:34px;--fd:3.8s">✨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #4ADE80)">📣</span>`,st:`Nabi Shaleh berdakwah dengan <span class="hl">lemah lembut dan penuh kasih sayang</span>. 🌟<br><br><em>"Wahai kaumku! Sembahlah Allah! Tidak ada tuhan selain Dia!"</em><br><br>Beliau mengingatkan mereka tentang nikmat Allah dan bahaya kesesatan. ⚠️<br><br>Tapi sebagian besar kaum Tsamud menolak dan <span class="hl">menganggap Nabi Shaleh terkena sihir!</span> 😤`,tip:'💚',tiptext:'Berdakwah dengan lemah lembut adalah cara terbaik. Nabi Shaleh selalu bersikap baik! 🌟',bl:'#1E8449',br:'#0A4A25'},
+{cls:'s4',badge:'🪨 Hal 4/12',title:'Tantangan Mukjizat 🪨',sc:`<span class="fl" style="bottom:60px;left:50%;transform:translateX(-50%);font-size:65px;--fd:3.8s">🪨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #4ADE80)">🧔</span><span class="char" style="left:8%;font-size:52px;filter:grayscale(0.3)">😤</span><span class="char" style="right:8%;font-size:52px;filter:grayscale(0.3)">😤</span>`,st:`Kaum Tsamud yang membangkang menantang:<br><br><em>"Kalau kamu benar-benar Nabi... keluarkan seekor unta betina yang hamil dari <span class="hl">batu besar</span> itu!"</em> 🪨<br><br>Mereka memberikan ciri-ciri yang sangat detail.<br><br>Nabi Shaleh pun berdoa kepada Allah... 🤲<br><br>Dan keajaiban pun terjadi! 😲`,tip:'🌟',tiptext:'Mukjizat adalah bukti kekuasaan Allah. Allah bisa melakukan apa saja yang Dia kehendaki! ✨',bl:'#92400E',br:'#7A3B00'},
+{cls:'s5',badge:'🐪 Hal 5/12',title:'Unta Allah Keluar dari Batu! 🌟',sc:`<span class="fl" style="bottom:55px;left:10%;font-size:40px;--fd:3.5s;--fdl:0.2s">🪨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:85px;filter:drop-shadow(0 0 25px #4ADE80)">🐪</span><span class="fl" style="top:10px;left:40%;font-size:40px;--fd:3.8s">✨</span>`,st:`Batu besar itu <span class="hl">terbelah</span>... dan keluarlah seekor unta betina besar yang sedang hamil! 🐪✨<br><br>Persis sesuai permintaan mereka! 😲<br><br>Nabi Shaleh berkata: <span class="hl">💚 "Inilah Unta Allah! Biarkanlah ia makan dan minum di bumi Allah. Jangan ganggu!"</span><br><br>Aturan: satu hari air untuk unta, keesokan harinya untuk kaum Tsamud. 💧`,tip:'🌟',tiptext:'Subhanallah! Allah bisa mengeluarkan unta dari batu! Tidak ada yang mustahil bagi Allah! ✨',bl:'#047857',br:'#064E3B'},
+{cls:'s6',badge:'😤 Hal 6/12',title:'Kaum Tsamud Merasa Terganggu 😤',sc:`<span class="fl" style="bottom:60px;left:20%;font-size:55px;--fd:3.5s">🐪</span><span class="fl" style="bottom:55px;right:8%;font-size:36px;--fd:3.8s;--fdl:0.5s">💧</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.3)">😤</span>`,st:`Para tokoh kaum Tsamud mulai bersekongkol... 😈<br><br><em>"Unta itu meminum TERLALU BANYAK air kita!"</em> 😤<br><em>"Kita tidak bisa pakai air sesuka hati lagi!"</em><br><br>Mereka berencana untuk <span class="hl">membunuh Unta Allah</span> agar bisa bebas menggunakan air kapan saja! 😔<br><br>Padahal itu adalah mukjizat Allah! ⚠️`,tip:'💙',tiptext:'Jangan tamak dan egois! Berbagi dengan ikhlas adalah sifat yang mulia. 🌟',bl:'#C2410C',br:'#7C2D12'},
+{cls:'s7',badge:'😢 Hal 7/12',title:'Unta Allah Dibunuh! 😢',sc:`<span class="fl" style="top:12px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span class="fl" style="bottom:50px;left:50%;transform:translateX(-50%);font-size:60px;filter:grayscale(0.8);--fd:3s">🐪</span><span class="fl" style="bottom:28px;left:42%;font-size:28px;--fd:2.8s">💔</span>`,st:`Mereka akhirnya <span class="hl">menyembelih Unta Allah!</span> 😢<br><br>Lalu dengan angkuh mereka menantang Nabi Shaleh:<br><em>"Datangkan saja azab yang kamu ancamkan itu jika kamu benar-benar Rasul!"</em> 😤<br><br>Nabi Shaleh sangat bersedih... dan memberitahu:<br><span class="hl">⚠️ "Nikmati hidupmu selama 3 hari lagi. Setelah itu azab Allah pasti datang!"</span>`,tip:'❤️',tiptext:'Melanggar larangan Allah membawa akibat yang buruk. Kita harus selalu patuh! 🤲',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'s8',badge:'🌈 Hal 8/12',title:'Tanda-Tanda Azab 🌈',sc:`<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:3.2s">🟨</span><span class="fl" style="top:8px;left:42%;font-size:36px;--fd:3.5s;--fdl:0.5s">🟥</span><span class="fl" style="top:8px;right:12%;font-size:36px;--fd:3.8s;--fdl:1s">⬛</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #4ADE80)">🧔</span>`,st:`Nabi Shaleh memberitahu tanda-tandanya: 📜<br><br>Hari ke-1: Wajah mereka akan <span class="hl">menguning 🟨</span><br>Hari ke-2: Wajah mereka akan <span class="hl">memerah 🟥</span><br>Hari ke-3: Wajah mereka akan <span class="hl">menghitam ⬛</span><br><br>Dan hari ke-4... <span class="hl">⚠️ azab Allah yang dahsyat akan datang!</span><br><br>Tapi mereka masih tidak mau bertaubat! 😔`,tip:'💛',tiptext:'Allah selalu memberi peringatan sebelum azab. Itu tanda kasih sayang Allah kepada hamba-Nya! 🤲',bl:'#3F6212',br:'#2D4A0A'},
+{cls:'s9',badge:'🌙 Hal 9/12',title:'Rencana Pembunuhan Nabi 😱',sc:`<span class="fl" style="top:10px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span class="fl" style="top:15px;right:16%;font-size:22px;--fd:4s;--fdl:0.5s">🌙</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #4ADE80)">🧔</span><span class="fl" style="bottom:38px;left:42%;font-size:28px;--fd:2.8s">🛡️</span>`,st:`Di malam hari, para penjahat itu berencana:<br><em>"Mari kita bunuh Nabi Shaleh dan keluarganya secara diam-diam!"</em> 😈<br><br>Tapi Allah menggagalkan rencana jahat itu! 🛡️<br><br>Allah mengirimkan <span class="hl">batu yang membinasakan para pelaku pembunuhan itu lebih dahulu!</span> 😲<br><br><span class="hl">💚 Rencana jahat orang kafir tidak bisa mengalahkan perlindungan Allah!</span>`,tip:'💚',tiptext:'Allah selalu melindungi hamba-Nya yang beriman dari kejahatan orang-orang jahat! 🛡️',bl:'#854D0E',br:'#713F12'},
+{cls:'s10',badge:'⚡ Hal 10/12',title:'Azab Suara Dahsyat! ⚡',sc:`<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.8s">⚡</span><span class="fl" style="top:10px;right:14%;font-size:34px;--fd:3s;--fdl:0.3s">⚡</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.5s;--fdl:0.5s">💥</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.8) brightness(0.4)">😱</span>`,st:`Pada waktu subuh setelah hari ketiga...<br><br><span class="hl">⚡ Sebuah suara keras yang mengguntur (shaihah) menggelegar!</span><br><br>Disertai gempa bumi yang dahsyat! 😱<br><br>Seluruh kaum Tsamud <span class="hl">mati bergelimpangan di rumah mereka masing-masing</span>...<br><br>Seolah-olah mereka tidak pernah tinggal di sana. 😔<br><span class="hl">⚠️ (QS. Hud: 67-68)</span>`,tip:'💜',tiptext:'Azab Allah itu nyata dan pasti datang bagi yang terus-menerus membangkang. 🤲',bl:'#B91C1C',br:'#7F1D1D'},
+{cls:'s11',badge:'🌿 Hal 11/12',title:'Nabi Shaleh Selamat ✨',sc:`<span class="fl" style="top:8px;left:14%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="top:12px;right:16%;font-size:24px;--fd:4.2s;--fdl:0.5s">🌤️</span><span style="position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(#143000,#0A1800)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #4ADE80)">🧔</span><span class="char" style="left:8%;font-size:44px;--fdl:0.3s">😊</span><span class="char" style="right:8%;font-size:44px;--fdl:0.6s">😊</span>`,st:`Allah menyelamatkan Nabi Shaleh dan para pengikutnya yang bertakwa! ✨<br><br>Setelah azab reda, Nabi Shaleh dan orang-orang beriman meninggalkan daerah itu.<br><br>Beliau pindah ke <span class="hl">tanah Haram (Makkah)</span> dan menghabiskan sisa hidupnya di sana. 🕌<br><br><span class="hl">💚 "Allah menyelamatkan orang-orang yang bertakwa." (QS. Hud: 66)</span>`,tip:'💚',tiptext:'Allah tidak pernah meninggalkan hamba-Nya yang beriman dan bertakwa! 🌟',bl:'#9A3412',br:'#7C2D12'},
+{cls:'s12',badge:'📖 Hal 12/12',title:'Pelajaran dari Nabi Shaleh 🐪',sc:`<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:36px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(74,222,128,0.25),transparent)"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #4ADE80)">🐪</span>`,st:`Dari kisah Nabi Shaleh, kita belajar! 📚<br><br>🐪 <span class="hl">Jangan remehkan mukjizat</span> — itu tanda kekuasaan Allah<br>💧 <span class="hl">Jangan tamak</span> — berbagi itu berkah<br>🙏 <span class="hl">Taat pada larangan Allah</span> — melanggar itu berbahaya<br>💚 <span class="hl">Iman adalah perlindungan</span> — Allah selalu jaga kita<br><br>Semoga kita selalu taat kepada Allah! 🤲✨`,tip:'🌿',tiptext:'Kisah Nabi Shaleh mengajarkan bahwa mukjizat adalah bukti kasih sayang Allah! ❤️',bl:'#1E8449',br:'#0A4A25'},
+]},
+
+ibrahim:{title:'Nabi Ibrahim as.',color:'ibrahim',accent:'#FBBF24',pages:[
+{cover:1,cs:'ibrahim-cs',cb:'ibrahim-cb',sb:'ibrahim-sb',em:'👴',title:'Kisah Nabi Ibrahim as.\nBapak Para Nabi',sub:'10 Halaman · Kisah Penuh Keberanian',desc:'Yuk kenali Nabi Ibrahim, Bapak para Nabi dan kekasih Allah! Beliau tidak takut dibakar api karena imannya yang sangat kuat. 🔥'},
+{cls:'ib1',badge:'🌟 Hal 1/10',title:'Siapa Nabi Ibrahim? 🌟',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">⭐</span><span class="fl" style="top:14px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FBBF24)">👴</span>`,st:`Nabi Ibrahim adalah salah satu nabi yang paling dicintai Allah! 🌟<br><br>Ia digelar <span class="hl">Khalilullah</span> — kekasih Allah yang sangat istimewa. 💛<br><br>Beliau juga dikenal sebagai <span class="hl">Bapak para Nabi</span> karena dari keturunannya lahir banyak nabi besar!<br><br>Antara lain: Nabi Ishaq, Nabi Yaqub, Nabi Yusuf, dan Nabi Muhammad SAW! 🤲`,tip:'💛',tiptext:'Nabi Ibrahim adalah kekasih Allah! Kita juga bisa menjadi orang yang Allah cintai dengan selalu taat. 🌟',bl:'#B45309',br:'#7A3B00'},
+{cls:'ib2',badge:'🤔 Hal 2/10',title:'Ibrahim Mencari Tuhan 🌙',sc:`<span class="fl" style="top:10px;left:15%;font-size:36px;--fd:3.5s">🌙</span><span class="fl" style="top:8px;left:45%;font-size:42px;--fd:4s;--fdl:0.5s">⭐</span><span class="fl" style="top:12px;right:12%;font-size:38px;--fd:3.8s;--fdl:1s">☀️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #FBBF24)">🤔</span>`,st:`Sejak kecil, Ibrahim bertanya-tanya... <em>"Siapakah Tuhan yang sesungguhnya?"</em> 🤔<br><br>Ia melihat bintang: <em>"Ini Tuhanku?"</em> Tapi bintang terbenam... ⭐<br>Ia melihat bulan: <em>"Ini Tuhanku?"</em> Tapi bulan terbenam... 🌙<br>Ia melihat matahari: <em>"Ini Tuhanku?"</em> Tapi matahari juga terbenam! ☀️<br><br>Ibrahim berkata: <span class="hl">Aku menghadapkan wajahku kepada Allah yang menciptakan langit dan bumi!</span> 🤲`,tip:'💡',tiptext:'Ibrahim berpikir dengan akal yang Allah berikan. Kita juga harus mau berpikir dan bertanya! 🌟',bl:'#92400E',br:'#5C2E00'},
+{cls:'ib3',badge:'🪓 Hal 3/10',title:'Ibrahim Hancurkan Berhala! 🪓',sc:`<span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s;--fdl:0.2s">🗿</span><span class="fl" style="bottom:58px;right:8%;font-size:34px;--fd:3.5s;--fdl:0.5s">🗿</span><span class="fl" style="bottom:68px;left:44%;font-size:42px;filter:grayscale(0.8);--fd:3.8s">🗿</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FBBF24)">🧔</span>`,st:`Kaum Ibrahim menyembah berhala... Ibrahim sangat sedih! 😔<br><br>Saat semua orang pergi ke pesta, Ibrahim masuk ke kuil dan <span class="hl">menghancurkan semua berhala!</span> 🪓<br><br>Ia menyisakan hanya berhala yang paling besar, lalu menggantungkan kapak di lehernya.<br><br>Ketika ditanya, Ibrahim berkata: <span class="hl">Coba tanya saja kepada berhala yang besar itu!</span> 😏`,tip:'💪',tiptext:'Ibrahim berani menentang kebatilan! Kita juga harus berani berkata benar meski sulit. 🌟',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'ib4',badge:'🔥 Hal 4/10',title:'Dibakar Hidup-Hidup! 🔥',sc:`<span class="fl" style="bottom:46px;left:8%;font-size:48px;--fd:2.5s">🔥</span><span class="fl" style="bottom:28px;left:22%;font-size:36px;--fd:2.8s;--fdl:0.3s">🔥</span><span class="fl" style="bottom:52px;right:8%;font-size:42px;--fd:2.6s;--fdl:0.2s">🔥</span><span class="fl" style="bottom:30px;right:22%;font-size:34px;--fd:3s;--fdl:0.5s">🔥</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 22px #FBBF24)">🧔</span>`,st:`Raja Namrud sangat marah kepada Ibrahim!<br><br>Mereka memutuskan untuk <span class="hl">membakar Ibrahim hidup-hidup</span> di api yang sangat besar! 🔥<br><br>Orang-orang dari seluruh penjuru datang menyaksikan...<br><br>Tapi Ibrahim tetap tenang dan berkata: <span class="hl">Cukuplah Allah sebagai pelindung kami!</span> 🤲`,tip:'🔥',tiptext:'Ibrahim tidak takut karena ia percaya kepada Allah. Percayalah kepada Allah di saat sulit! 🌟',bl:'#C2410C',br:'#7C2D12'},
+{cls:'ib5',badge:'❄️ Hal 5/10',title:'Api Menjadi Dingin! ❄️',sc:`<span class="fl" style="bottom:46px;left:8%;font-size:48px;--fd:3.5s;opacity:0.3">🔥</span><span class="fl" style="bottom:28px;right:8%;font-size:42px;--fd:3.8s;--fdl:0.3s;opacity:0.3">🔥</span><span class="fl" style="top:15px;left:40%;font-size:40px;--fd:3s">✨</span><span class="fl" style="top:12px;left:20%;font-size:32px;--fd:3.5s;--fdl:0.5s">🌸</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 25px gold)">🧔</span>`,st:`Allah berfirman: <span class="hl">Wahai api! Jadilah dingin dan selamat bagi Ibrahim!</span> ❄️<br><br>Subhanallah! Api yang sangat besar itu tiba-tiba menjadi <span class="hl">dingin dan tidak membakar Ibrahim!</span> 😲<br><br>Ibrahim keluar dalam keadaan <span class="hl">selamat tanpa luka sedikit pun!</span> ✨<br><br>Raja Namrud dan semua orang terpana menyaksikannya! 😱`,tip:'✨',tiptext:'Allah berkuasa atas segalanya! Bahkan api pun taat kepada perintah Allah. Subhanallah! 🌟',bl:'#1E8449',br:'#0A4A25'},
+{cls:'ib6',badge:'🏜️ Hal 6/10',title:'Ibrahim dan Ismail di Makkah 🕌',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="char" style="left:25%;font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="fl" style="bottom:55px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="char" style="right:22%;font-size:62px;filter:drop-shadow(0 0 14px gold)">👶</span>`,st:`Allah memerintahkan Ibrahim membawa istri dan bayinya, Ismail, ke lembah tandus — yang kini menjadi <span class="hl">kota Makkah!</span> 🕌<br><br>Ibrahim meninggalkan mereka dengan bekal yang sedikit... 😔<br><br>Istri Ibrahim, Hajar, bertanya: <em>"Apakah ini perintah Allah?"</em><br>Ibrahim mengangguk.<br>Hajar berkata: <span class="hl">Kalau begitu, Allah tidak akan menyia-nyiakan kami!</span> 💛`,tip:'💛',tiptext:'Hajar percaya kepada Allah sepenuhnya. Kita juga harus percaya bahwa Allah selalu menjaga kita! 🌟',bl:'#5B21B6',br:'#3B1F6E'},
+{cls:'ib7',badge:'💧 Hal 7/10',title:'Kisah Air Zamzam 💧',sc:`<span class="fl" style="top:10px;left:15%;font-size:32px;--fd:3.5s">🌵</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="char" style="left:32%;font-size:65px;filter:drop-shadow(0 0 16px gold)">👩</span><span class="fl" style="bottom:65px;right:25%;font-size:40px;--fd:3.5s">👶</span><span class="fl" style="bottom:20px;left:58%;font-size:34px;--fd:3s">💧</span>`,st:`Bekal Hajar dan Ismail habis... Ismail kehausan dan menangis! 😢<br><br>Hajar berlari-lari antara bukit <span class="hl">Safa dan Marwa</span> sebanyak tujuh kali mencari air...<br><br>Tiba-tiba dari tanah di bawah kaki Ismail <span class="hl">memancar air yang sangat jernih!</span> 💧<br><br>Itulah <span class="hl">Sumur Zamzam</span> yang airnya masih ada hingga hari ini dan bisa kita minum saat ibadah haji! 🌟`,tip:'💧',tiptext:'Air Zamzam adalah mukjizat Allah! Sampai sekarang jutaan orang minum air Zamzam. Subhanallah! 🌟',bl:'#047857',br:'#064E3B'},
+{cls:'ib8',badge:'🐑 Hal 8/10',title:'Ujian Terbesar — Ismail! 🐑',sc:`<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">🌙</span><span class="char" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="fl" style="bottom:48px;left:44%;font-size:32px;--fd:2.8s">❤️</span><span class="char" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">🧑</span>`,st:`Allah memberikan ujian terbesar kepada Ibrahim!<br><br>Dalam mimpi, Ibrahim diperintahkan untuk <span class="hl">menyembelih putranya, Ismail!</span> 😱<br><br>Ibrahim menceritakannya kepada Ismail...<br><br>Ismail berkata dengan ikhlas: <span class="hl">Wahai Ayah! Laksanakanlah perintah Allah. Insya Allah aku akan bersabar!</span> 💛<br><br>Subhanallah! Betapa mulianya keduanya! 🤲`,tip:'💛',tiptext:'Ibrahim dan Ismail sama-sama taat kepada Allah. Itulah cinta yang sesungguhnya! 🌟',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'ib9',badge:'🎉 Hal 9/10',title:'Allah Ganti dengan Domba! 🎉',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="fl" style="bottom:62px;right:10%;font-size:52px;--fd:3.5s">🐑</span><span class="char" style="left:20%;font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">✨</span>`,st:`Ketika Ibrahim bersiap melaksanakan perintah Allah...<br><br>Allah menyeru: <span class="hl">Wahai Ibrahim! Kamu telah membenarkan mimpi itu!</span> ✨<br><br>Dan Allah menggantikan Ismail dengan <span class="hl">seekor domba yang besar</span> untuk disembelih! 🐑<br><br>Allah hanya ingin menguji keimanan Ibrahim dan Ismail!<br><br>Inilah asal muasal ibadah <span class="hl">Qurban</span> setiap Idul Adha! 🌟`,tip:'🌟',tiptext:'Dari kisah ini lahirlah ibadah Qurban! Setiap Idul Adha kita mengingat pengorbanan Ibrahim. 🐑',bl:'#1E8449',br:'#0A4A25'},
+{cls:'ib10',badge:'🕌 Hal 10/10',title:'Membangun Kabah! 🕌',sc:`<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:55px;--fd:3.5s">🕌</span><span class="char" style="left:18%;font-size:65px;filter:drop-shadow(0 0 18px #FBBF24)">👴</span><span class="char" style="right:18%;font-size:60px;filter:drop-shadow(0 0 14px gold)">🧑</span>`,st:`Ibrahim dan Ismail mendapat perintah mulia: <span class="hl">Bangunlah Kabah untuk tempat ibadah manusia!</span> 🕌<br><br>Ayah dan anak itu pun bersama-sama membangun Kabah batu demi batu. 🧱<br><br>Sambil membangun mereka berdoa: <span class="hl">Ya Tuhan kami, terimalah amalan kami!</span> 🤲<br><br>Kabah yang mereka bangun itulah <span class="hl">kiblat umat Islam di seluruh dunia</span> hingga hari ini! 🌍`,tip:'🕌',tiptext:'Setiap kali kita sholat menghadap kiblat, kita menghadap ke arah Kabah yang dibangun Nabi Ibrahim! 🌟',bl:'#3730A3',br:'#1A1A6E'},
+]},
+
+luth:{title:'Nabi Luth as.',color:'luth',accent:'#818CF8',pages:[
+{cover:1,cs:'luth-cs',cb:'luth-cb',sb:'luth-sb',em:'🧔',title:'Kisah Nabi Luth as.\nNabi yang Diselamatkan Allah',sub:'8 Halaman · Kisah Penuh Pelajaran',desc:'Yuk kenali Nabi Luth, keponakan Nabi Ibrahim! Beliau diselamatkan Allah saat kota kaum yang sangat jahat dihancurkan. 💫'},
+{cls:'l1',badge:'💫 Hal 1/8',title:'Siapa Nabi Luth? 👤',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:14px;left:38%;font-size:24px;--fd:3.5s;--fdl:0.5s">🌟</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 18px #818CF8)">🧔</span>`,st:`Nabi Luth adalah <span class="hl">keponakan Nabi Ibrahim</span>. 📜<br><br>Beliau hidup sezaman dengan Nabi Ibrahim dan sangat dekat dengannya. 💙<br><br>Nabi Luth <span class="hl">beriman dan mengikuti ajaran Nabi Ibrahim</span> sejak awal.<br><br>Allah kemudian mengutus Nabi Luth sebagai nabi untuk kaum yang tinggal di kota <span class="hl">Sodom</span>. 🏙️`,tip:'💙',tiptext:'Nabi Luth belajar dari pamannya Nabi Ibrahim. Penting belajar dari orang yang baik dan benar! 🌟',bl:'#3730A3',br:'#1E1E6E'},
+{cls:'l2',badge:'😔 Hal 2/8',title:'Kaum yang Sangat Jahat 😔',sc:`<span class="fl" style="top:10px;left:18%;font-size:28px;--fd:3.5s">🌑</span><span class="fl" style="top:14px;right:16%;font-size:24px;--fd:4s;--fdl:0.5s">⛈️</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 16px #818CF8)">🧔</span><span class="char" style="left:10%;font-size:55px;filter:grayscale(0.5)">😤</span><span class="char" style="right:10%;font-size:55px;filter:grayscale(0.5)">😤</span>`,st:`Kaum Sodom adalah kaum yang sangat jahat. 😔<br><br>Mereka melakukan perbuatan buruk yang belum pernah dilakukan oleh manusia manapun sebelumnya.<br><br>Mereka juga suka <span class="hl">merampok dan berbuat jahat kepada para tamu</span>. 😤<br><br>Nabi Luth berdakwah dengan sabar kepada mereka selama bertahun-tahun...<br><br>Tapi mereka selalu menolak! 😢`,tip:'❤️',tiptext:'Nabi Luth tetap sabar berdakwah meski kaumnya sangat jahat. Kesabaran adalah kunci! 🌟',bl:'#92400E',br:'#5C2E00'},
+{cls:'l3',badge:'📣 Hal 3/8',title:'Dakwah Nabi Luth 📣',sc:`<span class="fl" style="top:10px;left:40%;font-size:34px;--fd:3.8s">✨</span><span class="char" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #818CF8)">📣</span>`,st:`Nabi Luth terus berdakwah kepada kaumnya:<br><br><span class="hl">Tinggalkan perbuatan buruk kalian! Tidak ada yang melakukan ini sebelum kalian!</span> 😢<br><br>Tapi kaum Sodom menolak dengan congkak:<br><em>"Usir saja Luth dan keluarganya dari kota ini!"</em> 😤<br><br>Nabi Luth hanya bisa bersabar dan terus berdoa: <span class="hl">Ya Allah, tolonglah aku dari kaum yang berbuat kerusakan ini!</span> 🤲`,tip:'💜',tiptext:'Nabi Luth tidak pernah berhenti berdakwah meski selalu ditolak. Kita harus gigih dalam kebaikan! 🌟',bl:'#7B2FBE',br:'#4A0A7A'},
+{cls:'l4',badge:'😇 Hal 4/8',title:'Tamu Istimewa — Para Malaikat! 😇',sc:`<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4.2s;--fdl:0.5s">🌟</span><span class="char" style="left:18%;font-size:68px;filter:drop-shadow(0 0 15px gold)">👼</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">🤝</span><span class="char" style="right:18%;font-size:68px;filter:drop-shadow(0 0 15px #818CF8)">🧔</span>`,st:`Suatu hari, datanglah tamu-tamu yang sangat tampan ke rumah Nabi Luth.<br><br>Mereka sebenarnya adalah <span class="hl">para Malaikat yang dikirim Allah</span> dengan wujud manusia! 😇<br><br>Nabi Luth sangat khawatir karena kaumnya pasti akan mengganggu para tamu itu...<br><br>Nabi Luth berkata: <span class="hl">Inilah hari yang sangat berat bagiku...</span> 😔`,tip:'😇',tiptext:'Para malaikat datang sebagai tanda azab Allah akan segera datang. Allah selalu berikan tanda! 🌟',bl:'#1E8449',br:'#0A4A25'},
+{cls:'l5',badge:'⚠️ Hal 5/8',title:'Malaikat Memberitahu Azab! ⚠️',sc:`<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:3.5s">⚡</span><span class="fl" style="top:10px;right:15%;font-size:30px;--fd:3.8s;--fdl:0.5s">⚡</span><span class="char" style="left:18%;font-size:68px;filter:drop-shadow(0 0 14px gold)">👼</span><span class="fl" style="bottom:42px;left:44%;font-size:28px;--fd:2.8s">💬</span><span class="char" style="right:18%;font-size:68px;filter:drop-shadow(0 0 14px #818CF8)">🧔</span>`,st:`Para Malaikat mengungkapkan jati diri mereka:<br><br><span class="hl">Kami adalah utusan Allah! Kami datang untuk menghancurkan kota ini!</span> 😲<br><br>Malaikat berpesan:<br><span class="hl">Pergilah bersama keluargamu di penghujung malam ini! Jangan ada yang menoleh ke belakang!</span><br><br>Kecuali istrimu — ia akan ditimpa azab bersama kaumnya. ⚠️`,tip:'❤️',tiptext:'Allah selalu menyelamatkan orang yang beriman sebelum azab datang. Iman adalah perlindungan terbaik! 🌟',bl:'#991B1B',br:'#7F1D1D'},
+{cls:'l6',badge:'🌃 Hal 6/8',title:'Melarikan Diri di Malam Hari 🌙',sc:`<span class="fl" style="top:8px;left:12%;font-size:34px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:28px;--fd:4s;--fdl:0.5s">⭐</span><span class="char" style="left:20%;font-size:68px;filter:drop-shadow(0 0 16px #818CF8)">🧔</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.5s">⬆️</span><span class="char" style="right:18%;font-size:60px;--fdl:0.3s">🧑</span>`,st:`Di penghujung malam, <span class="hl">Nabi Luth dan putri-putrinya</span> bergerak meninggalkan kota Sodom.<br><br>Mereka berjalan cepat tanpa menoleh ke belakang...<br><br>Sayangnya istri Nabi Luth <span class="hl">memilih untuk tidak ikut</span> dan tetap bersama kaumnya yang jahat. 😔<br><br>Nabi Luth berjalan terus hingga fajar menjelang... 🌅`,tip:'💙',tiptext:'Pilihan ada di tangan kita. Pilihlah selalu jalan yang Allah ridhai ya! 🌟',bl:'#3730A3',br:'#1A1A6E'},
+{cls:'l7',badge:'💥 Hal 7/8',title:'Azab Dahsyat Menimpa Sodom! 💥',sc:`<span class="fl" style="top:8px;left:15%;font-size:36px;--fd:2.8s">💥</span><span class="fl" style="top:10px;right:14%;font-size:34px;--fd:3s;--fdl:0.3s">⚡</span><span class="fl" style="top:5px;left:42%;font-size:40px;--fd:2.5s;--fdl:0.5s">🌋</span><span style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(#600800,#300F00)"></span><span class="char" style="left:50%;transform:translateX(-50%);font-size:68px;filter:grayscale(0.8) brightness(0.4)">🏙️</span>`,st:`Ketika fajar tiba...<br><br>Allah mengirimkan azab yang sangat dahsyat kepada kaum Sodom!<br><br><span class="hl">Kota Sodom dibalikkan dari bawah ke atas!</span> 💥<br>Kemudian <span class="hl">batu-batu kerikil yang membara</span> dihujani kepada mereka! ⚡<br><br>Kota yang penuh kemaksiatan itu hancur lebur tidak tersisa...<br><br>Hanya Nabi Luth dan putri-putrinya yang selamat! ✨`,tip:'⚠️',tiptext:'Azab Allah datang kepada kaum yang terus-menerus berbuat keji dan menolak kebenaran. 🌟',bl:'#B91C1C',br:'#7F1D1D'},
+{cls:'l8',badge:'📖 Hal 8/8',title:'Pelajaran dari Kisah Nabi Luth 💫',sc:`<span class="fl" style="top:5px;left:10%;font-size:28px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:36px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(129,140,248,0.25),transparent)"></div><span class="char" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #818CF8)">🧔</span>`,st:`Dari kisah Nabi Luth, kita belajar! 📚<br><br>💙 <span class="hl">Jauhilah perbuatan keji</span> — Allah sangat membenci kemaksiatan<br>🙏 <span class="hl">Ikuti ajaran Allah</span> — itu satu-satunya jalan selamat<br>💫 <span class="hl">Iman adalah perisai</span> — Allah selalu jaga orang beriman<br>❤️ <span class="hl">Pilih teman yang baik</span> — teman mempengaruhi kita<br><br>Semoga kita selalu berada di jalan Allah! 🤲`,tip:'💫',tiptext:'Kisah Nabi Luth mengajarkan bahwa Allah pasti menghancurkan keburukan dan menyelamatkan kebaikan! 🌟',bl:'#1E8449',br:'#0A4A25'},
+]}
+};
+
+let curBook=null, curPage=0, visited=new Set();
+
+function buildStars(){
+  const c=document.getElementById('sf');
+  for(let i=0;i<100;i++){
+    const s=document.createElement('div');s.className='sd';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*3}s;--o:${0.4+Math.random()*0.6};--dl:${Math.random()*4}s`;
+    c.appendChild(s);
+  }
+}
+
+function buildCoverHTML(p,book){
+  return `<div class="page active" data-page="0">
+    <div class="cover-scene-div ${p.cs}">
+      <span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.5s">✨</span>
+      <span class="fl" style="top:12px;right:14%;font-size:24px;--fd:4s;--fdl:0.5s">🌟</span>
+      <span class="fl" style="top:18px;left:42%;font-size:20px;--fd:3.2s;--fdl:1s">⭐</span>
+      <span style="font-size:82px;filter:drop-shadow(0 0 22px ${book.accent});animation:flanim 3.5s ease-in-out infinite">${p.em}</span>
+    </div>
+    <div class="cover-body ${p.cb}">
+      <div class="cover-h">${p.title.replace('\n','<br>')}</div>
+      <div class="cover-s">${p.sub}</div>
+      <p class="cover-p">${p.desc}</p>
+      <button class="${p.sb} startbtn" onclick="goToPage(1)">🌟 Mulai Cerita 🌟</button>
+    </div>
+  </div>`;
+}
+
+function buildPageHTML(p,idx,total,book){
+  const isLast=idx===total;
+  const prevBtn=`<button class="nbtn" style="background:linear-gradient(135deg,${p.bl},${p.br})" onclick="goToPage(${idx-1})">← Kembali</button>`;
+  const nextBtn=isLast
+    ?`<button class="nbtn" style="background:linear-gradient(135deg,#FFD700,#D4A017);color:#5A3E00;font-weight:800" onclick="goHome()">🏠 Beranda</button>`
+    :`<button class="nbtn" style="background:linear-gradient(135deg,${p.bl},${p.br})" onclick="goToPage(${idx+1})">Lanjut →</button>`;
+  return `<div class="page ${p.cls}" data-page="${idx}">
+    <div class="scene">${p.sc}</div>
+    <div class="content">
+      <span class="badge">${p.badge}</span>
+      <div class="ptitle">${p.title}</div>
+      <p class="story">${p.st}</p>
+      <div class="tipbox"><span class="tipicon">${p.tip}</span><span>${p.tiptext}</span></div>
+    </div>
+    <div class="nav">${prevBtn}<div class="pinfo">${idx}/${total}</div>${nextBtn}</div>
+  </div>`;
+}
+
+function openBook(key){
+  curBook=B[key]; curPage=0; visited=new Set([0]);
+  const pages=curBook.pages; const total=pages.length-1;
+  let html=buildCoverHTML(pages[0],curBook);
+  for(let i=1;i<pages.length;i++) html+=buildPageHTML(pages[i],i,total,curBook);
+  document.getElementById('bookWrap').innerHTML=html;
+  buildDots(pages.length);
+  document.getElementById('topbarTitle').textContent=curBook.title;
+  document.getElementById('progFill').className=`prog-fill ${curBook.color}-prog`;
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('bookScreen').classList.add('active');
+  goToPage(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome(){
+  document.getElementById('bookScreen').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildDots(count){
+  const r=document.getElementById('dotsRow'); r.innerHTML='';
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div'); d.className='dot';
+    d.style.color=curBook.accent; d.onclick=()=>goToPage(i); r.appendChild(d);
+  }
+}
+
+function goToPage(n){
+  document.querySelectorAll('#bookWrap .page').forEach(p=>p.classList.remove('active'));
+  const t=document.querySelector(`#bookWrap .page[data-page="${n}"]`);
+  if(t) t.classList.add('active');
+  curPage=n; visited.add(n);
+  document.querySelectorAll('#dotsRow .dot').forEach((d,i)=>{
+    d.className='dot'+(visited.has(i)?' visited':'')+(i===n?' active':'');
+    d.style.boxShadow=i===n?`0 0 8px ${curBook.accent}`:'';
+  });
+  const total=curBook.pages.length-1;
+  const pct=n===0?0:Math.round((n/total)*100);
+  document.getElementById('progFill').style.width=pct+'%';
+  document.getElementById('progText').textContent=n===0?'Cover':`Halaman ${n} dari ${total}`;
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('topbarCount').textContent=n===0?'':`${n}/${total}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildStars();
+</script>
+<script src="premium_features.js"></script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Sahabat Nabi — Jilid 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+.sf{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:0;}50%{opacity:var(--o,.5);}}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.screen{display:none;min-height:100vh;position:relative;z-index:1;}
+.screen.active{display:flex;flex-direction:column;}
+#home{background:linear-gradient(180deg,#020818,#060D24,#0A1A3A);align-items:center;padding:20px 16px 50px;}
+.hmoon{font-size:50px;animation:fl 4s ease-in-out infinite;display:block;margin-bottom:4px;}
+.htitle{font-family:'Baloo 2',cursive;font-size:clamp(22px,5.5vw,40px);color:#FFD700;text-align:center;text-shadow:3px 3px 0 rgba(0,0,0,0.4);margin-bottom:3px;}
+.hsub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:6px;}
+.hdesc{font-size:13px;color:rgba(255,255,255,0.6);text-align:center;line-height:1.8;font-weight:600;max-width:360px;margin-bottom:22px;}
+.grid{width:100%;max-width:480px;display:flex;flex-direction:column;gap:12px;}
+.bcard{border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.4);transition:transform .2s;border:1px solid rgba(255,255,255,0.08);}
+.bcard:active{transform:scale(0.97);}
+.cscene{height:100px;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative;overflow:hidden;}
+.cinfo{padding:12px 16px 14px;}
+.cnabi{font-family:'Baloo 2',cursive;font-size:17px;font-weight:800;margin-bottom:2px;}
+.cdesc{font-size:12px;font-weight:600;opacity:0.7;line-height:1.5;}
+.cbadge{display:inline-block;font-size:10px;font-weight:800;padding:2px 10px;border-radius:20px;margin-top:6px;}
+.fl{position:absolute;animation:fl var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+
+.c0 .cscene{background:linear-gradient(135deg,#1A1000,#3A2800,#6A4A00);}
+.c0 .cinfo{background:linear-gradient(180deg,#1A1000,#0D0800);}
+.c0 .cnabi{color:#FDE68A;}.c0 .cbadge{background:rgba(253,230,138,0.15);color:#FDE68A;border:1px solid rgba(253,230,138,0.3);}
+.c1 .cscene{background:linear-gradient(135deg,#001A10,#003520,#006040);}
+.c1 .cinfo{background:linear-gradient(180deg,#001510,#000A08);}
+.c1 .cnabi{color:#6EE7B7;}.c1 .cbadge{background:rgba(110,231,183,0.15);color:#6EE7B7;border:1px solid rgba(110,231,183,0.3);}
+.c2 .cscene{background:linear-gradient(135deg,#150A00,#2E1500,#501800);}
+.c2 .cinfo{background:linear-gradient(180deg,#120800,#090400);}
+.c2 .cnabi{color:#FCA5A5;}.c2 .cbadge{background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);}
+.c3 .cscene{background:linear-gradient(135deg,#001520,#002A3D,#003D5A);}
+.c3 .cinfo{background:linear-gradient(180deg,#001018,#00080F);}
+.c3 .cnabi{color:#7DD3FC;}.c3 .cbadge{background:rgba(125,211,252,0.15);color:#7DD3FC;border:1px solid rgba(125,211,252,0.3);}
+.c4 .cscene{background:linear-gradient(135deg,#0A0A20,#1A1A40,#2A2A60);}
+.c4 .cinfo{background:linear-gradient(180deg,#0A0A1E,#050510);}
+.c4 .cnabi{color:#A5B4FC;}.c4 .cbadge{background:rgba(165,180,252,0.15);color:#A5B4FC;border:1px solid rgba(165,180,252,0.3);}
+.c5 .cscene{background:linear-gradient(135deg,#1A0A00,#3A1800,#6A2A00);}
+.c5 .cinfo{background:linear-gradient(180deg,#180800,#0C0400);}
+.c5 .cnabi{color:#FBBF24;}.c5 .cbadge{background:rgba(251,191,36,0.15);color:#FBBF24;border:1px solid rgba(251,191,36,0.3);}
+.c6 .cscene{background:linear-gradient(135deg,#200500,#500A00,#8B1500);}
+.c6 .cinfo{background:linear-gradient(180deg,#1A0400,#0C0200);}
+.c6 .cnabi{color:#FCA5A5;}.c6 .cbadge{background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);}
+.c7 .cscene{background:linear-gradient(135deg,#1A0500,#3A0E00,#6A1A00);}
+.c7 .cinfo{background:linear-gradient(180deg,#180400,#0C0200);}
+.c7 .cnabi{color:#FB923C;}.c7 .cbadge{background:rgba(251,146,60,0.15);color:#FB923C;border:1px solid rgba(251,146,60,0.3);}
+.c8 .cscene{background:linear-gradient(135deg,#1A0A1A,#350A35,#500A50);}
+.c8 .cinfo{background:linear-gradient(180deg,#180818,#0C040C);}
+.c8 .cnabi{color:#F0ABFC;}.c8 .cbadge{background:rgba(240,171,252,0.15);color:#F0ABFC;border:1px solid rgba(240,171,252,0.3);}
+.c9 .cscene{background:linear-gradient(135deg,#001A0A,#003A18,#006030);}
+.c9 .cinfo{background:linear-gradient(180deg,#001508,#000A04);}
+.c9 .cnabi{color:#86EFAC;}.c9 .cbadge{background:rgba(134,239,172,0.15);color:#86EFAC;border:1px solid rgba(134,239,172,0.3);}
+
+.bscreen{background:#060D24;align-items:center;padding:0 0 40px;}
+.topbar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px;position:sticky;top:0;z-index:10;background:rgba(6,13,36,0.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.backbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:7px 14px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;background:rgba(255,255,255,0.12);}
+.tbtitle{font-family:'Baloo 2',cursive;font-size:14px;color:#FFD700;font-weight:800;}
+.tbcount{font-size:11px;color:rgba(255,255,255,0.4);font-weight:700;}
+.pwrap{width:100%;max-width:520px;padding:8px 16px 0;margin:0 auto;}
+.ptrack{height:6px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;}
+.pfill{height:100%;border-radius:10px;transition:width .5s;}
+.plabel{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;}
+.dotsrow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px 16px 4px;max-width:520px;width:100%;}
+.dot{width:8px;height:8px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:transparent;cursor:pointer;transition:all .3s;flex-shrink:0;}
+.bwrap{width:100%;max-width:520px;padding:10px 16px 0;}
+.page{display:none;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:pin .4s ease;}
+.page.active{display:block;}
+@keyframes pin{from{opacity:0;transform:translateY(14px) scale(.94);}to{opacity:1;transform:translateY(0) scale(1);}}
+.pscene{height:220px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;}
+.pcontent{padding:16px 18px 4px;}
+.pbadge{display:inline-block;font-size:10px;font-weight:800;padding:3px 11px;border-radius:20px;margin-bottom:7px;color:white;}
+.ptitle{font-family:'Baloo 2',cursive;font-size:20px;line-height:1.25;margin-bottom:9px;}
+.pstory{font-size:13.5px;line-height:1.85;font-weight:600;}
+.ptip{border-radius:12px;padding:10px 12px;margin:11px 0 4px;font-size:12px;font-weight:700;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 16px;}
+.pnbtn{font-family:'Baloo 2',cursive;font-size:13px;padding:9px 18px;border:none;border-radius:50px;cursor:pointer;color:white;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+.pnbtn:active{transform:scale(.96);}
+.pinfo{font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.35);}
+.ch{position:absolute;bottom:12px;animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.4));}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<div class="screen active" id="home">
+  <span class="hmoon">⭐</span>
+  <div class="htitle">Kisah Sahabat Nabi</div>
+  <div class="hsub">Jilid 2 · Para Pahlawan Islam</div>
+  <p class="hdesc">Para sahabat Nabi yang pemberani, dermawan, dan penuh pengorbanan! ⚔️🌟</p>
+  <div class="grid" id="homeGrid"></div>
+  <div style="margin-top:22px;text-align:center;color:rgba(255,255,255,0.3);font-size:11px;font-weight:700;letter-spacing:1px">
+    ⭐ 10 Sahabat · Jilid 2 · Dibuat dengan ❤️
+  </div>
+
+  <!-- Navigasi Shortcut -->
+  <div style="width:100%;max-width:480px;margin-top:20px;display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:11px;color:rgba(255,255,255,0.4);text-align:center;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">🔗 Navigasi Cepat</div>
+    <div style="display:flex;gap:8px;">
+      <a href="index.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">🌙</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.7);font-weight:800;">Beranda Nabi</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:600;">25 Nabi</div>
+        </div>
+      </a>
+      <a href="sahabat-index.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.25);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">⭐</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:#FFD700;font-weight:800;">Index Sahabat</div>
+          <div style="font-size:10px;color:rgba(255,215,0,0.5);font-weight:600;">18 Sahabat</div>
+        </div>
+      </a>
+      <a href="sahabat-nabi-jilid-1.html" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:10px 12px;text-decoration:none;transition:all .2s;">
+        <span style="font-size:18px">🌟</span>
+        <div>
+          <div style="font-family:'Baloo 2',cursive;font-size:11px;color:rgba(255,255,255,0.7);font-weight:800;">Jilid 1</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);font-weight:600;">8 Sahabat</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center;color:rgba(255,255,255,0.25);font-size:10px;font-weight:700;letter-spacing:1px">Dibuat dengan ❤️ untuk buah hati tercinta<br><span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span></div>
+</div>
+
+<div class="screen bscreen" id="bscreen">
+  <div class="topbar">
+    <button class="backbtn" onclick="goHome()">← Beranda</button>
+    <div class="tbtitle" id="tbtitle">Kisah Sahabat</div>
+    <div class="tbcount" id="tbcount"></div>
+  </div>
+  <div class="pwrap">
+    <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="plabel"><span id="pltext">Cover</span><span id="plpct">0%</span></div>
+  </div>
+  <div class="dotsrow" id="dotsrow"></div>
+  <div class="bwrap" id="bwrap"></div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('sf');
+  for(var i=0;i<80;i++){
+    var s=document.createElement('div');s.className='sd';
+    var sz=(Math.random()*2+0.5).toFixed(1);
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100).toFixed(1)+'%;left:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--o:'+(0.4+Math.random()*0.5).toFixed(2)+';--dl:'+(Math.random()*4).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+
+var BOOKS=[
+{title:'Abdurrahman bin Auf',emoji:'💰',accent:'#FDE68A',prog:'linear-gradient(90deg,#FDE68A,#D97706)',label:'10 Sahabat Dijamin Surga',labelColor:'#FDE68A',
+desc:'Sahabat terkaya yang selalu menginfakkan hartanya! Berdagang sambil berjihad.',badge:'💰 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A1000,#3A2800)',cbg:'linear-gradient(180deg,#1A1000,#0D0800)',ctc:'#FDE68A',sbg:'linear-gradient(135deg,#FDE68A,#D97706)',sub:'7 Halaman',desc:'Sahabat terkaya Nabi ﷺ yang selalu menginfakkan hartanya untuk Islam! Berdagang sambil berjihad dengan penuh semangat. 💰'},
+{bg:'linear-gradient(180deg,#1A1000,#3A2800)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'💰 Hal 1/7',title:'Pedagang Terhebat Islam 💰',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FDE68A)">💰</span>',
+story:'Abdurrahman bin Auf adalah salah satu sahabat yang paling awal masuk Islam — hanya [dua hari setelah Abu Bakar!]\n\nDi Makkah ia sudah menjadi pedagang sukses.\n\nSaat hijrah ke Madinah, ia datang [tanpa membawa apa-apa]!\n\nSahabat Anshar menawarkan separuh hartanya...\n\nTapi Abdurrahman berkata: [Tunjukkan saja aku di mana pasar!]\n\nDan dalam waktu singkat, ia sudah [menjadi pedagang terkaya di Madinah!] 🌟',
+tipicon:'💰',tiptext:'Abdurrahman mulai dari nol tapi cepat sukses! Keahlian dan kerja keras tidak bisa dihancurkan walau kehilangan segalanya. 🌟'},
+{bg:'linear-gradient(180deg,#0A0800,#1A1400)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#92400E',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#92400E,#5C2E00',
+badge:'🤲 Hal 2/7',title:'Menginfakkan Ribuan Unta! 🤲',
+scene:'<span class="fl" style="bottom:62px;left:8%;font-size:38px;--fd:3.2s">🐪</span><span class="fl" style="bottom:58px;right:8%;font-size:36px;--fd:3.5s;--fdl:0.5s">🐪</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #FDE68A)">💰</span>',
+story:'Abdurrahman bin Auf terkenal dengan [kedermawanan yang luar biasa].\n\nSuatu hari ia menginfakkan [700 ekor unta beserta seluruh muatannya] di jalan Allah! 😲\n\nPernah juga ia menginfakkan [500 kuda] untuk jihad!\n\nDan pernah ia memerdekakan [30.000 budak] seumur hidupnya!\n\nNabi ﷺ bersabda tentangnya:\n[Abdurrahman bin Auf masuk surga sambil merangkak!]\nArtinya: ia masuk surga, tapi lambat karena beratnya hisab atas kekayaannya. 🌟',
+tipicon:'🤲',tiptext:'Abdurrahman sangat dermawan! Tapi kekayaan tetap ada hisabnya. Gunakan harta sebaik mungkin ya! 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'⚔️ Hal 3/7',title:'Berjuang Langsung di Medan Perang ⚔️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #FDE68A)">⚔️</span>',
+story:'Meski kaya raya, Abdurrahman tidak hanya mengirim uang — ia [langsung turun ke medan perang]!\n\nDi Perang Uhud, ia mendapat [21 luka tusukan] tapi tetap berjuang!\n\nGigi depannya patah, luka di kakinya membuatnya pincang seumur hidup.\n\nTapi ia tidak menyesal!\n\nNabi ﷺ pernah bersabda:\n[Abdurrahman bin Auf adalah orang yang dipercaya di langit dan dipercaya di bumi!] 🌟',
+tipicon:'⚔️',tiptext:'Abdurrahman kaya tapi tetap ikut berjuang langsung! Kekayaan tidak boleh membuat kita malas berjuang. 🌟'},
+{bg:'linear-gradient(180deg,#1A1000,#3A2800)',cbg:'#FFFFF0',tc:'#4A3A00',sc:'#3A2E00',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'😟 Hal 4/7',title:'Takut dengan Kekayaannya 😟',
+scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE68A,rgba(253,230,138,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FDE68A)">😟</span>',
+story:'Meski sangat kaya, Abdurrahman selalu [merasa khawatir dengan kekayaannya]!\n\nSuatu hari rombongan unta-untanya yang sangat panjang memasuki Madinah sambil menimbulkan kegaduhan.\n\nAisyah bertanya: [Apa ini?]\n\nDijawab: [Rombongan dagang Abdurrahman!]\n\nAisyah berkata: [Aku pernah mendengar Rasulullah ﷺ bersabda: Abdurrahman masuk surga sambil merangkak!]\n\nAbdurrahman pun menangis dan berkata: [Aku ingin masuk surga dengan berlari! Saksikanlah — semua ini aku sedekahkan!] 😭🌟',
+tipicon:'😟',tiptext:'Abdurrahman takut kekayaannya memperlambat masuknya ke surga! Harta bisa menjadi ujian yang berat. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'🌟 Hal 5/7',title:'Dijamin Surga oleh Nabi ﷺ 🌟',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FDE68A)">🌟</span>',
+story:'Abdurrahman bin Auf adalah salah satu dari [10 sahabat yang dijamin masuk surga] oleh Nabi ﷺ!\n\nNabi ﷺ menyebutkan namanya secara langsung:\n[Abu Bakar di surga, Umar di surga, Utsman di surga, Ali di surga, Thalhah di surga, Zubair di surga, Abdurrahman bin Auf di surga, Sa\'ad di surga, Sa\'id di surga, Abu Ubaidah di surga!]\n\nSubhanallah! Dijamin surga langsung oleh Nabi ﷺ! 🌟',
+tipicon:'🌟',tiptext:'10 sahabat dijamin surga oleh Nabi ﷺ! Abdurrahman termasuk di antaranya. Semoga kita juga masuk surga! 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌿 Hal 6/7',title:'Wafat dalam Kemuliaan 🌿',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FDE68A,rgba(253,230,138,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FDE68A)">👴</span>',
+story:'Abdurrahman bin Auf wafat pada usia [72 tahun].\n\nSebelum wafat, ia [membagi seluruh hartanya] — mewariskan kepada setiap istri janda-janda syuhada Badar, dan menyedekahkan banyak untuk Islam.\n\nSahabat Utsman bin Affan yang menjadi khalifah pun rela [menjadi orang yang memandikannya].\n\nUthman berkata: [Siapa yang lebih mulia dari orang ini?]\n\nAbdurrahman dimakamkan di Baqi — [pemakaman paling mulia di Madinah] bersama para sahabat besar! 🌟',
+tipicon:'🌿',tiptext:'Abdurrahman membagi semua hartanya sebelum wafat! Akhir hidup yang indah untuk seorang dermawan sejati. 🌟'},
+{bg:'linear-gradient(180deg,#1A1000,#201800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#4A3A00',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A5A00',
+badge:'📖 Hal 7/7',title:'Pelajaran dari Abdurrahman bin Auf 💰',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(253,230,138,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FDE68A)">💰</span>',
+story:'Dari kisah Abdurrahman bin Auf, kita belajar! 📚\n\n💰 [Keahlian tidak bisa dicuri] — mulai dari nol di Madinah tapi langsung sukses\n🤲 [Dermawan sejati] — semakin kaya semakin banyak berinfak\n⚔️ [Terlibat langsung] — tidak hanya kirim uang, tapi ikut berjuang\n😟 [Takut hisab harta] — kekayaan ada pertanggungjawabannya\n🌟 [Dijamin surga] — buah dari iman dan kedermawanan',
+tipicon:'💰',tiptext:'Abdurrahman mengajarkan bahwa kekayaan yang terbaik adalah yang digunakan di jalan Allah! 🌟'}
+]},
+{title:'Abu Ubaidah bin Jarrah',emoji:'🛡️',accent:'#6EE7B7',prog:'linear-gradient(90deg,#6EE7B7,#059669)',label:'10 Sahabat Dijamin Surga',labelColor:'#6EE7B7',
+desc:'Orang kepercayaan umat Islam! Panglima terhebat yang sangat rendah hati.',badge:'🛡️ 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001A10,#003520)',cbg:'linear-gradient(180deg,#001510,#000A08)',ctc:'#6EE7B7',sbg:'linear-gradient(135deg,#6EE7B7,#059669)',sub:'7 Halaman',desc:'Abu Ubaidah — Aminul Ummah, orang kepercayaan umat Islam! Panglima terhebat yang sangat rendah hati. 🛡️'},
+{bg:'linear-gradient(180deg,#001A10,#003520)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'🛡️ Hal 1/7',title:'Aminul Ummah — Kepercayaan Umat 🛡️',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #6EE7B7)">🛡️</span>',
+story:'Abu Ubaidah bin Jarrah mendapat gelar [Aminul Ummah] dari Nabi ﷺ — yang artinya [orang paling dipercaya umat Islam]!\n\nNabi ﷺ bersabda:\n[Setiap umat memiliki orang kepercayaan, dan orang kepercayaan umat ini adalah Abu Ubaidah bin Jarrah!]\n\nIa adalah orang yang terkenal dengan [kejujuran, amanah, rendah hati, dan kebijaksanaannya].\n\nSahabat lain berkata: [Belum pernah aku melihat orang yang lebih murni hatinya dari Abu Ubaidah!] 🌟',
+tipicon:'🛡️',tiptext:'Abu Ubaidah dipercaya oleh seluruh umat Islam! Kepercayaan adalah harta yang paling berharga. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'💔 Hal 2/7',title:'Membunuh Ayahnya Sendiri demi Iman! 💔',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #6EE7B7)">⚔️</span>',
+story:'Peristiwa paling berat dalam hidup Abu Ubaidah terjadi di [Perang Badar].\n\nAyahnya — Abdullah bin Jarrah — berada di pihak musuh Quraisy.\n\nAyahnya terus mengejar dan mencoba membunuh Abu Ubaidah...\n\nAbu Ubaidah menghindar berkali-kali karena tidak ingin melukai ayahnya.\n\nTapi saat tak ada pilihan lain, [Abu Ubaidah membunuh ayah kandungnya sendiri] demi mempertahankan imannya!\n\nAllah mengabadikan keberanian ini sebagai teladan iman sejati! 😢🌟',
+tipicon:'💔',tiptext:'Abu Ubaidah memilih Allah di atas segalanya bahkan di atas ayah kandungnya! Itulah iman yang melampaui segalanya. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'⚔️ Hal 3/7',title:'Mencabut Anak Panah dari Wajah Nabi! ⚔️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px gold)">🌙</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px #6EE7B7)">🛡️</span>',
+story:'Di Perang Uhud, Nabi ﷺ terluka parah — [dua rantai besi menancap di pipi beliau]!\n\nAbu Ubaidah segera mendatangi Nabi dan ingin mencabut rantai itu.\n\nTidak ada alat yang bisa digunakan...\n\nAbu Ubaidah pun [menggigit rantai itu dengan giginya] dan mencabutnya!\n\nTapi dua gigi Abu Ubaidah patah karenanya.\n\nNabi ﷺ bersabda: [Barang siapa ingin melihat syahid yang masih berjalan di bumi, lihatlah Abu Ubaidah!] 🌟',
+tipicon:'❤️',tiptext:'Abu Ubaidah mengorbankan giginya demi Nabi ﷺ! Cinta kepada Rasulullah tidak mengenal batas pengorbanan. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#003520)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'🌍 Hal 4/7',title:'Panglima Penakluk Syam 🌍',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🌍</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">🌏</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #6EE7B7)">🛡️</span>',
+story:'Di masa Khalifah Abu Bakar dan Umar, Abu Ubaidah ditunjuk sebagai [Panglima Perang di Syam].\n\nDi bawah kepemimpinannya, pasukan Muslim memenangkan banyak kemenangan besar:\n\n⚔️ Pertempuran Yarmuk — salah satu perang terbesar sejarah Islam\n🕌 Pembukaan Damaskus\n🌍 Penaklukan sebagian besar wilayah Syam\n\nTapi meski menang besar, Abu Ubaidah tetap [sangat sederhana dan rendah hati]. 🌟',
+tipicon:'🌍',tiptext:'Abu Ubaidah panglima besar tapi tetap sederhana! Jabatan besar tidak harus membuat seseorang sombong. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'🦠 Hal 5/7',title:'Wafat sebagai Syahid Wabah 🦠',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#6EE7B7,rgba(110,231,183,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #6EE7B7)">🛡️</span>',
+story:'Saat wabah penyakit [Thaun Amwas] melanda Syam, banyak pasukan dan penduduk yang wafat.\n\nKhalifah Umar ingin memanggil Abu Ubaidah pulang ke Madinah untuk menyelamatkannya.\n\nTapi Abu Ubaidah menolak! Ia berkata:\n[Aku ingin tetap bersama tentaraku!]\n\nAbu Ubaidah pun [tertular wabah dan wafat sebagai syahid] di Syam.\n\nUmar sangat berduka mendengar kematian Abu Ubaidah. Ia menangis dan berkata:\n[Aku berharap masuk surga bersama Abu Ubaidah!] 😢🌟',
+tipicon:'🦠',tiptext:'Abu Ubaidah wafat sebagai syahid wabah bersama tentaranya! Ia tidak mau meninggalkan rakyatnya sendirian. 🌟'},
+{bg:'linear-gradient(180deg,#001A10,#001E14)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#059669',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#059669,#0A4A25',
+badge:'📖 Hal 6/7',title:'Pelajaran dari Abu Ubaidah bin Jarrah 🛡️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(110,231,183,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #6EE7B7)">🛡️</span>',
+story:'Dari kisah Abu Ubaidah, kita belajar! 📚\n\n🛡️ [Jadilah orang yang amanah] — kepercayaan adalah mahkota yang paling berharga\n💔 [Iman di atas segalanya] — bahkan di atas ikatan keluarga\n❤️ [Berkorban untuk Nabi ﷺ] — dua gigi patah demi mencabut panah dari wajah Nabi\n🌍 [Pemimpin yang sederhana] — besar tapi tidak sombong\n🦠 [Setia kepada rakyat] — tidak mau meninggalkan tentaranya meski nyawa terancam',
+tipicon:'🛡️',tiptext:'Abu Ubaidah mengajarkan bahwa kepercayaan dan kesetiaan adalah sifat yang paling mulia! 🌟'}
+]},
+{title:"Sa'ad bin Abi Waqqash",emoji:'🏹',accent:'#FCA5A5',prog:'linear-gradient(90deg,#FCA5A5,#DC2626)',label:'10 Sahabat Dijamin Surga',labelColor:'#FCA5A5',
+desc:"Sahabat pertama yang melepaskan anak panah di jalan Allah! Doanya mustajab.",badge:'🏹 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#150A00,#2E1500)',cbg:'linear-gradient(180deg,#120800,#090400)',ctc:'#FCA5A5',sbg:'linear-gradient(135deg,#FCA5A5,#DC2626)',sub:'7 Halaman',desc:"Sa'ad bin Abi Waqqash — orang pertama yang melepaskan anak panah di jalan Allah! Doanya sangat mustajab. 🏹"},
+{bg:'linear-gradient(180deg,#150A00,#2E1500)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'🏹 Hal 1/7',title:"Sa'ad — Panah Pertama Islam! 🏹",
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FCA5A5)">🏹</span>',
+story:"Sa'ad bin Abi Waqqash masuk Islam saat berusia [17 tahun] — sangat muda!\n\nIa adalah [orang pertama yang melepaskan anak panah di jalan Allah] dalam sejarah Islam!\n\nNabi ﷺ sangat menyayanginya.\n\nSaat Perang Uhud, Nabi berkata kepada Sa'ad:\n[Lemparkanlah hai Sa'ad! Demi ayah dan ibuku, engkau tebusnya!]\n\nItu adalah penghormatan luar biasa — [Nabi menebus dengan dirinya] — hanya diucapkan kepada dua sahabat: Sa'ad dan Zubair! 🌟",
+tipicon:'🏹',tiptext:"Sa'ad masuk Islam di usia 17 tahun dan langsung berjuang! Tidak ada kata terlalu muda untuk berkontribusi. 🌟"},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'😔 Hal 2/7',title:'Ibunya Mogok Makan demi Mencegah! 😔',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FCA5A5)">🏹</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💔</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">👩</span>',
+story:"Saat Sa'ad masuk Islam, ibunya sangat marah!\n\nIbunya berkata: [Tinggalkan Islam atau aku tidak akan makan dan minum sampai mati!]\n\nSa'ad sangat mencintai ibunya... tapi ia tidak bisa meninggalkan imannya!\n\nIa berkata dengan lembut: [Wahai Ibuku! Demi Allah, andaikan engkau memiliki seribu nyawa dan keluar satu per satu, aku tidak akan meninggalkan agamaku ini!]\n\nAkhirnya ibunya menyerah dan makan kembali.\n\nAllah turunkan ayat tentang Sa'ad: [Jangan taati keduanya jika mereka menyuruhmu menyekutukan Allah!] 🌟",
+tipicon:'😔',tiptext:"Sa'ad tetap teguh meski ibunya mogok makan! Tapi ia tetap memperlakukan ibunya dengan sangat lembut. 🌟"},
+{bg:'linear-gradient(180deg,#003818,#007030)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🤲 Hal 3/7',title:"Doa Sa'ad yang Selalu Dikabulkan! 🤲",
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FCA5A5,rgba(252,165,165,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #FCA5A5)">🙏</span>',
+story:"Nabi ﷺ pernah berdoa:\n[Ya Allah, kabulkanlah doa Sa'ad!]\n\nSejak saat itu, doa Sa'ad [selalu dikabulkan Allah]!\n\nPara sahabat sering [meminta Sa'ad untuk mendoakan] mereka.\n\nSuatu hari Sa'ad berdoa kepada Allah untuk menghukum seseorang yang berbuat zalim kepadanya...\n\nDan dalam waktu singkat, orang itu mendapat musibah!\n\nSa'ad sangat berhati-hati dalam berdoa — ia tidak mau sembarangan mendoakan orang karena tahu doanya pasti dikabulkan! 🌟",
+tipicon:'🤲',tiptext:"Nabi ﷺ mendoakan Sa'ad agar doanya selalu dikabulkan! Ini anugerah yang sangat istimewa. 🌟"},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'🏰 Hal 4/7',title:'Penakluk Persia! 🏰',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🏰</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">⚔️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FCA5A5)">🏹</span>',
+story:"Sa'ad ditunjuk sebagai [panglima dalam menaklukkan Persia]!\n\nDalam Pertempuran Qadisiyah yang sangat dahsyat — melawan kekuatan Persia yang jauh lebih besar — Sa'ad memimpin 30.000 pasukan Islam!\n\nSa'ad saat itu sedang [sakit bisul yang sangat parah] hingga tidak bisa duduk!\n\nIa [memimpin perang dari atas tandu sambil berbaring]!\n\nDengan strategi dan doa, pasukan Islam menang besar dan [Persia pun ditaklukkan]!\n\nItu adalah salah satu kemenangan terbesar dalam sejarah Islam! 🌟",
+tipicon:'🏰',tiptext:"Sa'ad memimpin perang sambil sakit berbaring! Semangat yang tidak pernah padam meski dalam kondisi sulit. 🌟"},
+{bg:'linear-gradient(180deg,#150A00,#2E1500)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'🌿 Hal 5/7',title:'Wafat Terakhir di Antara 10 Dijamin Surga 🌿',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FCA5A5,rgba(252,165,165,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FCA5A5)">👴</span>',
+story:"Sa'ad wafat pada usia [82 tahun] — ia adalah [orang terakhir yang wafat] di antara 10 sahabat yang dijamin surga!\n\nSebelum wafat ia berpesan:\n[Kafanilah aku dengan jubah yang aku pakai di Perang Badar! Aku ingin menghadap Allah dengan pakaian yang pernah aku kenakan saat berjuang bersama Nabi ﷺ!]\n\nSa'ad wafat di [Aqiq] dekat Madinah.\n\nJenazahnya dibawa ke Madinah dan [para sahabat berebut untuk ikut mengusung keranda]nya. 🌟",
+tipicon:'🌿',tiptext:"Sa'ad minta dikafani dengan baju perang Badar! Ia bangga mati sebagai pejuang Islam. 🌟"},
+{bg:'linear-gradient(180deg,#150A00,#1E0C00)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'📖 Hal 6/7',title:"Pelajaran dari Sa'ad bin Abi Waqqash 🏹",
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FCA5A5)">🏹</span>',
+story:"Dari kisah Sa'ad bin Abi Waqqash, kita belajar! 📚\n\n🏹 [Mulailah dari muda] — Sa'ad berjuang sejak usia 17 tahun\n🙏 [Doa yang tulus] — Nabi mendoakannya dan doanya selalu mustajab\n💔 [Iman di atas ikatan keluarga] — tidak goyah meski ibu mogok makan\n🏰 [Semangat melampaui kondisi fisik] — pimpin perang meski sakit keras\n🌿 [Bangga sebagai pejuang Islam] — minta dikafani baju perang Badar",
+tipicon:'🏹',tiptext:"Sa'ad mengajarkan bahwa semangat berjuang tidak mengenal usia, kondisi, maupun tekanan! 🌟"}
+]},
+{title:'Thalhah bin Ubaidillah',emoji:'🦸',accent:'#7DD3FC',prog:'linear-gradient(90deg,#7DD3FC,#0284C7)',label:'10 Sahabat Dijamin Surga',labelColor:'#7DD3FC',
+desc:'Pahlawan Perang Uhud yang melindungi Nabi ﷺ dengan tangannya sendiri!',badge:'🦸 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'linear-gradient(180deg,#001018,#00080F)',ctc:'#7DD3FC',sbg:'linear-gradient(135deg,#7DD3FC,#0284C7)',sub:'6 Halaman',desc:'Thalhah bin Ubaidillah — pahlawan Perang Uhud yang melindungi Nabi ﷺ hingga tangannya lumpuh! 🦸'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'🦸 Hal 1/6',title:'Thalhah yang Pemurah Hati 🦸',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(125,211,252,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #7DD3FC)">🦸</span>',
+story:'Thalhah bin Ubaidillah dikenal dengan dua julukan mulia:\n\n[Thalhah Al-Khair] — Thalhah yang Baik\n[Thalhah Al-Fayyad] — Thalhah yang Sangat Pemurah\n\nIa adalah pedagang kaya yang [selalu menyedekahkan hartanya] dengan sangat murah hati.\n\nNabi ﷺ pernah menyebutnya sebagai salah satu dari 10 sahabat yang dijamin surga.\n\nAisyah berkata: [Thalhah adalah sahabat yang membuat kami bangga dengan keberanian dan kedermawanannya!] 🌟',
+tipicon:'🦸',tiptext:'Thalhah dijuluki yang Baik dan yang Pemurah! Dua gelar yang paling indah di dunia. 🌟'},
+{bg:'linear-gradient(180deg,#200500,#500A00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'🛡️ Hal 2/6',title:'Melindungi Nabi di Uhud! 🛡️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:22%;font-size:70px;filter:drop-shadow(0 0 18px #7DD3FC)">🦸</span><span class="fl" style="bottom:65px;left:44%;font-size:32px;--fd:2.5s">🛡️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+story:'Di Perang Uhud, saat pasukan Islam tercerai-berai, Nabi ﷺ dalam bahaya besar!\n\nThalhah berlari dan [berdiri di depan Nabi sebagai perisai hidup]!\n\nIa merentangkan tangannya untuk menghalangi anak panah dan pedang musuh!\n\nThalhah terkena [lebih dari 70 luka tusukan dan panah]!\n\nTangannya [lumpuh] karena melindungi kepala Nabi ﷺ!\n\nNabi ﷺ bersabda: [Siapa yang ingin melihat syahid yang berjalan di bumi, lihatlah Thalhah!] 🌟',
+tipicon:'🛡️',tiptext:'Thalhah terkena 70 luka demi melindungi Nabi ﷺ! Tangannya lumpuh tapi hatinya bahagia. Itulah cinta sejati. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'💰 Hal 3/6',title:'Dermawan Seperti Air 💰',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:36px;--fd:3.2s">💰</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #7DD3FC)">🤲</span>',
+story:'Thalhah dikenal sangat dermawan.\n\nSuatu hari ia menjual sebidang tanahnya senilai [700.000 dirham]!\n\nSeluruh uangnya [langsung dibagi-bagikan kepada fakir miskin] dalam satu malam!\n\nIstrinya berkata: [Thalhah tidak pernah melewati satu malam pun dengan uang di tangannya!]\n\nThalhah menjawab: [Aku tidak suka tidur sementara ada saudaraku yang kelaparan!]\n\nSubhanallah! Itulah [hati yang selalu ingat sesama]. 🌟',
+tipicon:'💰',tiptext:'Thalhah tidak mau tidur kalau masih ada uang di tangannya yang bisa diberikan kepada yang lapar! 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'⚡ Hal 4/6',title:'Syahid dalam Pertempuran ⚡',
+scene:'<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:2.8s">⚡</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 18px #7DD3FC)">🦸</span>',
+story:'Thalhah wafat sebagai syahid dalam peristiwa yang disebut [Perang Jamal] — perang yang sangat menyedihkan karena melibatkan sesama Muslim.\n\nThalhah terkena anak panah dan syahid.\n\nAli bin Abi Thalib datang kepada jenazah Thalhah dan menangis.\n\nAli berkata: [Sungguh berat bagiku melihatmu terbaring seperti ini, wahai Abu Muhammad! Aku berharap aku wafat 20 tahun sebelum hari ini!]\n\nThalhah dimakamkan di Bashrah dan [namanya harum selamanya]. 🌟',
+tipicon:'⚡',tiptext:'Bahkan Ali menangisi Thalhah! Persaudaraan Islam melampaui perbedaan pendapat. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#001E2E)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#0284C7',hl:'#BAE6FD,#0A2A5A',tip:'#E0F2FE,#075985,#38BDF8',bl:'#0284C7,#075985',
+badge:'📖 Hal 5/6',title:'Pelajaran dari Thalhah bin Ubaidillah 🦸',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(125,211,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #7DD3FC)">🦸</span>',
+story:'Dari kisah Thalhah bin Ubaidillah, kita belajar! 📚\n\n🦸 [Jadilah pelindung] — Thalhah menjadi perisai hidup untuk Nabi ﷺ\n💰 [Dermawan tanpa batas] — tidak tidur selama masih ada yang lapar\n🛡️ [Keberanian sejati] — 70 luka tidak membuatnya mundur\n🌟 [Dijamin surga] — buah dari iman dan pengorbanan\n❤️ [Persaudaraan Islam itu kuat] — Ali menangisi Thalhah meski pernah berselisih',
+tipicon:'🦸',tiptext:'Thalhah mengajarkan bahwa pahlawan sejati adalah yang rela berkorban untuk orang yang dicintainya! 🌟'}
+]},
+{title:'Zubair bin Awwam',emoji:'⚔️',accent:'#A5B4FC',prog:'linear-gradient(90deg,#A5B4FC,#4F46E5)',label:'10 Sahabat Dijamin Surga',labelColor:'#A5B4FC',
+desc:'Ksatria Islam yang paling gagah! Murid pertama Nabi yang menghunus pedang untuk Islam.',badge:'⚔️ 6 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'linear-gradient(180deg,#0A0A1E,#050510)',ctc:'#A5B4FC',sbg:'linear-gradient(135deg,#A5B4FC,#4F46E5)',sub:'6 Halaman',desc:'Zubair bin Awwam — ksatria Islam yang pertama menghunus pedang untuk membela Nabi ﷺ! 🗡️'},
+{bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+badge:'⚔️ Hal 1/6',title:'Pertama Menghunus Pedang untuk Islam! ⚔️',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #A5B4FC)">⚔️</span>',
+story:'Zubair bin Awwam adalah [keponakan Nabi ﷺ] — ibunya Shafiyyah adalah bibi Nabi!\n\nIa masuk Islam saat berusia [15 tahun] — sangat muda!\n\nSuatu hari ia mendengar kabar bohong bahwa [Nabi ﷺ ditangkap]!\n\nZubair yang masih muda langsung [menghunus pedangnya dan berlari ke arah keramaian]!\n\nTernyata kabar itu bohong. Nabi ﷺ yang melihat Zubair sangat terharu:\n[Zubair adalah murid pertamaku yang menghunus pedang untuk Islam!] 🌟',
+tipicon:'⚔️',tiptext:'Zubair berusia 15 tahun tapi langsung bergerak membela Nabi! Semangat membela kebenaran tidak mengenal usia. 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+badge:'💪 Hal 2/6',title:'Pahlawan di Setiap Medan Perang 💪',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #A5B4FC)">💪</span>',
+story:'Zubair ikut hampir di [setiap peperangan Islam] sejak awal!\n\nNabi ﷺ bersabda kepada Zubair dua kali di Perang Uhud:\n[Demi ayah dan ibuku, engkau tebusnya!]\n\nZubair terkenal dengan [keberanian yang luar biasa] — ia tidak pernah mundur dari musuh.\n\nDi tubuh Zubair terdapat luka-luka yang sangat banyak dari berbagai peperangan.\n\nAnaknya Abdullah berkata: [Aku pernah menghitung luka di tubuh ayahku — ada lebih dari 80 luka!] 😲🌟',
+tipicon:'💪',tiptext:'Lebih dari 80 luka di tubuh Zubair! Setiap luka adalah tanda cintanya kepada Allah dan Rasul-Nya. 🌟'},
+{bg:'linear-gradient(180deg,#0A0A20,#1A1A40)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+badge:'👨‍👩‍👦 Hal 3/6',title:'Suami Asma dan Ayah Abdullah 👨‍👩‍👦',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #A5B4FC)">⚔️</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">👩</span>',
+story:'Zubair menikah dengan [Asma binti Abu Bakar] — putri Abu Bakar dan kakak Aisyah!\n\nDari pernikahan ini lahir [Abdullah bin Zubair] — bayi pertama yang lahir setelah hijrah ke Madinah!\n\nSaat Abdullah lahir, Nabi ﷺ sangat gembira dan mengazankan bayi itu.\n\nKeluarga Zubair adalah keluarga yang sangat mulia — [sepasang suami istri yang keduanya masuk kelompok sahabat terbaik Islam!]\n\nAsma pun dikenal sebagai [Dzatun Nithaqain] — wanita dengan dua ikat pinggang! 🌟',
+tipicon:'👨‍👩‍👦',tiptext:'Zubair dan Asma pasangan sahabat terbaik! Pasangan yang saling menguatkan dalam iman adalah anugerah terbesar. 🌟'},
+{bg:'linear-gradient(180deg,#0A0A20,#141428)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#4F46E5',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#4F46E5,#1E1E6E',
+badge:'📖 Hal 4/6',title:'Pelajaran dari Zubair bin Awwam ⚔️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(165,180,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #A5B4FC)">⚔️</span>',
+story:'Dari kisah Zubair bin Awwam, kita belajar! 📚\n\n⚔️ [Bertindak cepat membela kebenaran] — langsung bergerak saat Nabi terancam\n💪 [Tidak mengenal kata menyerah] — lebih dari 80 luka tapi terus berjuang\n🌟 [Dijamin surga] — hasil dari iman dan pengorbanan sejak muda\n❤️ [Pilih pasangan hidup yang seiman] — Zubair dan Asma saling menguatkan\n👨‍👩‍👦 [Didik anak dengan baik] — Abdullah bin Zubair pun menjadi sahabat mulia',
+tipicon:'⚔️',tiptext:'Zubair mengajarkan bahwa keberanian dan kesetiaan kepada Allah adalah warisan terbaik! 🌟'}
+]},
+{title:'Ammar bin Yasir',emoji:'💪',accent:'#FBBF24',prog:'linear-gradient(90deg,#FBBF24,#D97706)',label:'Sahabat Pilihan',labelColor:'#FBBF24',
+desc:'Keluarga syahid pertama Islam! Disiksa paling berat tapi imannya tidak pernah goyah.',badge:'💪 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0A00,#3A1800)',cbg:'linear-gradient(180deg,#180800,#0C0400)',ctc:'#FBBF24',sbg:'linear-gradient(135deg,#FBBF24,#D97706)',sub:'7 Halaman',desc:'Ammar bin Yasir dari keluarga syahid pertama Islam! Disiksa luar biasa tapi imannya tidak pernah goyah. 💪'},
+{bg:'linear-gradient(180deg,#1A0A00,#3A1800)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+badge:'💪 Hal 1/7',title:'Keluarga Syahid Pertama Islam! 💪',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FBBF24)">💪</span>',
+story:'Ammar bin Yasir adalah putra dari [Yasir bin Amir dan Sumayyah].\n\nMereka sekeluarga adalah salah satu keluarga yang [paling awal masuk Islam].\n\nTapi karena mereka adalah keluarga yang lemah dan tidak punya pelindung, mereka mendapat [siksaan yang paling kejam] dari kaum Quraisy!\n\nNabi ﷺ setiap kali melewati mereka yang sedang disiksa hanya bisa berkata:\n[Sabarlah wahai keluarga Yasir! Sesungguhnya janji yang kalian dapatkan adalah surga!] 🌟',
+tipicon:'💪',tiptext:'Nabi menjanjikan surga untuk keluarga Ammar yang disiksa! Sabar dalam ujian selalu berbuah surga. 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'😢 Hal 2/7',title:'Sumayyah — Syahidah Pertama Islam 😢',
+scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3s">🌸</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FBBF24,rgba(251,191,36,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FBBF24)">🌸</span>',
+story:'Ibu Ammar, [Sumayyah binti Khayyat], adalah [wanita pertama yang gugur sebagai syahidah dalam Islam]!\n\nAbu Jahal — musuh Islam yang paling kejam — menusuk Sumayyah dengan tombaknya.\n\nSebelum syahid, Sumayyah meludahi muka Abu Jahal dan berteriak:\n[Aku bersaksi Muhammad ﷺ adalah Rasulullah!]\n\nSubhanallah! Sumayyah memilih mati sebagai seorang muslimah!\n\nNamanya harum selamanya sebagai [perempuan pertama yang syahid demi Islam]. 🌹',
+tipicon:'😢',tiptext:'Sumayyah memilih syahid daripada murtad! Itulah kekuatan iman yang sesungguhnya. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🏛️ Hal 3/7',title:'Membangun Masjid Pertama Islam! 🏛️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:45px;--fd:3.5s">🕌</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FBBF24)">💪</span>',
+story:'Di Madinah, Ammar ikut aktif [membangun Masjid Nabawi] — masjid pertama Nabi ﷺ!\n\nSaat membangun, para sahabat hanya mengangkut satu batu, tapi [Ammar mengangkut dua batu sekaligus]!\n\nNabi ﷺ berjalan ke arah Ammar dan [mengusap debu dari kepala Ammar] sambil berkata:\n[Kasihan Ammar! Ia dibunuh oleh kelompok yang zalim. Ia mengajak mereka ke surga tapi mereka mengajaknya ke neraka!]\n\nNubuatan Nabi ini menjadi [tanda siapakah yang benar] di kemudian hari! 🌟',
+tipicon:'🏛️',tiptext:'Nabi ﷺ menubuatkan cara kematian Ammar! Setiap kata Nabi ﷺ adalah kebenaran. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A00,#3A1800)',cbg:'#FFF8F0',tc:'#5C2200',sc:'#4A1800',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+badge:'⚡ Hal 4/7',title:'Syahid di Usia 93 Tahun! ⚡',
+scene:'<span class="fl" style="top:8px;left:15%;font-size:32px;--fd:2.8s">⚡</span><span style="position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#501800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:70px;filter:drop-shadow(0 0 18px #FBBF24)">💪</span>',
+story:'Ammar wafat sebagai syahid pada usia [93 tahun] — masih ikut berjuang di usia setua itu!\n\nNubuatan Nabi ﷺ pun terbukti — [Ammar dibunuh oleh kelompok yang zalim]!\n\nSaat Ali bin Abi Thalib mendengar kabar syahidnya Ammar, ia berkata:\n[Siapapun yang belum merasa sedih dengan kematian Ammar bin Yasir, maka iman belum masuk ke dalam hatinya!]\n\nAmmar adalah simbol [keteguhan iman dari muda hingga tua]. 🌟',
+tipicon:'⚡',tiptext:'Ammar masih berjuang di usia 93 tahun! Semangat berjuang di jalan Allah tidak mengenal usia. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A00,#201200)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#D97706',hl:'#FEF3C7,#5C2200',tip:'#FFFBEB,#78350F,#FCD34D',bl:'#D97706,#7A3B00',
+badge:'📖 Hal 5/7',title:'Pelajaran dari Ammar bin Yasir 💪',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,191,36,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FBBF24)">💪</span>',
+story:'Dari kisah Ammar bin Yasir, kita belajar! 📚\n\n💪 [Keluarga yang saling menguatkan iman] — Yasir, Sumayyah, Ammar saling mendukung\n🌸 [Syahid adalah kematian paling mulia] — Sumayyah syahidah pertama Islam\n🏛️ [Berkontribusi nyata] — Ammar mengangkut dua batu saat yang lain satu\n⚡ [Semangat tidak mengenal usia] — masih berjuang di usia 93 tahun\n🌟 [Kebenaran selalu menang] — nubuatan Nabi tentang Ammar terbukti',
+tipicon:'💪',tiptext:'Keluarga Ammar mengajarkan bahwa iman yang kuat membuat manusia tidak takut segalanya! 🌟'}
+]},
+{title:'Khalid bin Walid',emoji:'⚔️',accent:'#FCA5A5',prog:'linear-gradient(90deg,#FCA5A5,#DC2626)',label:'Saifullah — Pedang Allah',labelColor:'#FCA5A5',
+desc:'Panglima yang tidak pernah kalah seumur hidupnya! Dijuluki Saifullah oleh Nabi ﷺ.',badge:'⚔️ 8 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#200500,#500A00)',cbg:'linear-gradient(180deg,#1A0400,#0C0200)',ctc:'#FCA5A5',sbg:'linear-gradient(135deg,#FCA5A5,#DC2626)',sub:'8 Halaman · Pedang Allah',desc:'Khalid bin Walid — panglima yang tidak pernah kalah seumur hidupnya! Dijuluki Saifullah — Pedang Allah oleh Nabi ﷺ. ⚔️'},
+{bg:'linear-gradient(180deg,#200500,#500A00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'⚔️ Hal 1/8',title:'Panglima Terhebat Arab! ⚔️',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FCA5A5)">⚔️</span>',
+story:'Khalid bin Walid adalah [panglima perang terhebat dalam sejarah Arab] — bahkan mungkin salah satu terhebat dalam sejarah dunia!\n\nSebelum masuk Islam, ia adalah [musuh Islam yang sangat berbahaya].\n\nDi Perang Uhud, strategi Khalid berhasil [membalikkan kemenangan Muslim menjadi kekalahan]!\n\nTapi Allah memilih Khalid untuk Islam...\n\nSetelah masuk Islam, ia berubah menjadi [pedang Allah yang paling tajam] dalam memenangkan Islam! 🌟',
+tipicon:'⚔️',tiptext:'Khalid dulu musuh Islam tapi menjadi pelindung Islam terbesar! Allah bisa mengubah siapapun. 🌟'},
+{bg:'linear-gradient(180deg,#001520,#002A3D)',cbg:'#F0F8FF',tc:'#0A2A5A',sc:'#0D2448',bc:'#1565C0',hl:'#BBDEFB,#0A2A5A',tip:'#E3F2FD,#0D47A1,#64B5F6',bl:'#1565C0,#0A2A5A',
+badge:'🌟 Hal 2/8',title:'Masuk Islam dengan Penuh Keyakinan! 🌟',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4.2s;--fdl:0.5s">⭐</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">🌟</span>',
+story:'Pada tahun ke-8 Hijriah, Khalid bin Walid memutuskan masuk Islam.\n\nIa pergi ke Madinah bersama [Amr bin Ash dan Utsman bin Thalhah].\n\nSaat Nabi ﷺ melihat Khalid, beliau sangat gembira:\n[Sungguh Makkah telah memberikan kepada kita jantungnya!]\n\nKhalid bersyahadat dan Nabi ﷺ berkata kepadanya:\n[Aku memohonkan ampun kepada Allah atas semua yang telah kamu lakukan sebelumnya!]\n\nKhalidmenangis dan berkata: [Doakanlah aku ya Rasulullah!] 😭🌟',
+tipicon:'🌟',tiptext:'Nabi menyambut Khalid dengan sangat hangat! Islam menyambut siapapun yang datang dengan tulus. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'🏆 Hal 3/8',title:'Saifullah — Pedang Allah! 🏆',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><span class="fl" style="top:10px;left:36%;font-size:38px;--fd:3.5s;--fdl:0.5s">🌟</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #FCA5A5)">🏆</span>',
+story:'Di Perang Mutah — perang pertama Islam melawan Romawi — tiga panglima Muslim gugur berturut-turut!\n\nKhalifah Zaid bin Haritsah, Jafar bin Abi Thalib, Abdullah bin Rawahah...\n\nKhalidlah yang mengambil alih komando dengan [strategi brilian] dan berhasil menarik pasukan dengan selamat!\n\nNabi ﷺ di Madinah mengetahui ini melalui wahyu dan bersabda:\n[Kemudian panji diambil oleh Pedang Allah — Khalid bin Walid — dan Allah memberikan kemenangan melalui tangannya!]\n\nItulah asal gelar [Saifullah — Pedang Allah!] 🌟',
+tipicon:'🏆',tiptext:'Nabi ﷺ sendiri yang memberi gelar Saifullah kepada Khalid! Gelar yang paling membanggakan. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'🌍 Hal 4/8',title:'Tidak Pernah Kalah Seumur Hidup! 🌍',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:28px;--fd:3.8s">☀️</span><span class="fl" style="bottom:62px;left:8%;font-size:32px;--fd:3.2s">🌍</span><span class="fl" style="bottom:58px;right:8%;font-size:30px;--fd:3.5s;--fdl:0.5s">⚔️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FCA5A5)">⚔️</span>',
+story:'Khalid bin Walid terlibat dalam [lebih dari 100 pertempuran]!\n\nDan ia [tidak pernah kalah dalam satupun peperangan!] 😲\n\nKemenangan-kemenangan besarnya:\n⚔️ Perang Yamamah — menghancurkan Musailamah Al-Kadzab\n🌍 Perang melawan Persia dan Romawi\n🏰 Penaklukan Damaskus\n\nSendiri ia selalu berkata:\n[Aku tidak tidur malam karena terlalu ingin berjuang, dan siang hari aku tidak pernah istirahat karena perang!] 🌟',
+tipicon:'🌍',tiptext:'Lebih dari 100 perang dan tidak pernah kalah! Itu bukan kemampuan manusia biasa — itu pertolongan Allah. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'😢 Hal 5/8',title:'Dicopot dan Tetap Berjuang! 😢',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">🌙</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #FCA5A5)">😢</span>',
+story:'Khalifah Umar bin Khattab memutuskan untuk [mencopot Khalid dari jabatan panglima]!\n\nAlasannya: Umar khawatir orang-orang mulai mengagumi Khalid lebih dari mengagumi Allah!\n\nKhalidmenerima keputusan ini dengan [lapang dada yang luar biasa]!\n\nIa berkata: [Aku berjuang bukan untuk Umar tapi untuk Allah!]\n\nSetelah dicopot, Khalid [tetap berjuang sebagai prajurit biasa] — tanpa jabatan panglima!\n\nBetapa mulianya hati Khalid! 🌟',
+tipicon:'😢',tiptext:'Khalid tetap berjuang meski dicopot dari jabatan! Ia berjuang untuk Allah bukan untuk pangkat. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#2E0800)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#991B1B',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#991B1B,#7F1D1D',
+badge:'🌿 Hal 6/8',title:'Impian Syahid yang Tidak Terwujud 🌿',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:4s">🌙</span><span style="position:absolute;bottom:0;left:5%;font-size:36px">🌿</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#FCA5A5,rgba(252,165,165,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #FCA5A5)">⚔️</span>',
+story:'Khalid selalu bermimpi untuk [mati sebagai syahid di medan perang]!\n\nTapi Allah berkehendak lain — Khalid wafat [di atas tempat tidurnya] karena sakit!\n\nKhalidmenangis sebelum wafat:\n[Aku ikut lebih dari 100 peperangan. Di tubuhku tidak ada sejengkal pun yang tidak ada bekas luka atau pukulan. Tapi aku wafat di atas tempat tidur seperti unta yang mati!]\n\n[Tidak ada tidur bagi pengecut!]\n\nPara ulama berkata: Mungkin itulah [derajat yang lebih tinggi dari syahid] yang Allah berikan untuk Khalid. 🌟',
+tipicon:'🌿',tiptext:'Khalid menangis karena tidak syahid di medan perang! Tapi Allah yang menentukan cara wafat terbaik. 🌟'},
+{bg:'linear-gradient(180deg,#200500,#2E0800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#DC2626',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#DC2626,#7F1D1D',
+badge:'📖 Hal 7/8',title:'Pelajaran dari Khalid bin Walid ⚔️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(252,165,165,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FCA5A5)">⚔️</span>',
+story:'Dari kisah Khalid bin Walid, kita belajar! 📚\n\n⚔️ [Tidak ada yang terlambat untuk beriman] — musuh besar bisa jadi pelindung besar\n🌟 [Gunakan bakat untuk Allah] — keahlian perang Khalid untuk kejayaan Islam\n😢 [Ikhlas dalam beramal] — berjuang untuk Allah bukan untuk jabatan\n💪 [Tidak pernah menyerah] — 100+ perang tanpa kekalahan\n🌿 [Allah yang menentukan takdir terbaik] — cara wafat ada di tangan Allah',
+tipicon:'⚔️',tiptext:'Khalid mengajarkan bahwa setiap bakat yang kita miliki adalah titipan Allah yang harus digunakan untuk-Nya! 🌟'}
+]},
+{title:'Hamzah bin Abdul Muthalib',emoji:'🦁',accent:'#FB923C',prog:'linear-gradient(90deg,#FB923C,#EA580C)',label:'Sayyidusy Syuhada',labelColor:'#FB923C',
+desc:'Paman Nabi ﷺ yang paling gagah! Dijuluki Singa Allah dan Pemimpin Para Syuhada.',badge:'🦁 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'linear-gradient(180deg,#180400,#0C0200)',ctc:'#FB923C',sbg:'linear-gradient(135deg,#FB923C,#EA580C)',sub:'7 Halaman · Singa Allah',desc:'Hamzah bin Abdul Muthalib — paman Nabi ﷺ yang paling gagah! Dijuluki Asadullah — Singa Allah dan Pemimpin Para Syuhada. 🦁'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'🦁 Hal 1/7',title:'Asadullah — Singa Allah! 🦁',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,146,60,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #FB923C)">🦁</span>',
+story:'Hamzah bin Abdul Muthalib adalah [paman Nabi Muhammad ﷺ] yang hanya 2 tahun lebih tua dari Nabi.\n\nIa adalah [orang paling kuat dan paling pemberani di Makkah]!\n\nSebelum Islam, ia adalah pemburu singa dan jagoan tak tertandingi.\n\nNabi ﷺ sendiri menjulukinya:\n[Asadullah wa Asadu Rasulihi]\n[Singa Allah dan Singa Rasul-Nya!]\n\nSetelah masuk Islam, Hamzah menjadi [benteng paling kuat] yang melindungi Nabi ﷺ! 🌟',
+tipicon:'🦁',tiptext:'Hamzah dijuluki Singa Allah oleh Nabi ﷺ! Kekuatan yang digunakan untuk Islam adalah kekuatan yang paling mulia. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'😤 Hal 2/7',title:'Masuk Islam karena Membela Nabi! 😤',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FB923C)">🦁</span><span class="fl" style="bottom:45px;left:44%;font-size:28px;--fd:2.8s">💢</span><span class="ch" style="right:22%;font-size:65px;filter:drop-shadow(0 0 14px gold)">😤</span>',
+story:'Hamzah masuk Islam dengan cara yang sangat unik!\n\nIa baru pulang berburu ketika mendengar kabar bahwa [Abu Jahal menghina dan menyakiti Nabi ﷺ secara fisik]!\n\nDarah Hamzah mendidih!\n\nIa langsung mencari Abu Jahal dan memukul kepalanya dengan busur panah sambil berteriak:\n[Kamu menyakiti keponakanku?! Aku pun kini mengikuti agamanya!]\n\nItulah [saat Hamzah masuk Islam] — bukan dari ceramah, tapi dari kemarahan membela Nabi! 🌟',
+tipicon:'😤',tiptext:'Hamzah masuk Islam karena tidak tahan melihat Nabi disakiti! Cinta kepada Nabi ﷺ itulah yang menggerakkannya. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'⚔️ Hal 3/7',title:'Pahlawan Perang Badar ⚔️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #FB923C)">⚔️</span>',
+story:'Di Perang Badar, Hamzah menjadi [pahlawan yang paling banyak menumbangkan musuh]!\n\nIa bergerak seperti singa yang sedang mengamuk — tidak ada yang bisa menghentikannya!\n\nMusuh-musuh Quraisy yang paling tangguh pun tidak bisa menandingi Hamzah.\n\nNabi ﷺ berkata tentangnya:\n[Tidak ada yang lebih kuat dari Hamzah hari ini kecuali pertolongan Allah!]\n\nHamzah benar-benar menjadi [singa yang tidak tertaklukkan di Badar!] 🌟',
+tipicon:'⚔️',tiptext:'Hamzah adalah pahlawan terhebat di Perang Badar! Kekuatan yang dilandasi iman tidak tertandingi. 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#4A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+badge:'😢 Hal 4/7',title:'Syahid di Uhud — Nabi Menangis 😢',
+scene:'<span class="fl" style="top:10px;left:18%;font-size:26px;--fd:3.5s">🌑</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#600800,#300F00)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 0 18px #FB923C)">🦁</span>',
+story:'Di Perang Uhud, Hamzah berjuang dengan sangat gagah...\n\nTapi musuh menyewa seorang pemburu bernama [Wahsyi] khusus untuk membunuh Hamzah!\n\nWahsyi melempar tombak dari kejauhan dan [Hamzah pun gugur sebagai syahid]. 😢\n\nKetika Nabi ﷺ melihat jenazah Hamzah yang tidak dimuliakan, [beliau menangis tersedu-sedu]!\n\nNabi ﷺ bersabda: [Hamzah adalah Sayyidusy Syuhada — Pemimpin Para Syahid — di sisi Allah!] 🌟',
+tipicon:'😢',tiptext:'Nabi menangis saat melihat jenazah Hamzah! Hamzah adalah pemimpin para syuhada — gelar paling mulia. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#3A0E00)',cbg:'#FFF8F2',tc:'#5C2200',sc:'#4A1800',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'🌸 Hal 5/7',title:'Wahsyi Akhirnya Masuk Islam! 🌸',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #FB923C)">🦁</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💕</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">😊</span>',
+story:'Wahsyi — pembunuh Hamzah — akhirnya [masuk Islam saat Fathu Makkah]!\n\nIa sangat takut datang kepada Nabi ﷺ...\n\nTapi Nabi ﷺ memaafkannya dan hanya berkata:\n[Jangan tampakkan dirimu di hadapanku, sebab aku teringat Hamzah!]\n\nWahsyi pun hidup sebagai muslim dan bahkan ikut membunuh [Musailamah Al-Kadzab — nabi palsu] dengan tombak yang sama!\n\nWahsyi berkata: [Tombak yang dulu kugunakan untuk membunuh orang terbaik, kini kugunakan untuk membunuh orang terjahat!] 🌟',
+tipicon:'🌸',tiptext:'Nabi memaafkan pembunuh pamannya! Itulah keagungan akhlak Rasulullah ﷺ yang tiada tara. 🌟'},
+{bg:'linear-gradient(180deg,#1A0500,#1E0800)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#EA580C',hl:'#FFD9B5,#5C2200',tip:'#FFF0E0,#7C2D12,#FB923C',bl:'#EA580C,#7C2D12',
+badge:'📖 Hal 6/7',title:'Pelajaran dari Hamzah bin Abdul Muthalib 🦁',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(251,146,60,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #FB923C)">🦁</span>',
+story:'Dari kisah Hamzah bin Abdul Muthalib, kita belajar! 📚\n\n🦁 [Kekuatan untuk kebaikan] — Hamzah gunakan kekuatannya untuk melindungi Islam\n😤 [Bela yang dizalimi] — marah melihat Nabi disakiti membawanya ke Islam\n⚔️ [Pahlawan sejati tidak kenal takut] — singa yang tidak tertaklukkan\n😢 [Syahid adalah kematian paling mulia] — Pemimpin Para Syahid di sisi Allah\n🌸 [Maafkan musuh] — Nabi memaafkan Wahsyi pembunuh pamannya',
+tipicon:'🦁',tiptext:'Hamzah mengajarkan bahwa kekuatan fisik yang dilandasi iman adalah kekuatan yang paling mulia! 🌟'}
+]},
+{title:'Fatimah Az-Zahra',emoji:'🌸',accent:'#F0ABFC',prog:'linear-gradient(90deg,#F0ABFC,#9333EA)',label:'Sayyidatu Nisa Al-Alamin',labelColor:'#F0ABFC',
+desc:'Putri bungsu Nabi ﷺ yang paling dicintai! Pemimpin wanita seluruh alam.',badge:'🌸 8 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'linear-gradient(180deg,#180818,#0C040C)',ctc:'#F0ABFC',sbg:'linear-gradient(135deg,#F0ABFC,#9333EA)',sub:'8 Halaman · Putri Kesayangan Nabi',desc:'Fatimah Az-Zahra, putri bungsu Nabi ﷺ yang paling dicintai! Pemimpin seluruh wanita di surga. 🌸'},
+{bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+badge:'🌸 Hal 1/8',title:'Az-Zahra — Yang Bersinar 🌸',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(240,171,252,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #F0ABFC)">🌸</span>',
+story:'Fatimah binti Muhammad ﷺ mendapat gelar [Az-Zahra] yang berarti [yang bersinar atau bercahaya].\n\nIa adalah [putri bungsu Nabi ﷺ yang paling dicintai] dari istri pertama, Khadijah.\n\nNabi ﷺ bersabda:\n[Fatimah adalah bagian dariku. Siapa yang menyakitinya berarti menyakitiku, dan siapa yang membuatnya gembira berarti membuat aku gembira!]\n\nDan dalam hadis lain:\n[Fatimah adalah [pemimpin wanita penghuni surga]!] 🌟',
+tipicon:'🌸',tiptext:'Fatimah adalah bagian dari Nabi ﷺ! Menyayangi Fatimah berarti menyayangi Nabi ﷺ. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'💕 Hal 2/8',title:'Mirip Sekali dengan Nabi ﷺ 💕',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="fl" style="top:12px;right:14%;font-size:26px;--fd:4s;--fdl:0.5s">🌟</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #F0ABFC)">🌸</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">💕</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px gold)">🌙</span>',
+story:'Aisyah pernah berkata:\n[Aku tidak pernah melihat seseorang yang lebih mirip dengan Rasulullah ﷺ dalam bicara, duduk, dan berdiri selain Fatimah!]\n\nKetika Fatimah datang ke tempat Nabi ﷺ:\n[Nabi berdiri menyambutnya, menciumnya, dan mendudukkannya di tempatnya!]\n\nKetika Nabi datang ke tempat Fatimah:\n[Fatimah berdiri menyambutnya, menciumnya, dan mendudukkannya di tempatnya!]\n\nBetapa indahnya [hubungan ayah dan anak] yang penuh cinta dan rasa hormat! 🌟',
+tipicon:'💕',tiptext:'Nabi ﷺ selalu berdiri menyambut Fatimah! Itulah penghormatan seorang ayah kepada putrinya yang mulia. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A1A,#350A35)',cbg:'#FDF8FF',tc:'#4A0A7A',sc:'#3D0A65',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+badge:'❤️ Hal 3/8',title:'Menikah dengan Ali bin Abi Thalib ❤️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">✨</span><span class="ch" style="left:22%;font-size:68px;filter:drop-shadow(0 0 18px #F0ABFC)">🌸</span><span class="fl" style="bottom:45px;left:44%;font-size:30px;--fd:2.8s">❤️</span><span class="ch" style="right:22%;font-size:68px;filter:drop-shadow(0 0 14px #E879F9)">🦁</span>',
+story:'Banyak sahabat mulia yang ingin menikahi Fatimah — termasuk Abu Bakar dan Umar!\n\nTapi Nabi ﷺ berkata:\n[Aku menunggu perintah Allah untuk Fatimah!]\n\nDan yang menikahi Fatimah akhirnya adalah [Ali bin Abi Thalib].\n\nPernikahan mereka sangat sederhana — hanya dari mahar baju besi Ali.\n\nTapi dari pernikahan ini lahir [Hasan, Husain, Zainab, dan Ummu Kultsum] — keturunan mulia Nabi ﷺ!\n\nFatimah dan Ali adalah pasangan yang paling sempurna imannya. 🌟',
+tipicon:'❤️',tiptext:'Fatimah menikah dengan sederhana tapi melahirkan keturunan Nabi yang paling mulia! Kebahagiaan dari iman, bukan harta. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003518)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#1E8449',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#1E8449,#0A4A25',
+badge:'💪 Hal 4/8',title:'Fatimah yang Tangguh dan Sabar 💪',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 20px #F0ABFC)">💪</span>',
+story:'Fatimah hidup dalam [kondisi yang sangat sederhana dan berat].\n\nIa mengerjakan semua pekerjaan rumah sendiri — sampai tangannya [kapalan karena menggiling gandum]!\n\nSuatu hari ia mendatangi Nabi ﷺ untuk meminta pembantu...\n\nNabi ﷺ tidak memberinya pembantu, tapi mengajarinya:\n[Apakah tidak kamu mau aku ajarkan sesuatu yang lebih baik dari pembantu?\n[Bacalah 33x Subhanallah, 33x Alhamdulillah, dan 34x Allahu Akbar sebelum tidur!]\n\nFatimah menerima dengan penuh rasa syukur. 🌟',
+tipicon:'💪',tiptext:'Nabi mengajari Fatimah dzikir, bukan memberinya pembantu! Dzikir adalah kekuatan terbesar yang Allah berikan. 🌟'},
+{bg:'linear-gradient(180deg,#0A0820,#1A2060)',cbg:'#F0F4FF',tc:'#1E1E6E',sc:'#181860',bc:'#3730A3',hl:'#C7D2FE,#1E1E6E',tip:'#E0E7FF,#1E40AF,#818CF8',bl:'#3730A3,#1E1E6E',
+badge:'😢 Hal 5/8',title:'6 Bulan Setelah Nabi Wafat 😢',
+scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#F0ABFC,rgba(240,171,252,0.1));opacity:0.6;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 22px #F0ABFC)">😢</span>',
+story:'Saat Nabi ﷺ hendak wafat, beliau membisikkan sesuatu kepada Fatimah...\n\nFatimah menangis, kemudian tersenyum.\n\nAisyah bertanya setelah Nabi wafat, Fatimah berkata:\n[Pertama Nabi memberitahuku bahwa beliau akan wafat — aku menangis. Lalu beliau memberitahuku bahwa [aku adalah orang pertama dari keluarganya yang akan menyusul beliau] — aku tersenyum!]\n\nDan memang, Fatimah wafat hanya [6 bulan setelah Nabi ﷺ] — segera bertemu ayahnya tercinta di surga! 😭🌟',
+tipicon:'😢',tiptext:'Fatimah hanya bertahan 6 bulan tanpa Nabi ﷺ! Betapa besar cintanya kepada ayahnya. 🌟'},
+{bg:'linear-gradient(180deg,#1A0A1A,#280A28)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#9333EA',hl:'#E8D0FF,#4A0A7A',tip:'#F0E0FF,#5A0A8A,#C39BD3',bl:'#9333EA,#4A0A7A',
+badge:'📖 Hal 6/8',title:'Pelajaran dari Fatimah Az-Zahra 🌸',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(240,171,252,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #F0ABFC)">🌸</span>',
+story:'Dari kisah Fatimah Az-Zahra, kita belajar! 📚\n\n🌸 [Kemuliaan dari ketaatan] — Fatimah mulia bukan karena putri Nabi tapi karena imannya\n💕 [Cintai orang tua] — Fatimah sangat mencintai ayahnya Nabi ﷺ\n💪 [Sabar dan tangguh] — hidup susah tapi tidak mengeluh\n🙏 [Dzikir lebih baik dari pembantu] — Nabi mengajari Fatimah kekuatan dzikir\n😢 [Rindu kepada Allah dan Nabi] — Fatimah tidak kuat hidup jauh dari ayahnya',
+tipicon:'🌸',tiptext:'Fatimah mengajarkan bahwa wanita mulia adalah yang taat kepada Allah dan berbakti kepada orang tuanya! 🌟'}
+]},
+{title:'Zaid bin Haritsah',emoji:'❤️',accent:'#86EFAC',prog:'linear-gradient(90deg,#86EFAC,#16A34A)',label:'Anak Angkat Nabi',labelColor:'#86EFAC',
+desc:'Anak angkat yang sangat dicintai Nabi ﷺ! Namanya diabadikan dalam Al-Quran.',badge:'❤️ 7 Hal',
+pages:[
+{cover:1,bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'linear-gradient(180deg,#001508,#000A04)',ctc:'#86EFAC',sbg:'linear-gradient(135deg,#86EFAC,#16A34A)',sub:'7 Halaman · Kekasih Rasulullah',desc:'Zaid bin Haritsah — budak yang menjadi anak angkat Nabi ﷺ! Namanya disebut Allah langsung dalam Al-Quran. ❤️'},
+{bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#16A34A',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#16A34A,#0A4A25',
+badge:'❤️ Hal 1/7',title:'Dari Budak Menjadi Anak Nabi! ❤️',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:32px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.3),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 28px #86EFAC)">❤️</span>',
+story:'Zaid bin Haritsah adalah seorang anak yang [diculik dan dijual sebagai budak] saat masih kecil.\n\nIa akhirnya dibeli oleh Khadijah, lalu diberikan kepada Nabi ﷺ.\n\nNabi ﷺ sangat menyayangi Zaid!\n\nSaat ayah kandung Zaid datang untuk menebus dan membawanya pulang, [Zaid memilih untuk tetap bersama Nabi ﷺ]!\n\nNabi ﷺ pun [mengangkat Zaid sebagai anak] di hadapan seluruh sahabat:\n[Ini anakku!]\n\nSejak itu Zaid dipanggil [Zaid bin Muhammad]! 🌟',
+tipicon:'❤️',tiptext:'Zaid memilih Nabi ﷺ atas ayah kandungnya sendiri! Itulah cinta yang melampaui ikatan darah. 🌟'},
+{bg:'linear-gradient(180deg,#0A1A00,#1A3A00)',cbg:'#F8FFF0',tc:'#1A3A0A',sc:'#183008',bc:'#3F6212',hl:'#DCEDC8,#1A3A0A',tip:'#F1F8E9,#33691E,#AED581',bl:'#3F6212,#1A3A0A',
+badge:'📖 Hal 2/7',title:'Nama Zaid Ada di Al-Quran! 📖',
+scene:'<span class="fl" style="top:5px;left:10%;font-size:30px;--fd:4s">⭐</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.28),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:80px;filter:drop-shadow(0 0 25px #86EFAC)">📖</span>',
+story:'Zaid bin Haritsah adalah [satu-satunya sahabat Nabi yang namanya disebutkan Allah langsung dalam Al-Quran!]\n\nDi Surah Al-Ahzab ayat 37, Allah menyebutkan:\n[...maka tatkala Zaid telah mengakhiri keperluan dari istrinya (menceraikannya), Kami kawinkan kamu dengannya...]\n\nSubhanallah! Di antara ribuan sahabat, [hanya Zaid yang namanya diabadikan Allah dalam Al-Quran]!\n\nItulah bukti betapa mulianya Zaid di sisi Allah! 🌟',
+tipicon:'📖',tiptext:'Nama Zaid ada di Al-Quran! Betapa mulianya beliau — satu-satunya sahabat yang disebutkan namanya oleh Allah. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#003A18)',cbg:'#F0FFF8',tc:'#0A4A25',sc:'#0D3D20',bc:'#16A34A',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#16A34A,#0A4A25',
+badge:'⚔️ Hal 3/7',title:'Panglima yang Dicintai Nabi ⚔️',
+scene:'<span class="fl" style="top:8px;left:12%;font-size:30px;--fd:3.8s">☀️</span><span style="position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(#C8956C,#8B5E3C)"></span><span class="ch" style="left:50%;transform:translateX(-50%);font-size:75px;filter:drop-shadow(0 0 20px #86EFAC)">⚔️</span>',
+story:'Zaid bin Haritsah sering dipercaya Nabi ﷺ sebagai [panglima berbagai ekspedisi]!\n\nIa memimpin lebih dari 10 ekspedisi militer.\n\nNabi ﷺ sangat mempercayai kemampuan Zaid.\n\nNabi ﷺ pernah bersabda:\n[Zaid adalah orang yang paling aku cintai setelah Allah dan Rasul-Nya!]\n\nBahkan putra Zaid — [Usamah bin Zaid] — juga sangat dicintai Nabi ﷺ dan diberi gelar [kekasih putra kekasih]! 🌟',
+tipicon:'⚔️',tiptext:'Zaid disebut Nabi sebagai orang yang paling dicintai! Cinta Nabi ﷺ adalah anugerah yang paling berharga. 🌟'},
+{bg:'linear-gradient(180deg,#1A0000,#3A0000)',cbg:'#FFF5F5',tc:'#7F1D1D',sc:'#6B1515',bc:'#B91C1C',hl:'#FED7D7,#7F1D1D',tip:'#FEE2E2,#7F1D1D,#FCA5A5',bl:'#B91C1C,#7F1D1D',
+badge:'😢 Hal 4/7',title:'Syahid di Perang Mutah 😢',
+scene:'<span class="fl" style="top:8px;left:14%;font-size:34px;--fd:3.8s">🌙</span><span class="fl" style="bottom:65px;left:50%;transform:translateX(-50%);font-size:42px;--fd:3s">🌸</span><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:4px;height:170px;background:linear-gradient(#86EFAC,rgba(134,239,172,0.1));opacity:0.5;border-radius:3px"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:78px;filter:drop-shadow(0 0 18px #86EFAC)">❤️</span>',
+story:'Di Perang Mutah — melawan pasukan Romawi yang jauh lebih besar — [Zaid ditunjuk Nabi ﷺ sebagai panglima utama]!\n\nZaid berjuang dengan sangat gagah di bawah panji Islam...\n\nTapi akhirnya Zaid [gugur sebagai syahid] di tangan pasukan Romawi. 😢\n\nNabi ﷺ di Madinah mengetahuinya melalui wahyu. Saat memberitahu para sahabat:\n[Beliau menangis dengan air mata yang mengalir deras!]\n\nNabi berkata: [Panji diambil Zaid dan ia gugur. Kemudian diambil Jafar dan ia pun gugur...] 🌟',
+tipicon:'😢',tiptext:'Nabi menangis saat mengetahui Zaid gugur! Itulah cinta Nabi kepada sahabatnya yang sangat tulus. 🌟'},
+{bg:'linear-gradient(180deg,#001A0A,#002A14)',cbg:'#FDFFF8',tc:'#1A3A0A',sc:'#183008',bc:'#16A34A',hl:'#C3F2D8,#0A4A25',tip:'#DFFBEE,#0E5E30,#6FCF97',bl:'#16A34A,#0A4A25',
+badge:'📖 Hal 5/7',title:'Pelajaran dari Zaid bin Haritsah ❤️',
+scene:'<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:115px;height:200px;background:radial-gradient(ellipse,rgba(134,239,172,0.25),transparent)"></div><span class="ch" style="left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 0 26px #86EFAC)">❤️</span>',
+story:'Dari kisah Zaid bin Haritsah, kita belajar! 📚\n\n❤️ [Cinta yang melampaui ikatan darah] — memilih Nabi ﷺ atas ayah kandung\n📖 [Diabadikan Allah dalam Al-Quran] — satu-satunya sahabat yang disebut namanya\n⚔️ [Dipercaya karena amanah] — Nabi selalu percayakan kepada Zaid\n😢 [Syahid adalah impian mukmin] — Zaid syahid demi Islam\n💕 [Cinta Nabi ﷺ adalah anugerah] — Zaid adalah orang yang paling dicintai Nabi',
+tipicon:'❤️',tiptext:'Zaid mengajarkan bahwa cinta sejati kepada Allah dan Rasul-Nya melampaui semua ikatan dunia! 🌟'}
+]}
+];
+
+var cur={book:null,page:0,total:0,visited:{}};
+(function(){
+  var grid=document.getElementById('homeGrid');
+  BOOKS.forEach(function(b,i){
+    var div=document.createElement('div');
+    div.className='bcard c'+i;
+    div.innerHTML='<div class="cscene">'+b.emoji+'</div><div class="cinfo"><div style="font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase;display:inline-block;background:rgba(255,255,255,0.1);color:'+b.labelColor+'">'+b.label+'</div><div class="cnabi">'+b.title+'</div><div class="cdesc">'+b.desc+'</div><span class="cbadge">'+b.badge+'</span></div>';
+    div.onclick=(function(idx){return function(){openBook(idx);};})(i);
+    grid.appendChild(div);
+  });
+})();
+function renderStory(t,hb,hc){return t.replace(/\[([^\]]+)\]/g,'<span style="background:'+hb+';color:'+hc+';padding:1px 7px;border-radius:8px;font-weight:800;display:inline">$1</span>').replace(/\n/g,'<br>');}
+function buildPages(book){
+  var html='',pages=book.pages,total=pages.length-1;
+  pages.forEach(function(p,i){
+    if(p.cover){
+      html+='<div class="page active" data-page="0"><div class="pscene" style="background:'+p.bg+';display:flex;align-items:center;justify-content:center;"><span style="font-size:80px;filter:drop-shadow(0 0 22px '+book.accent+');animation:fl 3.5s ease-in-out infinite">'+book.emoji+'</span></div><div style="background:'+p.cbg+';padding:18px;text-align:center;"><div style="font-family:Baloo 2,cursive;font-size:22px;color:'+p.ctc+';line-height:1.3;margin-bottom:4px">'+book.title+'<br><span style="font-size:14px;opacity:0.7">'+p.sub+'</span></div><p style="font-size:13px;line-height:1.8;font-weight:600;color:'+p.ctc+';opacity:0.82;margin:10px 0 16px">'+p.desc+'</p><button onclick="goToPage(1)" style="font-family:Baloo 2,cursive;font-size:16px;padding:11px 28px;border:none;border-radius:50px;cursor:pointer;background:'+p.sbg+';color:white;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.3)">⭐ Mulai Cerita ⭐</button></div></div>';
+    } else {
+      var hl=(p.hl||'#eee,#000').split(','),tip=(p.tip||'#f5f5f5,#333,#ccc').split(','),bl=(p.bl||'#444,#222').split(',');
+      var isLast=(i===total);
+      var prev='<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i-1)+')">← Kembali</button>';
+      var next=isLast?'<button class="pnbtn" style="background:linear-gradient(135deg,#FFD700,#D4A017);color:#5A3E00" onclick="goHome()">🏠 Beranda</button>':'<button class="pnbtn" style="background:linear-gradient(135deg,'+bl[0]+','+bl[1]+')" onclick="goToPage('+(i+1)+')">Lanjut →</button>';
+      html+='<div class="page" data-page="'+i+'"><div class="pscene" style="background:'+p.bg+'">'+p.scene+'</div><div class="pcontent" style="background:'+p.cbg+'"><span class="pbadge" style="background:'+p.bc+'">'+p.badge+'</span><div class="ptitle" style="color:'+p.tc+'">'+p.title+'</div><p class="pstory" style="color:'+p.sc+'">'+renderStory(p.story,hl[0],hl[1])+'</p><div class="ptip" style="background:'+tip[0]+';color:'+tip[1]+';border:2px dashed '+tip[2]+'"><span style="font-size:19px;flex-shrink:0">'+p.tipicon+'</span><span>'+p.tiptext+'</span></div></div><div class="pnav" style="background:'+p.cbg+'">'+prev+'<div class="pinfo">'+i+'/'+total+'</div>'+next+'</div></div>';
+    }
+  });
+  return html;
+}
+function openBook(idx){
+  var book=BOOKS[idx];cur.book=book;cur.page=0;cur.total=book.pages.length-1;cur.visited={};
+  document.getElementById('bwrap').innerHTML=buildPages(book);
+  document.getElementById('tbtitle').textContent=book.title;
+  document.getElementById('pfill').style.background=book.prog;
+  var dr=document.getElementById('dotsrow');dr.innerHTML='';
+  for(var i=0;i<book.pages.length;i++){var d=document.createElement('div');d.className='dot';(function(n){d.onclick=function(){goToPage(n);};})(i);dr.appendChild(d);}
+  document.getElementById('home').classList.remove('active');
+  document.getElementById('bscreen').classList.add('active');
+  goToPage(0);
+}
+function goHome(){document.getElementById('bscreen').classList.remove('active');document.getElementById('home').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function goToPage(n){
+  var pages=document.querySelectorAll('#bwrap .page');
+  for(var i=0;i<pages.length;i++)pages[i].classList.remove('active');
+  var t=document.querySelector('#bwrap .page[data-page="'+n+'"]');
+  if(t)t.classList.add('active');
+  cur.page=n;cur.visited[n]=true;
+  var dots=document.querySelectorAll('#dotsrow .dot');
+  for(var i=0;i<dots.length;i++){
+    var a=(i===n),v=!!cur.visited[i];
+    dots[i].style.background=a?cur.book.accent:(v?'rgba(255,255,255,0.15)':'');
+    dots[i].style.borderColor=a?cur.book.accent:(v?'rgba(255,255,255,0.35)':'rgba(255,255,255,0.2)');
+    dots[i].style.transform=a?'scale(1.5)':'';
+    dots[i].style.boxShadow=a?('0 0 8px '+cur.book.accent):'';
+  }
+  var pct=n===0?0:Math.round(n/cur.total*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pltext').textContent=n===0?'Cover':('Halaman '+n+' dari '+cur.total);
+  document.getElementById('plpct').textContent=pct+'%';
+  document.getElementById('tbcount').textContent=n===0?'':(n+'/'+cur.total);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+<script src="premium_features.js"></script>
+</body>
+</html>

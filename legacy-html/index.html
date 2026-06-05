@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>Kisah Para Nabi — 25 Nabi</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#060D24;min-height:100vh;overflow-x:hidden;}
+.sf{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.sd{position:absolute;background:white;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:0;}50%{opacity:var(--o,.5);}}
+@keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* HERO */
+.hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:30px 16px 20px;text-align:center;}
+.moon{font-size:60px;animation:fl 4s ease-in-out infinite;display:block;margin-bottom:8px;}
+.app-title{font-family:'Baloo 2',cursive;font-size:clamp(28px,7vw,52px);color:#FFD700;text-shadow:0 0 30px rgba(255,215,0,0.4),3px 3px 0 rgba(0,0,0,0.4);line-height:1.2;margin-bottom:6px;}
+.app-sub{font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:10px;}
+.app-desc{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.8;font-weight:600;max-width:380px;margin-bottom:8px;}
+
+/* STATS BAR */
+.stats{display:flex;gap:16px;justify-content:center;margin:16px 0 28px;}
+.stat{text-align:center;padding:10px 18px;background:rgba(255,255,255,0.06);border-radius:16px;border:1px solid rgba(255,255,255,0.1);}
+.stat-num{font-family:'Baloo 2',cursive;font-size:22px;color:#FFD700;font-weight:800;display:block;}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.5);font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+/* JILID CARDS */
+.container{position:relative;z-index:1;width:100%;max-width:500px;margin:0 auto;padding:0 16px 50px;display:flex;flex-direction:column;gap:20px;}
+
+.jcard{border-radius:28px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:transform .25s,box-shadow .25s;}
+.jcard:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,0.6);}
+.jcard:active{transform:scale(0.98);}
+
+/* Jilid 1 */
+.j1{background:linear-gradient(180deg,#0D1B4B,#1A0A3E);}
+.j1 .jbanner{background:linear-gradient(135deg,#020818,#0D1B4B,#1A0A3E,#2C0A15);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.j1 .jbody{padding:20px 22px 22px;}
+.j1 .jnum{color:#FFD700;}
+.j1 .jtag{background:rgba(255,215,0,0.15);color:#FFD700;border:1px solid rgba(255,215,0,0.3);}
+.j1 .jbtn{background:linear-gradient(135deg,#FFD700,#FF8C42);color:white;}
+
+/* Jilid 2 */
+.j2{background:linear-gradient(180deg,#0A1A3A,#1A0A35);}
+.j2 .jbanner{background:linear-gradient(135deg,#020C20,#051830,#082050,#0A1040);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.j2 .jbody{padding:20px 22px 22px;}
+.j2 .jnum{color:#A78BFA;}
+.j2 .jtag{background:rgba(167,139,250,0.15);color:#A78BFA;border:1px solid rgba(167,139,250,0.3);}
+.j2 .jbtn{background:linear-gradient(135deg,#A78BFA,#7C3AED);color:white;}
+
+/* Jilid 3 */
+.j3{background:linear-gradient(180deg,#001A0A,#0A1A00);}
+.j3 .jbanner{background:linear-gradient(135deg,#001A0A,#003518,#006030,#1A1A00);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.j3 .jbody{padding:20px 22px 22px;}
+.j3 .jnum{color:#4ADE80;}
+.j3 .jtag{background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.3);}
+.j3 .jbtn{background:linear-gradient(135deg,#4ADE80,#16A34A);color:white;}
+
+/* Card inner elements */
+.jnum{font-family:'Baloo 2',cursive;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;}
+.jtitle{font-family:'Baloo 2',cursive;font-size:22px;color:white;margin-bottom:6px;line-height:1.3;}
+.jdesc{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.7;font-weight:600;margin-bottom:14px;}
+.jtag{display:inline-block;font-size:10px;font-weight:800;padding:3px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px;}
+.jnabis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.jnabi-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);}
+.jbtn{font-family:'Baloo 2',cursive;font-size:15px;padding:12px 28px;border:none;border-radius:50px;cursor:pointer;font-weight:700;width:100%;box-shadow:0 6px 20px rgba(0,0,0,0.3);transition:transform .2s;}
+.jbtn:hover{transform:scale(1.02);}
+.jbtn:active{transform:scale(0.98);}
+
+/* Banner emojis */
+.bemoji{font-size:52px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,255,255,0.3));}
+.fl{position:absolute;animation:fl var(--fd,3s) ease-in-out infinite var(--fdl,0s);}
+
+/* Footer */
+.footer{position:relative;z-index:1;text-align:center;padding:0 16px 40px;color:rgba(255,255,255,0.3);font-size:11px;font-weight:700;letter-spacing:1px;line-height:2;}
+
+/* Bismillah header */
+.bismillah{font-family:'Baloo 2',cursive;font-size:18px;color:rgba(255,215,0,0.6);margin-bottom:4px;letter-spacing:2px;}
+
+/* IG Feedback Styles */
+.ig-float{position:fixed;bottom:20px;right:20px;z-index:100;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 15px rgba(0,0,0,0.4);transition:transform .3s;font-size:24px;}
+.ig-float:hover{transform:scale(1.1) rotate(5deg);}
+.ig-link{color:#FFD700;text-decoration:none;border-bottom:1px dashed #FFD700;padding-bottom:1px;}
+.ig-link:hover{color:white;border-color:white;}
+</style>
+</head>
+<body>
+<div class="sf" id="sf"></div>
+
+<!-- Option A: Floating Button -->
+<a href="https://instagram.com/hnzdev" target="_blank" class="ig-float" title="Kritik & Saran">
+  <svg style="width:24px;height:24px" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A1.25,1.25 0 0,0 16.75,7A1.25,1.25 0 0,0 18,8.25A1.25,1.25 0 0,0 19.25,7A1.25,1.25 0 0,0 18,5.75Z" /></svg>
+</a>
+
+<div class="hero">
+  <span class="bismillah">﷽</span>
+  <span class="moon">🌙</span>
+  <div class="app-title">Kisah Para Nabi</div>
+  <div class="app-sub">📖 Buku Cerita Islami untuk Si Kecil</div>
+  <p class="app-desc">Kenali 25 Nabi pilihan Allah dalam cerita yang seru dan penuh pelajaran! 🤲✨</p>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">25</span>
+      <span class="stat-lbl">Nabi</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">3</span>
+      <span class="stat-lbl">Jilid</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">213</span>
+      <span class="stat-lbl">Halaman</span>
+    </div>
+  </div>
+  
+  <!-- Search Bar Glassmorphism -->
+  <div class="search-wrap" style="width: 100%; max-width: 420px; margin: 10px auto 20px auto; padding: 0 16px; position: relative; z-index: 10;">
+    <div style="position: relative; display: flex; align-items: center; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(255, 255, 255, 0.08); border-radius: 24px; padding: 10px 18px; backdrop-filter: blur(15px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); transition: all 0.3s ease;" class="glass-search">
+      <span style="font-size: 18px; margin-right: 10px; color: rgba(255,215,0,0.85); filter: drop-shadow(0 0 4px rgba(255,215,0,0.3));">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="Cari nabi, sahabat, perang, atau kisah..." style="flex: 1; background: transparent; border: none; outline: none; font-size: 14px; font-family: 'Nunito', sans-serif; font-weight: 700; color: white; padding: 2px 0;" oninput="filterCards()">
+    </div>
+  </div>
+
+  <!-- Glowing Lemari Lencana Emasmu -->
+  <div id="badgeCabinet" style="width: 100%; max-width: 420px; margin: 0 auto 10px auto; padding: 18px 22px; background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 2px solid rgba(255,215,0,0.15); border-radius: 28px; backdrop-filter: blur(12px); box-shadow: 0 16px 40px rgba(0,0,0,0.4), inset 0 0 20px rgba(255,215,0,0.05); text-align: center; display: none;">
+    <div style="font-family: 'Baloo 2', cursive; font-size: 18px; color: #FFD700; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; text-shadow: 0 0 10px rgba(255,215,0,0.3);">
+      🏆 Lemari Lencana Emasmu
+    </div>
+    <div style="font-size: 11px; color: rgba(255,255,255,0.45); font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px;">
+      Koleksi Bintang Emas Kisah yang Telah Kamu Selesaikan!
+    </div>
+    <div id="badgeList" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 6px;">
+      <!-- Badges will be dynamically inserted here -->
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- JILID 1 -->
+  <div class="jcard j1" onclick="window.location.href='kisah-para-nabi-final.html'">
+    <div class="jbanner">
+      <span class="fl" style="top:10px;left:12%;font-size:28px;--fd:3.5s">🌙</span>
+      <span class="fl" style="top:14px;right:14%;font-size:24px;--fd:4s;--fdl:0.5s">⭐</span>
+      <span class="fl" style="top:8px;left:42%;font-size:20px;--fd:3.2s;--fdl:1s">✨</span>
+      <span class="fl" style="bottom:20px;left:14%;font-size:22px;--fd:3.8s;--fdl:0.3s">🔥</span>
+      <span class="fl" style="bottom:24px;right:16%;font-size:20px;--fd:4.2s;--fdl:0.8s">🌊</span>
+      <span class="bemy" style="font-size:64px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 18px gold)">🧑</span>
+    </div>
+    <div class="jbody">
+      <span class="jnum">📖 Jilid 1</span>
+      <div class="jtitle">Dari Adam hingga Luth</div>
+      <p class="jdesc">Kisah manusia pertama, nabi penemu tulisan, bahtera besar, hingga kota yang dihancurkan Allah.</p>
+      <span class="jtag">✨ 7 Nabi · 74 Halaman</span>
+      <div class="jnabis">
+        <span class="jnabi-chip">🧑 Adam</span>
+        <span class="jnabi-chip">✍️ Idris</span>
+        <span class="jnabi-chip">🚢 Nuh</span>
+        <span class="jnabi-chip">🌬️ Hud</span>
+        <span class="jnabi-chip">🐪 Shaleh</span>
+        <span class="jnabi-chip">🔥 Ibrahim</span>
+        <span class="jnabi-chip">🏙️ Luth</span>
+      </div>
+      <button class="jbtn j1btn" style="background:linear-gradient(135deg,#FFD700,#FF8C42);color:white;">
+        📖 Buka Jilid 1
+      </button>
+    </div>
+  </div>
+
+  <!-- JILID 2 -->
+  <div class="jcard j2" onclick="window.location.href='nabi-jilid-2.html'">
+    <div class="jbanner">
+      <span class="fl" style="top:10px;left:12%;font-size:28px;--fd:3.5s">🐑</span>
+      <span class="fl" style="top:14px;right:14%;font-size:24px;--fd:4s;--fdl:0.5s">👑</span>
+      <span class="fl" style="top:8px;left:42%;font-size:20px;--fd:3.2s;--fdl:1s">🌊</span>
+      <span class="fl" style="bottom:20px;left:14%;font-size:22px;--fd:3.8s;--fdl:0.3s">💪</span>
+      <span class="fl" style="bottom:24px;right:16%;font-size:20px;--fd:4.2s;--fdl:0.8s">🌿</span>
+      <span class="bemy" style="font-size:64px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 18px #A78BFA)">🚢</span>
+    </div>
+    <div class="jbody">
+      <span class="jnum" style="color:#A78BFA;">📖 Jilid 2</span>
+      <div class="jtitle">Dari Ismail hingga Harun</div>
+      <p class="jdesc">Kisah pengorbanan, nabi paling sabar, raja Mesir, dan pembebasan Bani Israel dari Firaun.</p>
+      <span class="jtag" style="background:rgba(167,139,250,0.15);color:#A78BFA;border:1px solid rgba(167,139,250,0.3);">🌟 8 Nabi · 63 Halaman</span>
+      <div class="jnabis">
+        <span class="jnabi-chip">🐑 Ismail</span>
+        <span class="jnabi-chip">🌿 Ishaq</span>
+        <span class="jnabi-chip">⭐ Yaqub</span>
+        <span class="jnabi-chip">👑 Yusuf</span>
+        <span class="jnabi-chip">💪 Ayyub</span>
+        <span class="jnabi-chip">🌾 Syuaib</span>
+        <span class="jnabi-chip">🌊 Musa</span>
+        <span class="jnabi-chip">🌿 Harun</span>
+      </div>
+      <button class="jbtn" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);color:white;">
+        📖 Buka Jilid 2
+      </button>
+    </div>
+  </div>
+
+  <!-- JILID 3 -->
+  <div class="jcard j3" onclick="window.location.href='nabi-jilid-3.html'">
+    <div class="jbanner">
+      <span class="fl" style="top:10px;left:12%;font-size:28px;--fd:3.5s">⭐</span>
+      <span class="fl" style="top:14px;right:14%;font-size:24px;--fd:4s;--fdl:0.5s">🐋</span>
+      <span class="fl" style="top:8px;left:42%;font-size:20px;--fd:3.2s;--fdl:1s">✨</span>
+      <span class="fl" style="bottom:20px;left:14%;font-size:22px;--fd:3.8s;--fdl:0.3s">🦋</span>
+      <span class="fl" style="bottom:24px;right:16%;font-size:20px;--fd:4.2s;--fdl:0.8s">🌙</span>
+      <span class="bemy" style="font-size:64px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 18px #4ADE80)">🌙</span>
+    </div>
+    <div class="jbody">
+      <span class="jnum" style="color:#4ADE80;">📖 Jilid 3</span>
+      <div class="jtitle">Dari Dzulkifli hingga Muhammad ﷺ</div>
+      <p class="jdesc">Kisah raja-raja nabi, nabi dalam perut ikan, lahir dari mukjizat, hingga Nabi terakhir yang paling mulia.</p>
+      <span class="jtag" style="background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.3);">🌟 10 Nabi · 76 Halaman</span>
+      <div class="jnabis">
+        <span class="jnabi-chip">🌿 Dzulkifli</span>
+        <span class="jnabi-chip">⭐ Daud</span>
+        <span class="jnabi-chip">🦋 Sulaiman</span>
+        <span class="jnabi-chip">⚡ Ilyas</span>
+        <span class="jnabi-chip">💧 Ilyasa</span>
+        <span class="jnabi-chip">🐋 Yunus</span>
+        <span class="jnabi-chip">🌺 Zakaria</span>
+        <span class="jnabi-chip">🕊️ Yahya</span>
+        <span class="jnabi-chip">✨ Isa</span>
+        <span class="jnabi-chip">🌙 Muhammad ﷺ</span>
+      </div>
+      <button class="jbtn" style="background:linear-gradient(135deg,#4ADE80,#16A34A);color:white;">
+        📖 Buka Jilid 3
+      </button>
+    </div>
+  </div>
+
+  <!-- SAHABAT NABI -->
+  <div class="jcard" onclick="window.location.href='sahabat-index.html'" style="background:linear-gradient(180deg,#1A0800,#0D0500);border:1px solid rgba(255,215,0,0.15);">
+    <div class="jbanner" style="background:linear-gradient(135deg,#1A0A00,#3D1A00,#1A0A1A,#001A0A);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <span class="fl" style="top:10px;left:10%;font-size:26px;--fd:3.5s">🌟</span>
+      <span class="fl" style="top:14px;right:12%;font-size:24px;--fd:4s;--fdl:0.5s">⭐</span>
+      <span class="fl" style="bottom:22px;left:14%;font-size:22px;--fd:3.8s;--fdl:0.3s">⚔️</span>
+      <span class="fl" style="bottom:20px;right:14%;font-size:20px;--fd:4.2s;--fdl:0.8s">🌸</span>
+      <span class="fl" style="top:12px;left:42%;font-size:18px;--fd:3.2s;--fdl:1s">💎</span>
+      <span style="font-size:64px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 20px gold)">⭐</span>
+    </div>
+    <div class="jbody">
+      <span style="font-family:'Baloo 2',cursive;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;color:#FFD700;">✨ Koleksi Baru!</span>
+      <div style="font-family:'Baloo 2',cursive;font-size:22px;color:white;margin-bottom:6px;line-height:1.3;">Kisah Sahabat Nabi ﷺ</div>
+      <p style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.7;font-weight:600;margin-bottom:14px;">Para bintang Islam pertama! Kisah para sahabat yang luar biasa — penuh keberanian, pengorbanan, dan cinta kepada Allah dan Rasul-Nya.</p>
+      <span style="display:inline-block;font-size:10px;font-weight:800;padding:3px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px;background:rgba(255,215,0,0.15);color:#FFD700;border:1px solid rgba(255,215,0,0.3);">⭐ 18 Sahabat · 2 Jilid · 130+ Halaman</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🌟 Abu Bakar</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">⚡ Umar</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">💎 Utsman</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🦁 Ali</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">⚔️ Khalid</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🌸 Fatimah</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">💕 Khadijah</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">& 10 lainnya...</span>
+      </div>
+      <button style="font-family:'Baloo 2',cursive;font-size:15px;padding:12px 28px;border:none;border-radius:50px;cursor:pointer;font-weight:700;width:100%;box-shadow:0 6px 20px rgba(0,0,0,0.3);background:linear-gradient(135deg,#FFD700,#FF8C42);color:white;">
+        ⭐ Buka Kisah Sahabat
+      </button>
+    </div>
+  </div>
+
+  <!-- KISAH PERANG ISLAM -->
+  <div class="jcard" onclick="window.location.href='kisah-perang-islam.html'" style="background:linear-gradient(180deg,#1A0000,#0D0000);border:1px solid rgba(252,165,165,0.15);">
+    <div class="jbanner" style="background:linear-gradient(135deg,#1A0500,#3A0A00,#200520,#001A0A);height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <span class="fl" style="top:10px;left:10%;font-size:26px;--fd:3.5s">⚡</span>
+      <span class="fl" style="top:14px;right:12%;font-size:24px;--fd:4s;--fdl:0.5s">🏰</span>
+      <span class="fl" style="bottom:22px;left:14%;font-size:22px;--fd:3.8s;--fdl:0.3s">🕌</span>
+      <span class="fl" style="bottom:20px;right:14%;font-size:20px;--fd:4.2s;--fdl:0.8s">🌊</span>
+      <span class="fl" style="top:12px;left:42%;font-size:18px;--fd:3.2s;--fdl:1s">🏹</span>
+      <span style="font-size:64px;animation:fl 3.5s ease-in-out infinite;filter:drop-shadow(0 0 20px #FCA5A5)">⚔️</span>
+    </div>
+    <div class="jbody">
+      <span style="font-family:'Baloo 2',cursive;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;display:block;color:#FCA5A5;">⚔️ Koleksi Baru!</span>
+      <div style="font-family:'Baloo 2',cursive;font-size:22px;color:white;margin-bottom:6px;line-height:1.3;">Kisah Perang Islam ⚔️</div>
+      <p style="font-size:12.5px;color:rgba(255,255,255,0.65);line-height:1.7;font-weight:600;margin-bottom:14px;">Kisah perang-perang besar Islam yang penuh keberanian dan pertolongan Allah! Dari Badar hingga pembukaan Mesir.</p>
+      <span style="display:inline-block;font-size:10px;font-weight:800;padding:3px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px;background:rgba(252,165,165,0.15);color:#FCA5A5;border:1px solid rgba(252,165,165,0.3);">⚔️ 11 Perang · Zaman Nabi & Khalifah</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">⚡ Badar</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">😔 Uhud</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">⛏️ Khandaq</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🕌 Fathu Makkah</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🏰 Qadisiyah</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">🌊 Yarmuk</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);border:1px solid rgba(255,255,255,0.1);">& 5 lainnya...</span>
+      </div>
+      <button style="font-family:'Baloo 2',cursive;font-size:15px;padding:12px 28px;border:none;border-radius:50px;cursor:pointer;font-weight:700;width:100%;box-shadow:0 6px 20px rgba(0,0,0,0.3);background:linear-gradient(135deg,#FCA5A5,#DC2626);color:white;">
+        ⚔️ Buka Kisah Perang
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  🌙 Kisah Para Nabi · 25 Nabi · 213 Halaman 🌙<br>
+  ⭐ Kisah Sahabat Nabi · 18 Sahabat · 130+ Halaman ⭐<br>
+  ⚔️ Kisah Perang Islam · 11 Perang · 1 File ⚔️<br>
+  <span style="font-size:10px;opacity:0.6">Dibuat dengan ❤️ untuk buah hati tercinta</span><br>
+  <!-- Option B: Footer Link -->
+  <span style="font-size:10px;opacity:0.8">Ada Kritik & Saran? Hubungi <a href="https://instagram.com/hnzdev" target="_blank" class="ig-link">@hnzdev</a></span><br><br>
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('sf');
+  for(var i=0;i<100;i++){
+    var s=document.createElement('div');s.className='sd';
+    var sz=(Math.random()*2.5+0.5).toFixed(1);
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+(Math.random()*100).toFixed(1)+'%;left:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--o:'+(0.4+Math.random()*0.6).toFixed(2)+';--dl:'+(Math.random()*4).toFixed(1)+'s';
+    c.appendChild(s);
+  }
+})();
+</script>
+<style>
+.glass-search:focus-within {
+  border-color: #FFD700 !important;
+  box-shadow: 0 8px 32px rgba(255,215,0,0.18) !important;
+  transform: translateY(-2px);
+}
+</style>
+<script>
+// Search, progress calculation, and badge cabinet implementation
+const jilid1Prophets = ["Nabi Adam as.", "Nabi Idris as.", "Nabi Nuh as.", "Nabi Hud as.", "Nabi Shaleh as.", "Nabi Ibrahim as.", "Nabi Luth as."];
+const jilid2Prophets = ["Nabi Ismail as.", "Nabi Ishaq as.", "Nabi Ya'qub as.", "Nabi Yusuf as.", "Nabi Ayyub as.", "Nabi Syuaib as.", "Nabi Musa as.", "Nabi Harun as."];
+const jilid3Prophets = ["Nabi Dzulkifli as.", "Nabi Daud as.", "Nabi Sulaiman as.", "Nabi Ilyas as.", "Nabi Ilyasa as.", "Nabi Yunus as.", "Nabi Zakaria as.", "Nabi Yahya as.", "Nabi Isa as.", "Nabi Muhammad ﷺ"];
+const sahabatOverall = ["Abu Bakar As-Shiddiq", "Umar bin Khattab", "Utsman bin Affan", "Ali bin Abi Thalib", "Bilal bin Rabah", "Salman Al-Farisi", "Khadijah binti Khuwailid", "Aisyah binti Abu Bakar", "Abdurrahman bin Auf", "Abu Ubaidah bin al-Jarrah", "Sa'ad bin Abi Waqqas", "Thalhah bin Ubaidillah", "Zubair bin Awwam", "Ammar bin Yasir", "Khalid bin Walid", "Hamzah bin Abdul Muthalib", "Fatimah Az-Zahra", "Zaid bin Haritsah"];
+const perangIslam = ["Perang Badar", "Perang Uhud", "Perang Khandaq", "Perang Fathu Makkah", "Perang Qadisiyah", "Perang Yarmuk", "Perang Mu'tah", "Perang Tabuk", "Perang Hunain", "Perang Yamamah", "Pembebasan Mesir"];
+
+// Emoji map for Cabinet
+const emojiMap = {
+  "Nabi Adam as.": "🧑", "Nabi Idris as.": "✍️", "Nabi Nuh as.": "🚢", "Nabi Hud as.": "🌬️", "Nabi Shaleh as.": "🐪",
+  "Nabi Ibrahim as.": "🔥", "Nabi Luth as.": "🏙️", "Nabi Ismail as.": "🐑", "Nabi Ishaq as.": "🌿", "Nabi Ya'qub as.": "⭐",
+  "Nabi Yusuf as.": "👑", "Nabi Ayyub as.": "💪", "Nabi Syuaib as.": "🌾", "Nabi Musa as.": "🌊", "Nabi Harun as.": "🌿",
+  "Nabi Dzulkifli as.": "🌿", "Nabi Daud as.": "⭐", "Nabi Sulaiman as.": "🦋", "Nabi Ilyas as.": "⚡", "Nabi Ilyasa as.": "💧",
+  "Nabi Yunus as.": "🐋", "Nabi Zakaria as.": "🌺", "Nabi Yahya as.": "🕊️", "Nabi Isa as.": "✨", "Nabi Muhammad ﷺ": "🌙",
+  "Abu Bakar As-Shiddiq": "🌟", "Umar bin Khattab": "⚡", "Utsman bin Affan": "💎", "Ali bin Abi Thalib": "🦁",
+  "Bilal bin Rabah": "🎵", "Salman Al-Farisi": "🌍", "Khadijah binti Khuwailid": "💕", "Aisyah binti Abu Bakar": "📖",
+  "Abdurrahman bin Auf": "💰", "Abu Ubaidah bin al-Jarrah": "🛡️", "Sa'ad bin Abi Waqqas": "🏹", "Thalhah bin Ubaidillah": "🦸",
+  "Zubair bin Awwam": "⚔️", "Ammar bin Yasir": "💪", "Khalid bin Walid": "⚔️", "Hamzah bin Abdul Muthalib": "🦁",
+  "Fatimah Az-Zahra": "🌸", "Zaid bin Haritsah": "❤️",
+  "Perang Badar": "⚡", "Perang Uhud": "😔", "Perang Khandaq": "⛏️", "Perang Fathu Makkah": "🕌", "Perang Qadisiyah": "🏰",
+  "Perang Yarmuk": "🌊", "Perang Mu'tah": "🏹", "Perang Tabuk": "☀️", "Perang Hunain": "🌲", "Perang Yamamah": "⚔️",
+  "Pembebasan Mesir": "🦅"
+};
+
+function calculateAverageProgress(list) {
+  let totalPct = 0;
+  list.forEach(story => {
+    let pct = parseInt(localStorage.getItem('propet_progress_' + story) || '0');
+    if (localStorage.getItem('propet_badge_' + story) === 'gold') pct = 100;
+    totalPct += pct;
+  });
+  return Math.round(totalPct / list.length);
+}
+
+function injectProgressBar(parentSelector, pct, label, accentColor) {
+  const parent = document.querySelector(parentSelector);
+  if (!parent) return;
+  const button = parent.querySelector('button');
+  if (!button) return;
+  
+  const container = document.createElement('div');
+  container.className = 'card-prog-wrap';
+  container.style.cssText = 'margin-top: 2px; margin-bottom: 16px; width: 100%; text-align: left;';
+  container.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 700; margin-bottom: 4px;">
+      <span>📖 ${label}</span>
+      <span style="color: ${accentColor}; font-weight: 800;">${pct}% Selesai</span>
+    </div>
+    <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; width: 100%; border: 1px solid rgba(255,255,255,0.04);">
+      <div style="height: 100%; background: ${accentColor}; border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); width: ${pct}%;"></div>
+    </div>
+  `;
+  parent.insertBefore(container, button);
+}
+
+function populateBadgeCabinet() {
+  const cabinet = document.getElementById('badgeCabinet');
+  const badgeList = document.getElementById('badgeList');
+  if (!cabinet || !badgeList) return;
+  
+  badgeList.innerHTML = '';
+  let badgeCount = 0;
+  
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key.startsWith('propet_badge_') && localStorage.getItem(key) === 'gold') {
+      const storyName = key.replace('propet_badge_', '');
+      const emoji = emojiMap[storyName] || '⭐';
+      
+      badgeCount++;
+      const badgeEl = document.createElement('div');
+      badgeEl.className = 'badge-coin';
+      badgeEl.style.cssText = `
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        background: radial-gradient(circle, #3D2D00, #130A00);
+        border: 2px solid #FFD700;
+        border-radius: 50%;
+        box-shadow: 0 0 12px rgba(255,215,0,0.25);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: help;
+        position: relative;
+      `;
+      badgeEl.title = `Lencana Emas: Kisah ${storyName}`;
+      badgeEl.innerHTML = `
+        <span style="font-size: 22px; animation: fl 3.5s ease-in-out infinite;">${emoji}</span>
+        <div style="position: absolute; bottom: -3px; right: -3px; width: 17px; height: 17px; background: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #3D2D00; font-weight: 800; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">⭐</div>
+      `;
+      
+      badgeEl.onmouseenter = () => {
+        badgeEl.style.transform = 'scale(1.1) translateY(-2px)';
+        badgeEl.style.boxShadow = '0 0 20px rgba(255,215,0,0.45)';
+      };
+      badgeEl.onmouseleave = () => {
+        badgeEl.style.transform = 'scale(1) translateY(0)';
+        badgeEl.style.boxShadow = '0 0 12px rgba(255,215,0,0.25)';
+      };
+      
+      badgeList.appendChild(badgeEl);
+    }
+  }
+  
+  if (badgeCount > 0) {
+    cabinet.style.display = 'block';
+  } else {
+    cabinet.style.display = 'none';
+  }
+}
+
+window.filterCards = function() {
+  const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.jcard');
+  
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(query)) {
+      card.style.display = 'block';
+      card.style.transform = 'scale(1)';
+      card.style.opacity = '1';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+};
+
+// Initialize landing features
+(function initLanding(){
+  injectProgressBar('.j1 .jbody', calculateAverageProgress(jilid1Prophets), 'Progres Jilid 1', '#FFD700');
+  injectProgressBar('.j2 .jbody', calculateAverageProgress(jilid2Prophets), 'Progres Jilid 2', '#A78BFA');
+  injectProgressBar('.j3 .jbody', calculateAverageProgress(jilid3Prophets), 'Progres Jilid 3', '#4ADE80');
+  injectProgressBar('.jcard[onclick*="sahabat-index.html"] .jbody', calculateAverageProgress(sahabatOverall), 'Progres Kisah Sahabat', '#FFD700');
+  injectProgressBar('.jcard[onclick*="kisah-perang-islam.html"] .jbody', calculateAverageProgress(perangIslam), 'Progres Perang Islam', '#FCA5A5');
+  
+  populateBadgeCabinet();
+})();
+</script>
+</body>
+</html>
